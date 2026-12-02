@@ -6,7 +6,7 @@ type: deep-dive
 project: matrix
 tags: [testing, fuzzing, state-model-testing, metamorphic-testing, coverage, claude-code, agents, rust]
 image: /writing/nobody-reads-the-blueprint/og.png
-draft: true
+draft: false
 ---
 
 
