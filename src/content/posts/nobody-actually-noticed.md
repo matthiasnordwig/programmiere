@@ -7,7 +7,7 @@ project: matrix
 lang: de
 image: /writing/nobody-actually-noticed/og.png
 tags: [testing, property-based-testing, claude-code, agents, rust, telemetry]
-draft: true
+draft: false
 ---
 
 ![Ein Siegertreppchen. Auf Platz 1 steht NaN mit Sonnenbrille und Goldmedaille. Die Zahl 0,93 auf Platz 2 ruft: „Ich hab nachgemessen: 0,93!“, die 0,91 auf Platz 3 will den Schiedsrichter sprechen. Darunter: NaN = Nobody Actually Noticed.](/writing/nobody-actually-noticed/treppchen-1600x900.png)
