@@ -16,8 +16,8 @@ export type Featured = {
 
 export const FEATURED: Featured[] = [
   {
-    post: 'nobody-actually-noticed',
-    image: '/writing/nobody-actually-noticed/treppchen-1600x900.png',
+    post: 'nobody-reads-the-blueprint',
+    image: '/writing/nobody-reads-the-blueprint/home-1600x900.png',
     width: 1600,
     height: 900,
   },
@@ -27,5 +27,11 @@ export const FEATURED: Featured[] = [
     imageDark: '/writing/ein-ganz-normaler-tag/home-dark.png',
     width: 1200,
     height: 669,
+  },
+  {
+    post: 'nobody-actually-noticed',
+    image: '/writing/nobody-actually-noticed/treppchen-1600x900.png',
+    width: 1600,
+    height: 900,
   },
 ];

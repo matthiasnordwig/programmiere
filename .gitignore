@@ -12,3 +12,5 @@ dist/
 
 # Deploy-Schlüssel für den eigenen Server — bleibt nur auf dem Mac (0009)
 /.deploy/
+# auch als Verknüpfung (Arbeitskopien), nicht nur als Ordner
+node_modules
