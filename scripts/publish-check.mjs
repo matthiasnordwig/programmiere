@@ -16,10 +16,7 @@ const OWN_EMAIL = 'matthias.nordwig@programmiere.de';
 // Astro übernimmt <!-- … --> aus Markdown unverändert ins ausgelieferte HTML, also ist jeder
 // Kommentar öffentlich. Ausnahmen nur mit Grund; eine Ausnahme ohne Kommentar ist ein Fehler.
 // Schlüssel: Pfad relativ zum Repo.
-export const COMMENT_EXCEPTIONS = {
-  'src/content/posts/nobody-actually-noticed.md':
-    'alte Gliederung bleibt stehen, bis der Beitrag ohnehin überarbeitet wird (Matthias, 2026-12-02; ISSUES.md)',
-};
+export const COMMENT_EXCEPTIONS = {};
 
 export const exceptionKey = (file) => relative(ROOT, resolve(file)).split('\\').join('/');
 

@@ -7,18 +7,8 @@ project: matrix
 lang: de
 image: /writing/nobody-actually-noticed/og.png
 tags: [testing, property-based-testing, claude-code, agents, rust, telemetry]
-draft: false
+draft: true
 ---
-
-<!--
-Gliederung (abgestimmt 2026-11-26):
-1. Treppchen: NaN auf Platz 1, Nobody Actually Noticed
-2. glofiish: nicht die großen Funktionen entscheiden, sondern die vielen kleinen Macken
-3. Die Wende: Eigenschaftstests, über 25 Jahre alt, mit Agenten plötzlich billig
-4. Zahlen
-5. Setup und Telemetrie
-6. Grenzen, offene Frage
--->
 
 ![Ein Siegertreppchen. Auf Platz 1 steht NaN mit Sonnenbrille und Goldmedaille. Die Zahl 0,93 auf Platz 2 ruft: „Ich hab nachgemessen: 0,93!“, die 0,91 auf Platz 3 will den Schiedsrichter sprechen. Darunter: NaN = Nobody Actually Noticed.](/writing/nobody-actually-noticed/treppchen-1600x900.png)
 
