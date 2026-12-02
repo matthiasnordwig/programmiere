@@ -14,7 +14,9 @@ nur sitzt an der Stelle des Menschen jetzt ein zweites, unabhängiges Modell plu
    Push, nächster Lauf darf es wieder versuchen.
 2. **`scripts/publish-check.mjs`** (ohne Modell): Pflichtfelder, Mindestlänge, keine offenen
    REVIEW-Marker/Platzhalter, keine Zugangsdaten, lokalen Pfade, privaten IPs, fremden
-   E-Mails, keine Begriffe aus `config/confidential-terms.txt`.
+   E-Mails, keine Begriffe aus `config/confidential-terms.txt`, keine HTML-Kommentare außerhalb
+   von Code (Astro übernimmt sie ins ausgelieferte HTML; ergänzt 2026-12-02). CI prüft zusätzlich
+   alle veröffentlichten Beiträge (`--published`).
 Danach setzt `scripts/publish.sh` `draft: false`, baut, merged nach `main` und pusht. Das ist
 der **einzige** Weg nach außen: direkte Pushes verweigert `.claude/hooks/publish-gate.sh`.
 

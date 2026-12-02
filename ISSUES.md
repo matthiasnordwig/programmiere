@@ -7,10 +7,10 @@ sicher Problematisches sofort beheben. Erledigtes **entfernen**.
 
 Astro übernimmt `<!-- … -->` aus Markdown-Beiträgen in die fertige Seite. Beim veröffentlichten
 „Nobody Actually Noticed“ steht deshalb die deutsche Gliederung („abgestimmt 2026-11-26“) im Quelltext
-von programmiere.de (nichts Vertrauliches, aber unsauber). `scripts/publish-check.mjs` prüft das nicht;
-aufgefallen beim Publish-Review von „Nobody Reads the Blueprint“ (2026-12-02). Nächster Schritt: den
-Kommentar im alten Beitrag über das Gate entfernen und im Check jeden HTML-Kommentar im Beitragsrumpf
-als Fehler werten (oder beim Bauen herausfiltern).
+von programmiere.de (nichts Vertrauliches, aber unsauber). Seit 2026-12-02 meldet `scripts/publish-check.mjs`
+jeden HTML-Kommentar außerhalb von Code als Fehler; für diesen Beitrag steht eine Ausnahme in
+`COMMENT_EXCEPTIONS`, weil Matthias die Gliederung erst beim nächsten Überarbeiten entfernen will.
+Dann Kommentar über das Gate entfernen und die Ausnahme streichen (der Check verlangt das).
 
 ## Geplante Läufe melden Erfolg, veröffentlichen aber nichts
 

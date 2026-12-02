@@ -17,5 +17,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
+      - run: node scripts/publish-check.mjs --published
       - run: npm run build
       - run: node scripts/php-index.mjs dist

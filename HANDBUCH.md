@@ -38,7 +38,7 @@ programmiere/
 │   ├── POSITIONING.md        Wofür die Seite steht, für wen, Ton — Leitplanke für jeden Text
 │   └── decisions/NNNN-*.md   Grundsatzentscheidungen (Kontext → Entscheidung → Konsequenzen)
 ├── astro.config.mjs          site=https://programmiere.de, Sitemap, Shiki-Themes, `compressHTML: true` (Astro 7 würde sonst das Leerzeichen am Zeilenumbruch vor Link/`<code>` verschlucken)
-├── package.json              Skripte: dev, build, preview, publish, publish-check, ship
+├── package.json              Skripte: dev, build, preview, publish, publish-check, test, ship
 ├── config/confidential-terms.txt   Begriffe, die nie in einen Beitrag dürfen (publish-check)
 ├── inbox/diy/                lokales Rohmaterial für DIY-Posts (gitignored außer README)
 ├── .deploy/                  Deploy-Schlüssel + gepinnter Host-Key — nur auf dem Mac, gitignored
@@ -95,7 +95,8 @@ programmiere/
 
 ## 4. Gate, Deploy, Automatik
 
-- `scripts/publish-check.mjs` — deterministischer Check eines Posts: Pflichtfelder, Mindestlänge je Art, keine REVIEW-Marker/Platzhalter, keine Zugangsdaten, lokalen Pfade, privaten IPs, fremden E-Mails, gesperrten Begriffe.
+- `scripts/publish-check.mjs` — deterministischer Check eines Posts: Pflichtfelder, Mindestlänge je Art, keine REVIEW-Marker/Platzhalter, keine Zugangsdaten, lokalen Pfade, privaten IPs, fremden E-Mails, gesperrten Begriffe, keine HTML-Kommentare außerhalb von Code (Astro liefert sie aus; Ausnahmen mit Grund in `COMMENT_EXCEPTIONS`). `--published` prüft alle Beiträge mit `draft: false` (läuft in CI).
+- `scripts/publish-check.test.mjs` — Tests dazu (`npm test`, läuft in CI).
 - `scripts/publish.sh` — nur von `post/<slug>`: Check → `draft: false` → Build → Merge nach `main` → Push.
 - `scripts/ship-site.sh` — Push von `main`, bricht ab, wenn Posts betroffen sind (Vergleich gegen `FETCH_HEAD`).
 - `scripts/deploy-own-server.sh` — läuft auf dem Mac (`main()`-gekapselt): fast-forward, `npm ci`, Build, `php-index.mjs`, Rechte lokal per `chmod -R u=rwX,go=rX dist` (macOS-openrsync kennt kein `--chmod`), rsync; `--delete` nur in `_astro writing projects cv null-device about badges software-vs-model video` (nie `data/`); prüft am Ende `/`, `/cv/`, `/impressum/`, `/GDPRCompliantRecaptcha/` auf 200.
