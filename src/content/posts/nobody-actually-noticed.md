@@ -10,16 +10,6 @@ tags: [testing, property-based-testing, claude-code, agents, rust, telemetry]
 draft: false
 ---
 
-<!--
-Gliederung (abgestimmt 2026-11-26):
-1. Treppchen: NaN auf Platz 1, Nobody Actually Noticed
-2. glofiish: nicht die großen Funktionen entscheiden, sondern die vielen kleinen Macken
-3. Die Wende: Eigenschaftstests, über 25 Jahre alt, mit Agenten plötzlich billig
-4. Zahlen
-5. Setup und Telemetrie
-6. Grenzen, offene Frage
--->
-
 ![Ein Siegertreppchen. Auf Platz 1 steht NaN mit Sonnenbrille und Goldmedaille. Die Zahl 0,93 auf Platz 2 ruft: „Ich hab nachgemessen: 0,93!“, die 0,91 auf Platz 3 will den Schiedsrichter sprechen. Darunter: NaN = Nobody Actually Noticed.](/writing/nobody-actually-noticed/treppchen-1600x900.png)
 
 Beim Testen der hybriden Vektorsuche in meiner RAG-App Matrix stand auf Platz 1 ein Treffer mit dem Wert NaN. RAG heißt hier: eine App, die Fragen aus eigenen Dokumenten beantwortet und die Fundstelle dazu nennt. Die Suche verbindet Vektorsuche nach Bedeutung mit einer Suche nach Stichworten, am Ende sortiert ein Reranker die Treffer nach einem Relevanzwert. Wer oben steht, passt am besten. NaN heißt „Not a Number“, also keine Zahl. Die Sortierung kam mit diesem Wert nicht zurecht, und er rutschte nach ganz oben.

@@ -3,15 +3,6 @@
 Rückblickend: bekannte Fehler, Unklarheiten, Restposten. Nicht akut Kritisches hier sammeln,
 sicher Problematisches sofort beheben. Erledigtes **entfernen**.
 
-## HTML-Kommentare in Beiträgen landen im ausgelieferten HTML
-
-Astro übernimmt `<!-- … -->` aus Markdown-Beiträgen in die fertige Seite. Beim veröffentlichten
-„Nobody Actually Noticed“ steht deshalb die deutsche Gliederung („abgestimmt 2026-11-26“) im Quelltext
-von programmiere.de (nichts Vertrauliches, aber unsauber). Seit 2026-12-02 meldet `scripts/publish-check.mjs`
-jeden HTML-Kommentar außerhalb von Code als Fehler; für diesen Beitrag steht eine Ausnahme in
-`COMMENT_EXCEPTIONS`, weil Matthias die Gliederung erst beim nächsten Überarbeiten entfernen will.
-Dann Kommentar über das Gate entfernen und die Ausnahme streichen (der Check verlangt das).
-
 ## Geplante Läufe melden Erfolg, veröffentlichen aber nichts
 
 Der einmalige „Erste Deep Dive: Maintainer-Loop“ lief am 2026-10-11 (11 Minuten, Status
