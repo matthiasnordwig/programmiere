@@ -5,7 +5,7 @@ date: 2026-12-06
 type: build-log
 project: matrix
 tags: [matrix, reranking, search, devices, windows, wordpress]
-draft: true
+draft: false
 ---
 
 [Matrix LLM](/projects/matrix/) can pair devices, for example my Mac and my Windows PC, and search the document collections of both with one question. Until this week, when you picked collections from this device and from a paired one together, the results came back taking turns: one passage from here, one from there, one from here. That's fair, but it isn't a ranking. The third-best passage from the PC could end up above the best one from the Mac.
