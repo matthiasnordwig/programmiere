@@ -47,6 +47,9 @@ $SSH "$TARGET" "test -e $DOCROOT/index.html && echo 'deploy: Hinweis — alte in
 if [ -n "$DRY" ]; then echo "deploy: --dry-run, nichts geändert"; return 0; fi
 # Docroot selbst muss lesbar bleiben (ein 700 dort nimmt auch Impressum und Feedback-Empfänger vom Netz)
 $SSH "$TARGET" "chmod 755 $DOCROOT"
+# Rechte zusätzlich auf dem Server setzen: in Claudes Mac-Umgebung greift das lokale chmod oben
+# nicht (Dateien blieben 600/700, alle Unterseiten antworteten 403 — so passiert 2026-12-07).
+$SSH "$TARGET" "cd $DOCROOT && for d in _astro writing projects cv null-device about badges software-vs-model video; do [ -d \"\$d\" ] && chmod -R u=rwX,go=rX \"\$d\"; done; find . -maxdepth 1 -type f ! -name '.*' -user \$(id -un) -exec chmod go+r {} +"
 bad=""
 for u in / /cv/ /impressum/ /GDPRCompliantRecaptcha/; do
   c=$(curl -s -o /dev/null -w '%{http_code}' "https://programmiere.de$u" || true)
