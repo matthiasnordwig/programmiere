@@ -1,11 +1,12 @@
 ---
 // Privacy policy of the Matrix LLM app (iPhone, iPad, Mac, Windows). The URL is entered in the
 // Apple App Store and Microsoft Store listings: never move or rename this page.
-// Every statement was checked against ~/matrix/app (2026-11-06; captures, place, paired devices 2026-11-25); change the text only after
+// Every statement was checked against ~/matrix/app (2026-11-06; captures, place, paired devices 2026-11-25; timestamp proofs 2026-12-08); change the text only after
 // checking the code again, and update the date below.
+// The calendar list must match CALENDARS in app/crates/services/src/evidence/net.rs (incl. OWN_CALENDAR).
 import Base from '../../../layouts/Base.astro';
 import { SITE } from '../../../site';
-const updated = '25 November 2026';
+const updated = '8 December 2026';
 ---
 <Base title="Matrix LLM: privacy policy" description="What the Matrix LLM app for iPhone, iPad, Mac and Windows stores, where, and when anything leaves your device.">
   <article class="policy">
@@ -81,6 +82,15 @@ const updated = '25 November 2026';
     If a model writes an image address from the web into an answer, the app may load that image when it shows the
     answer.</li>
     <li><strong>Sharing and export.</strong> Files leave the app when you share or save them yourself.</li>
+    <li><strong>Timestamp proofs (only after you turn them on).</strong> To show later that a file existed exactly like
+    this no later than a certain time, the app sends a checksum of your files (32 bytes) to four public OpenTimestamps
+    calendars (alice.btc.calendar.opentimestamps.org, bob.btc.calendar.opentimestamps.org,
+    finney.calendar.eternitywall.com, btc.calendar.catallaxy.com) and to the developer's own calendar (ots.programmiere.de),
+    never a file, its name or its content. Later it asks
+    the calendars for the confirmation and two block explorers (blockstream.info, mempool.space) for the Bitcoin block
+    headers it checks. These services see your IP address and when the requests are made. Nothing is sent before you
+    confirm the explanation with <em>Turn on</em>; you can turn the proofs off at any time in Settings → General.
+    Proofs that exist stay on your device.</li>
   </ol>
   <p>Nothing else is sent. The app has no update check of its own; updates come through the Apple App Store or Microsoft Store.</p>
 
