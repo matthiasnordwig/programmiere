@@ -1,12 +1,12 @@
 ---
 // Privacy policy of the Matrix LLM app (iPhone, iPad, Mac, Windows). The URL is entered in the
 // Apple App Store and Microsoft Store listings: never move or rename this page.
-// Every statement was checked against ~/matrix/app (2026-11-06; captures, place, paired devices 2026-11-25; timestamp proofs 2026-12-08); change the text only after
+// Every statement was checked against ~/matrix/app (2026-11-06; captures, place, paired devices 2026-11-25; timestamp proofs 2026-12-08; fetching between own devices, devices of a subscription, purchases, own calendar 2026-12-16); change the text only after
 // checking the code again, and update the date below.
 // The calendar list must match CALENDARS in app/crates/services/src/evidence/net.rs (incl. OWN_CALENDAR).
 import Base from '../../../layouts/Base.astro';
 import { SITE } from '../../../site';
-const updated = '8 December 2026';
+const updated = '16 December 2026';
 ---
 <Base title="Matrix LLM: privacy policy" description="What the Matrix LLM app for iPhone, iPad, Mac and Windows stores, where, and when anything leaves your device.">
   <article class="policy">
@@ -77,22 +77,45 @@ const updated = '8 December 2026';
     own account with that service.</li>
     <li><strong>Your own devices (off by default).</strong> If you pair your devices in the app, they exchange the
     collections you make available to them, questions and the passages for them, and model requests, directly over your
-    own network and encrypted. Nothing goes through a server of mine.</li>
+    own network and encrypted. Nothing goes through a server of mine. For a timestamp report, a paired device may
+    fetch the proof data of the files you chose from your other device, and their originals if you choose the full
+    package, without a tap there. Each of your devices is told when this happens, and the source device keeps a log;
+    you can turn this right off per device. For a subscription, your paired devices also exchange the list of devices
+    that create reports (name, device ID, last use, and a salted hash of the computer's identifier, so a copied data
+    folder counts as its own device).</li>
     <li><strong>Links and images.</strong> Links in the app, including links in a model's answer, open in your browser.
     If a model writes an image address from the web into an answer, the app may load that image when it shows the
     answer.</li>
     <li><strong>Sharing and export.</strong> Files leave the app when you share or save them yourself.</li>
     <li><strong>Timestamp proofs (only after you turn them on).</strong> To show later that a file existed exactly like
-    this no later than a certain time, the app sends a checksum of your files (32 bytes) to four public OpenTimestamps
-    calendars (alice.btc.calendar.opentimestamps.org, bob.btc.calendar.opentimestamps.org,
-    finney.calendar.eternitywall.com, btc.calendar.catallaxy.com) and to the developer's own calendar (ots.programmiere.de),
-    never a file, its name or its content. Later it asks
-    the calendars for the confirmation and two block explorers (blockstream.info, mempool.space) for the Bitcoin block
-    headers it checks. These services see your IP address and when the requests are made. Nothing is sent before you
-    confirm the explanation with <em>Turn on</em>; you can turn the proofs off at any time in Settings → General.
-    Proofs that exist stay on your device.</li>
+    this no later than a certain time, the app computes checksums of your files and of their details (path, device,
+    place, other details) on your device, mixes them with random values and combines them into a single value of 32
+    bytes. Only this value is sent, to public OpenTimestamps calendars (alice.btc.calendar.opentimestamps.org,
+    bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com, btc.calendar.catallaxy.com) and, once it is
+    running, to my own calendar (ots.programmiere.de, see 11). No file, file name, path or content is sent, and the
+    value reveals none of them. Later the app asks the calendars for the confirmation and two block explorers
+    (blockstream.info, mempool.space) for the Bitcoin block headers it checks. These services see your IP address and
+    when the requests are made; the requests carry no identifier of the app or of you. Nothing is sent before you
+    confirm the explanation with <em>Turn on</em>; you can turn the proofs off at any time in Settings → General, and
+    then no request for them leaves the device. Proofs that exist stay on your device.</li>
+    <li><strong>My own timestamp calendar.</strong> From the first sold subscription on, the app also sends the 32-byte
+    value to a calendar I run myself at ots.programmiere.de; until then that address does not exist and nothing goes
+    there. Like the public calendars, it receives only your IP address, the time and the 32-byte value. It uses them
+    only to answer the request and to keep the service running and secure. It keeps no record of IP addresses. The
+    32-byte value is published as part of the Bitcoin proof, like at every OpenTimestamps calendar; it cannot be linked
+    back to you or your files. The legal basis is my legitimate interest in running the proof service you turned on
+    (Art. 6(1)(f) GDPR).</li>
   </ol>
   <p>Nothing else is sent. The app has no update check of its own; updates come through the Apple App Store or Microsoft Store.</p>
+
+  <h2>Purchases</h2>
+  <p>Reports are bought in the App Store. Payment, subscription and refunds are handled by Apple under Apple's terms
+  and privacy policy; I receive no name, address or payment data. The app keeps Apple's signed receipt (product,
+  purchase date, transaction identifiers, the case it belongs to) in the case and in the report package, so the
+  purchase can be checked without a server. When you hand a report package to someone, the receipt goes with it. The
+  Windows app sells nothing. The terms of use for users in Germany, Austria and Switzerland are
+  <a href="/projects/matrix/terms/">here</a> (German); everywhere else Apple's
+  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">standard licence agreement</a> applies.</p>
 
   <h2>AI-generated answers and reporting them</h2>
   <p>Answers, summaries, tables and graph relations are written by a language model and can be wrong. Every answer
