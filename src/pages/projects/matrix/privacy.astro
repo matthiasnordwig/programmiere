@@ -1,9 +1,10 @@
 ---
 // Privacy policy of the Matrix LLM app (iPhone, iPad, Mac, Windows). The URL is entered in the
 // Apple App Store and Microsoft Store listings: never move or rename this page.
-// Every statement was checked against ~/matrix/app (2026-11-06; captures, place, paired devices 2026-11-25; timestamp proofs 2026-12-08; fetching between own devices, devices of a subscription, purchases, own calendar 2026-12-16); change the text only after
+// Every statement was checked against ~/matrix/app (2026-11-06; captures, place, paired devices 2026-11-25; timestamp proofs 2026-12-08; fetching between own devices, devices of a subscription, purchases 2026-12-16); change the text only after
 // checking the code again, and update the date below.
-// The calendar list must match CALENDARS in app/crates/services/src/evidence/net.rs (incl. OWN_CALENDAR).
+// The calendar list must match CALENDARS in app/crates/services/src/evidence/net.rs. My own calendar is named here
+// before an app update adds it to that list (order: ~/matrix/rechtstexte/README.md).
 import Base from '../../../layouts/Base.astro';
 import { SITE } from '../../../site';
 const updated = '16 December 2026';
@@ -91,20 +92,12 @@ const updated = '16 December 2026';
     this no later than a certain time, the app computes checksums of your files and of their details (path, device,
     place, other details) on your device, mixes them with random values and combines them into a single value of 32
     bytes. Only this value is sent, to public OpenTimestamps calendars (alice.btc.calendar.opentimestamps.org,
-    bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com, btc.calendar.catallaxy.com) and, once it is
-    running, to my own calendar (ots.programmiere.de, see 11). No file, file name, path or content is sent, and the
+    bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com, btc.calendar.catallaxy.com). No file, file name, path or content is sent, and the
     value reveals none of them. Later the app asks the calendars for the confirmation and two block explorers
     (blockstream.info, mempool.space) for the Bitcoin block headers it checks. These services see your IP address and
     when the requests are made; the requests carry no identifier of the app or of you. Nothing is sent before you
     confirm the explanation with <em>Turn on</em>; you can turn the proofs off at any time in Settings → General, and
     then no request for them leaves the device. Proofs that exist stay on your device.</li>
-    <li><strong>My own timestamp calendar.</strong> From the first sold subscription on, the app also sends the 32-byte
-    value to a calendar I run myself at ots.programmiere.de; until then that address does not exist and nothing goes
-    there. Like the public calendars, it receives only your IP address, the time and the 32-byte value. It uses them
-    only to answer the request and to keep the service running and secure. It keeps no record of IP addresses. The
-    32-byte value is published as part of the Bitcoin proof, like at every OpenTimestamps calendar; it cannot be linked
-    back to you or your files. The legal basis is my legitimate interest in running the proof service you turned on
-    (Art. 6(1)(f) GDPR).</li>
   </ol>
   <p>Nothing else is sent. The app has no update check of its own; updates come through the Apple App Store or Microsoft Store.</p>
 
