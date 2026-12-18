@@ -3,8 +3,8 @@
 // Apple App Store and Microsoft Store listings: never move or rename this page.
 // Every statement was checked against ~/matrix/app (2026-11-06; captures, place, paired devices 2026-11-25; timestamp proofs 2026-12-08; fetching between own devices, devices of a subscription, purchases 2026-12-16); change the text only after
 // checking the code again, and update the date below.
-// Purchase server and Paddle (2026-12-18): written from ~/matrix/PLAN-kauf-paddle.md §1.8, §6 before the code exists;
-// check against the purchase server (programmiere.de/matrix-kauf/) and the app's Paddle client before this goes live.
+// Purchase server and Paddle: checked against the purchase server code ~/matrix/kaufserver/ (2026-12-18; stored fields
+// src/db.php, deletion cli.php "cron", request limit src/ratelimit.php, portal src/api.php); recheck when either changes.
 // The “currently” list must match CALENDARS and EXPLORERS in app/crates/services/src/evidence/net.rs. My own calendar is named here
 // before an app update adds it to that list (order: ~/matrix/rechtstexte/README.md).
 import Base from '../../../layouts/Base.astro';
@@ -157,7 +157,8 @@ const updated = '18 December 2026';
     <li>the identifiers of Paddle's messages it has already processed, so that none is counted twice.</li>
   </ul>
   <p>It does not store your email address, name, postal address, country, payment details or IP address. For a request
-  limit against misuse, the IP address is hashed only in passing with a key that changes every day and is never stored.
+  limit against misuse, the server counts requests per minute under a hash of the IP address made with a key that
+  changes every day; the IP address itself is never stored, and the counts are deleted when the day ends.
   Like every page of this website, the hosting provider's web server keeps the usual access logs.</p>
   <p>Retention: purchase data is kept as long as it is needed to issue receipts. Single reports do not expire, so there
   is no fixed period; on request by email I delete them, after which the receipt can no longer be issued again. Device
@@ -165,6 +166,11 @@ const updated = '18 December 2026';
   basis is the performance of the purchase contract (Art. 6(1)(b) GDPR); for the request limit it is my legitimate
   interest in a secure server (Art. 6(1)(f) GDPR). The hosting provider processes the data on my behalf. The server
   accepts only encrypted connections (HTTPS).</p>
+  <p id="customer-portal"><strong>Purchase key and Paddle's customer portal.</strong> The purchase key is all the app
+  needs to fetch receipts and to open Paddle's customer portal for that purchase, where Paddle shows its invoices and
+  lets you change the payment method or cancel a subscription. Anyone who has the key can do the same, on up to 18
+  devices with a Family subscription. Keep the key like a password and share it only with people you would also let see
+  your invoices.</p>
 
   <h2>AI-generated answers and reporting them</h2>
   <p>Answers, summaries, tables and graph relations are written by a language model and can be wrong. Every answer
