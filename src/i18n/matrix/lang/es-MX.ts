@@ -1,0 +1,267 @@
+// Textos en español de México: solo lo que difiere de es.ts (el resto viene de ahí). Diferencias según GLOSSARY.md §1.6:
+// Configuración (Ajustes), agregar (añadir), computadora, video, costo, reordenamiento, evidencia, cifras con punto decimal.
+// Las listas de bloques llevan {} en los bloques que no cambian (la prueba exige la misma longitud).
+
+export default {
+  plans: {
+    single: {
+      line: 'Un caso. Cubre los archivos agregados hasta 30 días después de la compra; puedes volver a emitir el informe cuando quieras.',
+    },
+  },
+  matrix: {
+    hero: {
+      lead: 'Agrega contratos, normativas o informes y pregunta con palabras sencillas. Cada respuesta muestra el fragmento exacto en el que se basa. Los modelos se ejecutan en el dispositivo, así que tus documentos se quedan en él.',
+    },
+    videoCaption: 'Un breve recorrido por Matrix: agregar documentos, hacer una pregunta, comprobar el fragmento citado.',
+    plugin: {
+      lead: 'Con 442 páginas de normativa de la UE y un informe, Claude Code necesitó 5.6 veces menos tokens de entrada y 2.5 veces menos de salida por pregunta, y 20 segundos en lugar de 48.',
+    },
+    assistant: {
+      cards: {
+        noDelete: {
+          p: 'Eliminar no es una de sus herramientas. Las opciones de configuración que puede cambiar salen de una lista fija, nunca claves ni endpoints.',
+        },
+        help: {
+          p: 'Cualquier modelo responde a «¿Cómo agrego archivos?» a partir de una guía integrada, con un enlace «Muéstramelo» al lugar correcto.',
+        },
+      },
+    },
+    start: {
+      steps: {
+        own: {
+          h: 'Agrega tus propios archivos',
+        },
+      },
+    },
+    ask: {
+      steps: {
+        search: {
+          p: 'El modelo escribe sus propias consultas de búsqueda, abre fragmentos, sigue referencias y vuelve a buscar con los términos que encontró, hasta tener suficiente evidencia o agotar su presupuesto.',
+        },
+        guard: {
+          p: 'Un presupuesto de búsqueda limita el costo. Unos vigilantes impiden que dé vueltas en círculo. Una respuesta dada sin ninguna búsqueda se descarta.',
+        },
+      },
+    },
+    tables: {
+      uses: 'Usos típicos: una lista de todas las obligaciones de una normativa con destinatario, plazo y evidencia · la misma comprobación en cientos de contratos · un primer cribado de una lista de clientes.',
+    },
+    models: {
+      cards: {
+        search: {
+          p: 'Modelos de embedding y de reordenamiento para la búsqueda, también sin conexión.',
+        },
+      },
+    },
+    numbers: {
+      items: {
+        recall: {
+          text: 'preguntas de prueba con el fragmento correcto entre los cinco primeros resultados, en 1,592 páginas en cuatro idiomas (14 como primer resultado)',
+        },
+        speed: {
+          text: 'para una búsqueda en 5,950 fragmentos y 408 páginas de gráficos en un Mac',
+        },
+        entities: {
+          value: '4,385',
+        },
+      },
+    },
+    stamps: {
+      lead: 'Matrix sella tus archivos con el método abierto OpenTimestamps, en tu dispositivo y sin costo. Solo pagas por el informe de un caso: un PDF con los archivos de sello de tiempo.',
+    },
+  },
+  pricing: {
+    lead: 'Matrix sella tus archivos con el método abierto OpenTimestamps, en tu dispositivo y sin costo. Pagas por el informe de un caso: un PDF con los archivos de sello de tiempo.',
+    get: {
+      cards: {
+        single: {
+          p: 'Cubre los archivos del caso en el momento de la compra y los agregados hasta 30 días después. El mismo informe se puede volver a emitir en cualquier momento, también en otro idioma o con menos archivos. No caduca.',
+        },
+      },
+    },
+  },
+  privacy: {
+    body: [
+      {},
+      {},
+      {},
+      {},
+      {
+        ul: [
+          'Tus colecciones: los documentos que agregas, los fragmentos extraídos de ellos, el índice de búsqueda, las respuestas, las tablas y los grafos de conocimiento.',
+          'Tu configuración, incluidas las direcciones y claves de los servicios de modelos que agregas tú mismo.',
+          'Modelos descargados: el modelo de búsqueda, opcionalmente un modelo de lenguaje, modelos de voz para notas de voz y de video y, en Windows, los modelos de reconocimiento de texto.',
+          'Lo que capturas en la app (un documento escaneado, una foto, una nota de voz o de video). La cámara y el micrófono solo graban después de que toques para empezar, y el resultado se agrega a la colección que elegiste como cualquier otro archivo. La voz se convierte en texto en tu dispositivo, nunca en un servicio.',
+          'El lugar de lo que capturas. <em>Guardar el lugar de las capturas</em> (Configuración → General) viene activado de forma predeterminada y se puede desactivar en cualquier momento. Antes de la primera captura, la app explica por qué y después pide permiso al sistema una sola vez; si lo rechazas, las capturas se guardan sin lugar. La posición se guarda con la captura, junto con la localidad más cercana, que la app busca en tu dispositivo. El lugar se queda en tus dispositivos y nunca se me envía. Solo sale de ellos junto con los fragmentos a los que pertenece, cuando usas un servicio de modelos que agregaste (3), Claude u otro agente de IA que busca en tus colecciones (5, 6), o tus propios dispositivos vinculados (7).',
+        ],
+      },
+      {},
+      {},
+      {},
+      {},
+      {
+        ol: [
+          '<strong>Descargas de modelos de Hugging Face.</strong> En el primer arranque, la app pregunta antes de descargar de huggingface.co su modelo de búsqueda y, si quieres uno, un modelo de lenguaje. Si buscas otros modelos en la app, tus palabras de búsqueda van a Hugging Face. No se envía contenido de documentos, cuenta ni token. Hugging Face ve la solicitud y tu dirección IP, con arreglo a <a href="https://huggingface.co/privacy">su política de privacidad</a>. Los modelos de voz para notas de voz y de video, descargados cuando tú lo eliges, proceden de huggingface.co y, para un archivo pequeño, de github.com, en las mismas condiciones. Cuando se agrega el primer documento con una posición, la app descarga una vez la lista de lugares de GeoNames de download.geonames.org; solo se envía la solicitud de descarga, ninguna posición.',
+          '<strong>Modelos de reconocimiento de texto en Windows.</strong> La primera vez que la app de Windows lee texto de una imagen o de una página escaneada, descarga tres pequeños archivos de reconocimiento de texto (unos 13 MB) de huggingface.co, sin preguntar por separado. Solo se envía la solicitud de descarga. En iPhone, iPad y Mac, la app usa el reconocimiento de texto integrado de Apple y no descarga nada para ello.',
+          '<strong>Servicios de modelos que agregas.</strong> Si conectas un servicio como OpenAI, Azure OpenAI, Anthropic, Google Gemini, otro servicio compatible con OpenAI, Ollama o un servidor propio, la app envía a ese servicio lo que la tarea necesita: tu pregunta y los fragmentos encontrados para ella, cada uno con cuándo, dónde y con qué dispositivo se registró, si se sabe; para tablas, resúmenes y el grafo de conocimiento, el texto de los fragmentos que se procesan; imágenes de páginas si usas un modelo que lee imágenes. Un modelo de búsqueda o de reordenamiento que se ejecuta en un servicio recibe el texto que tiene que procesar y, en el caso de un modelo de búsqueda, todo el texto de los documentos que indexas. Cada clave se envía solo al servicio para el que la introdujiste. Lo que ocurre allí se rige por la política de privacidad de ese servicio.',
+          '<strong>Apple Intelligence.</strong> El modelo de Apple se ejecuta en tu dispositivo. Donde Apple ofrece Private Cloud Compute y eliges esa opción, las solicitudes se procesan en los servidores de Apple con arreglo a las condiciones de Apple.',
+          '<strong>Acceso para agentes de IA (Mac y Windows, desactivado de forma predeterminada).</strong> Si lo activas, los programas de la misma computadora que tengan su clave de acceso pueden usar tus colecciones: de forma predeterminada pueden buscar y leer en ellas; agregar archivos o cambiar grafos y tablas requiere más interruptores. Los fragmentos que encuentran llevan cuándo, dónde y con qué dispositivo se registraron, si se sabe. Solo escucha en tu propia computadora. Una opción adicional, también desactivada de forma predeterminada, lo abre a los dispositivos de tu red local: solo se aceptan direcciones de red privadas y sigue haciendo falta la clave de acceso, pero la conexión no está cifrada, así que úsalo solo en una red de confianza.',
+          '<strong>Claude Code como modelo de la app.</strong> Si conectas Claude Code (u otro agente) como modelo, las solicitudes de modelo de la app, con sus fragmentos, van a ese agente y de ahí al servicio de modelos que use, con tu propia cuenta en ese servicio.',
+          '<strong>Tus propios dispositivos (desactivado de forma predeterminada).</strong> Si vinculas tus dispositivos en la app, intercambian las colecciones que les pones a disposición, las preguntas y los fragmentos para ellas, y las solicitudes de modelo, directamente por tu propia red y cifrados. Nada pasa por un servidor mío. Para un informe de sellos de tiempo, un dispositivo vinculado puede obtener de tu otro dispositivo los datos de sello de tiempo de los archivos que elegiste y, si eliges el paquete completo, sus originales, sin un toque allí. Cada uno de tus dispositivos recibe un aviso cuando esto ocurre y el dispositivo de origen lleva un registro; puedes desactivar este permiso en cada dispositivo. Para una suscripción, tus dispositivos vinculados también intercambian la lista de dispositivos que crean informes (nombre, ID del dispositivo, último uso y un hash con sal del identificador de la computadora, de modo que una carpeta de datos copiada cuenta como un dispositivo propio).',
+          '<strong>Enlaces e imágenes.</strong> Los enlaces de la app, incluidos los de la respuesta de un modelo, se abren en tu navegador. Si un modelo escribe en una respuesta la dirección de una imagen de la web, la app puede cargar esa imagen al mostrar la respuesta.',
+          '<strong>Compartir y exportar.</strong> Los archivos salen de la app cuando los compartes o los guardas tú mismo.',
+          '<strong>Sellos de tiempo (solo después de que los actives).</strong> Para demostrar más adelante que un archivo existía exactamente así a más tardar en un momento determinado, la app calcula en tu dispositivo sumas de comprobación de tus archivos y de sus detalles (ruta, dispositivo, lugar, otros detalles), las mezcla con valores aleatorios y las combina en un único valor de 32 bytes. Solo se envía este valor, a calendarios públicos de OpenTimestamps, que lo escriben en la cadena de bloques de Bitcoin. Más adelante la app les pide la confirmación y pide a exploradores públicos de bloques de Bitcoin las cabeceras de bloque que comprueba. No se envía ningún archivo, nombre de archivo, ruta ni contenido, y el valor no revela ninguno de ellos. Los calendarios reciben tu dirección IP, la hora y el valor de 32 bytes; los exploradores de bloques reciben tu dirección IP, la hora y el número del bloque por el que pregunta la app. Las solicitudes no llevan ningún identificador de la app ni tuyo. No gestiono ninguno de estos servicios. Actualmente la app usa los calendarios alice.btc.calendar.opentimestamps.org, bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com y btc.calendar.catallaxy.com y los exploradores de bloques blockstream.info y mempool.space. Si uno de ellos deja de funcionar, una actualización de la app puede sustituirlo por otro servicio público del mismo tipo; entonces actualizo esta lista y salen los mismos datos que antes. No se envía nada antes de que confirmes la explicación con <em>Activar</em>; puedes desactivar los sellos de tiempo en cualquier momento en Configuración → General y entonces no sale del dispositivo ninguna solicitud para ellos. Los sellos de tiempo que ya existen se quedan en tu dispositivo.',
+          '<strong>Servidor de compras (solo para compras en esta web).</strong> La app consulta mi servidor de compras en <code>https://programmiere.de/matrix-kauf/</code> cuando inicias una compra en esta web (si la compra está disponible y luego la espera del recibo), cuando restauras una compra o introduces una clave de compra, cuando hay que renovar el puesto de dispositivo de una suscripción (cuando al recibo del puesto le quedan menos de 7 días), cuando ves o liberas puestos de dispositivo o abres desde la app el portal de clientes de Paddle y, como máximo una vez al día, si se reembolsó una compra. Un dispositivo con la clave de compra también puede obtener un puesto para un iPhone, iPad o Mac de la App Store vinculado; entonces envía el nombre de ese dispositivo y su identificador con hash. Lo que envía la app y lo que guarda el servidor está en <a href="#purchase-server">Compras</a>. Salvo que inicies una compra en esta web o introduzcas una clave de compra, la app nunca contacta con este servidor; las versiones de la App Store nunca lo contactan.',
+        ],
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+        ul: [
+          'los identificadores de Paddle de la transacción (<code>txn_…</code>), la suscripción (<code>sub_…</code>), el cliente (<code>ctm_…</code>) y de los ajustes como reembolsos o contracargos, el producto, su estado y sus fechas (compra, periodo de suscripción, reembolso);',
+          'para un informe único, el identificador del caso (un número aleatorio generado por la app, que no dice nada de su contenido);',
+          'un hash de la clave de compra, nunca la clave en sí;',
+          'para una suscripción, su lista de dispositivos: un identificador de dispositivo con doble hash, el nombre del dispositivo que envía la app, cuándo se agregó y se vio por última vez el dispositivo y cuándo se liberó un puesto al instante por última vez;',
+          'los identificadores de los mensajes de Paddle que ya ha procesado, para que ninguno se cuente dos veces.',
+        ],
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+    ],
+  },
+  termsWebsite: {
+    body: [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+        p: '<strong>Informe único</strong> (pago único): para un caso. Cubre los archivos del caso en el momento de la compra y los agregados hasta 30 días después de la fecha de compra. Los archivos agregados más tarde requieren una compra nueva o una suscripción en curso. Puedes volver a emitir el mismo informe en cualquier momento, sin límite de tiempo, también en otro idioma ofrecido o con menos archivos.',
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+    ],
+  },
+  terms: {
+    body: [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+        p: 'Informe único: para un caso. Cubre los archivos del caso en el momento de la compra y los agregados hasta 30 días después de la fecha de compra según el justificante de compra de Apple. Los archivos agregados más tarde requieren una compra nueva o una suscripción en curso. Puedes volver a emitir el mismo informe en cualquier momento, sin límite de tiempo, también en otro idioma ofrecido o con menos archivos.',
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+        p: 'Al usar la app, respeta las condiciones de terceros que se apliquen, por ejemplo las de tu contrato de telefonía celular o de internet y las de los servicios de modelos que configures tú mismo en la app.',
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+        p: 'Si la app no cumple una garantía aplicable, puedes avisar a Apple; Apple te reembolsa entonces el precio de compra que pagaste por la app o por una compra dentro de la app. Más allá de eso, Apple, en la medida en que la ley lo permita, no tiene ninguna obligación de garantía respecto de la app; cualquier otra pretensión, pérdida, daño y costo por el incumplimiento de una garantía corre de mi cuenta. Tus pretensiones legales frente a Apple Distribution International Ltd. como vendedor no se ven afectadas.',
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+    ],
+  },
+};

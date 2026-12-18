@@ -1,7 +1,8 @@
 // Deutsche Texte der Matrix-Verkaufsseiten. Fertig und maßgeblich: terms (Original der App-Store-Bedingungen für
 // Deutschland, Österreich, Schweiz; Quelle ~/matrix/rechtstexte/nutzungsbedingungen-de.md) und termsWebsite (deutsche
 // Fassung der Website-Bedingungen, auf der englischen Seite unter #de). Dazu die kurzen Bedienwörter (common, shop).
-// Noch zu übersetzen: plans, matrix, pricing, buy, refunds, privacy; bis dahin steht de nicht in enabled.ts.
+// Alle Abschnitte übersetzt; Anrede in common bis buy: du (wie die App); refunds, privacy: Sie, passend zu termsWebsite/terms
+// (maßgeblich, unverändert).
 // Aufbau und Regeln wie en.ts.
 
 export default {
@@ -10,7 +11,7 @@ export default {
     hint: 'Diese Seite gibt es auf Deutsch.',
     hintOpen: 'Auf Deutsch lesen',
     hintClose: 'Schließen',
-    translationNotice: 'Dies ist eine Übersetzung. Verbindlich ist nur das <a href="{original}">Original</a> auf Englisch oder Deutsch.',
+    translationNotice: 'Dies ist eine Übersetzung zur Orientierung. Verbindlich ist nur das <a href="{original}">Original</a> auf Englisch oder Deutsch.',
     lastUpdated: 'Stand {date}',
   },
 
@@ -22,6 +23,380 @@ export default {
     refunds: 'Erstattung',
     privacy: 'Datenschutz',
     cancel: 'Verträge hier kündigen',
+  },
+
+  plans: {
+    once: 'einmalig',
+    perYear: 'pro Jahr',
+    offerName: 'Nachweisbericht: {name}', // search engine data only
+    single: { name: 'Einzelbericht', line: 'Ein Fall. Dateien, die bis zu 30 Tage nach dem Kauf hinzukommen, sind abgedeckt; den Bericht kannst du jederzeit neu ausstellen.' },
+    personal: { name: 'Persönlich', line: 'Berichte für alle deine Fälle, auf bis zu 3 Geräten, die Berichte erzeugen.' },
+    family: { name: 'Familie', line: 'Berichte für alle deine Fälle, mit einem Kaufschlüssel für bis zu 18 Geräte, die Berichte erzeugen, geteilt innerhalb deiner Familie.' },
+  },
+
+  // Product page /projects/matrix/
+  matrix: {
+    title: 'Matrix LLM: Frag deine Dokumente, offline',
+    description: 'Matrix LLM beantwortet Fragen zu deinen eigenen PDF-, Word- und Excel-Dateien und zeigt die Passage, auf der jede Antwort beruht. Kostenlos im Apple App Store und im Microsoft Store; Zeitstempel-Berichte für deine Dateien sind kostenpflichtig. Die Modelle laufen auf dem Gerät.',
+    jsonldDescription: 'Frag deine eigenen Dokumente auf iPhone, iPad, Mac und Windows, offline. Jede Antwort kommt mit der genauen Passage, auf der sie beruht. Versieh deine Dateien kostenlos mit Zeitstempeln; Nachweisberichte sind kostenpflichtig.',
+    who: { ai: 'KI', rules: 'Regeln' }, // small badges: the model decides / deterministic code does
+    hero: {
+      kicker: 'Matrix LLM · iPhone, iPad, Mac und Windows',
+      h1: 'Frag deine Dokumente auf Mac, PC oder iPhone, offline.',
+      lead: 'Füge Verträge, Vorschriften oder Berichte hinzu und frag in ganz normalen Worten. Jede Antwort zeigt die genaue Passage, auf der sie beruht. Die Modelle laufen auf dem Gerät, deine Dokumente bleiben also dort.',
+      note: 'Kostenlos zum Herunterladen für iPhone, iPad, Mac und Windows. Die Oberfläche gibt es in 22 Sprachen. Zeitstempel-Berichte für deine Dateien sind kostenpflichtig: <a href="/projects/matrix/pricing/">Preise</a>.',
+      imgAlt: 'Matrix auf einem iPhone: eine Frage zu einem Beispielvertrag, beantwortet von Apples Modell auf dem Gerät, darunter die zitierte Passage.',
+      caption: 'Auf dem iPhone antwortet Apples Modell aus einem Beispielvertrag und zitiert die Passage.',
+    },
+    videoCaption: 'Ein kurzer Rundgang durch Matrix: Dokumente hinzufügen, eine Frage stellen, die zitierte Passage prüfen.',
+    plugin: {
+      kicker: 'Auch in Claude Code',
+      h2: 'Dieselbe Technik als Plugin für Claude Code.',
+      lead: 'Bei 442 Seiten EU-Verordnungen und einem Bericht brauchte Claude Code pro Frage 5,6-mal weniger Eingabe-Token, 2,5-mal weniger Ausgabe-Token und 20 statt 48 Sekunden.',
+      link: 'Zum Plugin',
+    },
+    assistant: {
+      kicker: 'Der Assistent',
+      h2: 'Du kannst ihn bitten, die App zu bedienen.',
+      lead: 'Du musst nicht wissen, was ein Vektor oder ein Wissensgraph ist. Frag in ganz normalen Worten: „Lege eine Sammlung namens Verträge an“, „Prüfe alle Lieferantenverträge auf Kündigungsfristen“, „Wechsle zum Stil Paper“. Der Assistent nutzt dieselben Werkzeuge wie ein KI-Agent und zeigt jeden Schritt.',
+      cards: {
+        asks: { h: 'Fragt, bevor er handelt', p: 'Alles, was etwas verändert, erscheint zuerst als Karte: was er tun wird und wie viel Arbeit das ist, zum Beispiel „Etwa 40 Modellanfragen“. Erst wenn du auf Ausführen tippst, läuft es.' },
+        noDelete: { h: 'Kann nichts löschen', p: 'Löschen gehört nicht zu seinen Werkzeugen. Die Einstellungen, die er ändern darf, stammen aus einer festen Liste, nie Schlüssel oder Endpunkte.' },
+        result: { h: 'Zeigt das Ergebnis', p: 'Nach einem Schritt öffnet er das Ergebnis: die Sammlung, den Tabellenlauf, den Begriff im Graphen, das Dokument.' },
+        help: { h: 'Eingebaute Hilfe', p: 'Auf „Wie füge ich Dateien hinzu?“ antwortet jedes Modell aus einer eingebauten Anleitung, mit einem Link „Zeig es mir“ zur richtigen Stelle.' },
+        stops: { h: 'Hört nach zwei Fehlschlägen auf', p: 'Scheitert dieselbe Aktion zweimal, hält er an und sagt, was schiefging und was du tun kannst.' },
+        limit: { h: 'Die Grenze', p: 'Die App zu bedienen setzt ein Modell voraus, das Werkzeuge aufrufen kann. Auf Apple-Geräten beantwortet Apples Modell auf dem Gerät die Hilfefragen, nicht die App-Aufgaben.' },
+      },
+    },
+    start: {
+      kicker: 'Die ersten fünf Minuten',
+      h2: 'Vom Download zur ersten Antwort mit Quellen.',
+      steps: {
+        model: { h: 'Modell wählen', p: 'Auf Apple-Geräten, die es anbieten, braucht Apples Modell keinen Download. Sonst, und unter Windows, lädt ein Tipp ein lokales Modell. Das Suchmodell wird im Hintergrund geladen; danach funktioniert alles offline. Unter Windows kommen das Suchmodell und, wenn du eines möchtest, ein Sprachmodell einmalig von Hugging Face, nachdem du zugestimmt hast.' },
+        sample: { h: 'Eine Beispielsammlung ausprobieren', p: 'Drei fertige Sammlungen: ein deutscher Beispielvertrag, die offizielle Unfallakte des US-Airways-Flugs, der auf dem Hudson landete, und Wikipedia-Artikel zu den Panama Papers.' },
+        own: { h: 'Eigene Dateien hinzufügen', p: 'PDF, Word, Excel, PowerPoint, E-Mails, E-Books, ZIP-Archive, Fotos und Scans (mit Texterkennung: auf Apple-Geräten die eingebaute von Apple, unter Windows ein Modell, das bei der ersten Nutzung geladen wird). Auf Apple-Geräten kannst du eine Datei aus jeder anderen App an Matrix teilen; unter Windows ziehst du Dateien auf das Fenster.' },
+        attach: { h: 'Gleich eine Datei befragen', p: 'Häng sie mit der Büroklammer an eine Frage. Danach behältst du sie als Sammlung oder verwirfst sie.' },
+        cite: { h: 'Eine Quellenangabe antippen', p: 'Sie öffnet die genaue Passage; bei PDFs auf der richtigen Seite.' },
+      },
+    },
+    principle: {
+      kicker: 'Das Prinzip',
+      h2: 'Das Modell liest. Alles, was sich prüfen lässt, ist gewöhnlicher Code.',
+      lead: 'Das Sprachmodell kommt nur dort zum Einsatz, wo Sprache verstanden werden muss. Dokumente aufteilen, Verweisen folgen, Zitate prüfen, Quellen korrigieren und jeden Schritt protokollieren erledigt gewöhnlicher Code. Das ist reproduzierbar, und es fließt kein KI-Urteil ein.',
+      legend: 'Auf dieser Seite bedeutet {ai}: das Modell entscheidet; {rules}: festgelegter Code erledigt es.', // {ai}, {rules}: the badges of `who`
+      cards: {
+        sources: { h: 'Jede Antwort zeigt ihre Quellen', p: 'Bis hin zum wörtlichen Zitat im Original. Du kannst es anklicken und nachprüfen.' },
+        local: { h: 'Deine Daten bleiben lokal', p: 'Es läuft mit lokalen Modellen auf dem Gerät oder in deinem eigenen Netz. Nichts muss nach draußen.' },
+        logged: { h: 'Alles wird protokolliert', p: 'Jede Suche, jeder Treffer und jede automatische Korrektur wird protokolliert und lässt sich erneut abspielen.' },
+      },
+    },
+    ask: {
+      kicker: 'Eine Frage stellen',
+      h2: 'Es sucht, bevor es antwortet.',
+      lead: 'Du fragst einmal, und das Modell durchsucht die Dokumente selbst. Gewöhnlicher Code setzt ihm die Grenzen und prüft das Ergebnis.',
+      steps: {
+        prepare: { h: 'Dokumente vorbereiten', p: 'Sie werden entlang ihrer tatsächlichen Gliederung aufgeteilt: Artikel, Abschnitte. Jedes Stück bekommt ein Embedding, einen Vektor, der für seine Bedeutung steht, sodass die Suche nach Bedeutung arbeitet und nicht nur nach Wörtern. Verweise wie „gemäß Art. 92 Abs. 1“ werden mit ihrem Ziel verknüpft.' },
+        search: { h: 'Suchen, lesen, erneut suchen', p: 'Das Modell formuliert eigene Suchanfragen, öffnet Passagen, folgt Verweisen und sucht mit den gefundenen Begriffen erneut, bis es genug Belege hat oder sein Budget aufgebraucht ist.' },
+        guard: { h: 'Leitplanken', p: 'Ein Suchbudget begrenzt die Kosten. Wächter verhindern, dass es sich im Kreis dreht. Eine Antwort ohne jede Suche wird verworfen.' },
+        answer: { h: 'Nur aus dem Gefundenen antworten', p: 'Jede Aussage trägt die Nummer ihrer Quelle: [1], [2], [3].' },
+        check: { h: 'Die Antwort prüfen', p: 'Die Prüfungen im nächsten Abschnitt laufen bei jeder Antwort. Dann wird alles mit anklickbaren Quellen und vollständigem Protokoll angezeigt.' },
+      },
+      shotAlt: 'Matrix auf einem Mac: eine Frage zu einem Beispielvertrag, eine Antwort in zwei Sätzen mit Zitaten und sechs Quellpassagen, die zitierte ist markiert.',
+      shotCaption: 'Auf einem Mac läuft Qwen3.6 35B auf dem Gerät und antwortet aus dem Beispielvertrag: sechs Quellen, die zitierte ist markiert. Der Prompt Inspector zeigt genau, was das Modell gesehen hat.',
+    },
+    checks: {
+      kicker: 'Prüfung der Quellenangaben',
+      h2: 'Es prüft jede Quellenangabe.',
+      lead: 'Nach jeder Antwort geht eine Reihe von Prüfungen in gewöhnlichem Code jede Quellenangabe durch.',
+      steps: {
+        exists: { h: 'Gibt es die Quelle?', p: 'Jedes [n] wird gegen die Liste der tatsächlich abgerufenen Quellen geprüft.' },
+        quote: { h: 'Steht das Zitat wirklich da?', p: 'Zitierte Worte werden im Original gesucht. Werden sie nicht gefunden, bekommt die Antwort ein Warnzeichen.' },
+        says: { h: 'Sagt die Quelle das?', p: 'Zwei unabhängige Signale: gemeinsame Schlüsselbegriffe (juristische Verweise zählen dreifach) und Nähe in der Bedeutung.' },
+        fix: { h: 'Nur korrigieren, wenn beide übereinstimmen', p: 'Nur dann wird die Markierung zur richtigen Quelle verschoben und mit „→ 3“ gekennzeichnet. Sonst gibt es nur einen Hinweis. Der Antworttext selbst wird nie umgeschrieben.' },
+      },
+    },
+    tables: {
+      kicker: 'Tabellen',
+      h2: 'Dieselbe Frage für jede Zeile, als Tabelle.',
+      lead: 'Wähle eine Sammlung oder lade eine eigene Liste hoch und stell für jede Zeile dieselbe Frage. Jede Antwort muss zu den Spalten passen, die du festlegst: Text, Zahl, Datum oder Auswahl.',
+      shotAlt: 'Tabellen in Matrix auf einem Mac: Passagen eines Beispielvertrags in Zeilen, mit den vom Modell gefüllten Antwortspalten Thema, Kernaussage, Gilt für und Datum.',
+      shotCaption: 'Eckdaten des Beispielvertrags, eine Zeile je Passage. Die getönten Spalten sind die Antworten des Modells; die Spalten wurden aus der Frage vorgeschlagen.',
+      cards: {
+        validated: { h: 'Antworten werden validiert', p: 'Fehlende oder falsch typisierte Felder werden in der Zelle angezeigt.' },
+        rows: { h: 'Aus Listen werden Zeilen', p: 'Fünf Punkte in einer Antwort werden fünf Zeilen, jede weiterhin mit ihrer Quellpassage verknüpft.' },
+        redo: { h: 'Einzelne Zeilen wiederholen', p: 'Einzelne Zeilen lassen sich mit einem stärkeren Modell neu ausführen. Doppelte werden zusammengeführt. Export nach Excel.' },
+      },
+      uses: 'Typische Anwendungen: eine Liste aller Pflichten einer Verordnung mit Adressat, Frist und Beleg · dieselbe Prüfung über Hunderte von Verträgen · eine erste Sichtung einer Kundenliste.',
+    },
+    graph: {
+      kicker: 'Der Wissensgraph',
+      h2: 'Wer womit zusammenhängt, mit einem Zitat für jede Verbindung.',
+      lead: 'Das Modell liest jede Passage und zieht Dinge und ihre Beziehungen heraus: wer wofür zuständig ist, was welches Risiko mindert, wem was gehört. Jede Verbindung trägt ein wörtliches Zitat aus dem Original.',
+      shotAlt: 'Nahaufnahme des Matrix-Wissensgraphen: Entitäten wie Risikoanalyse, Menschenrechtsschulung und Wassernutzung, verbunden durch Beziehungen wie MITIGATES und APPLIES_TO.',
+      shotCaption: 'Herangezoomt: Entitäten und typisierte Beziehungen wie MITIGATES, OWNS, APPLIES_TO.',
+      cards: {
+        quotes: { h: 'Zitate werden verifiziert', p: 'Eine Verbindung, deren Zitat sich nicht finden lässt, wird zuerst repariert und nicht stillschweigend verworfen. Sagt das Zitat das Gegenteil („darf nicht …“), wird die Verbindung markiert.' },
+        merged: { h: 'Doppelte zusammengeführt', p: '„BaFin“ und „Bundesanstalt für Finanzdienstleistungsaufsicht“ werden zu einem Knoten. Jede Zusammenführung wird protokolliert und lässt sich von Hand rückgängig machen.' },
+        vocabulary: { h: 'Dein eigenes Vokabular', p: 'Die Rohbezeichnungen bleiben, wie sie sind. Eine umschaltbare „Sicht“ bildet sie auf dein eigenes Vokabular ab, ohne erneut zu extrahieren.' },
+        topics: { h: 'Themen und Zusammenfassungen', p: 'Der Graph wird in Cluster geteilt, jeder mit einer kurzen Zusammenfassung; sie dienen als Inhaltsverzeichnis der ganzen Sammlung. Export nach PowerPoint.' },
+        retried: { h: 'Fehlschläge werden wiederholt', p: 'Passagen, die scheitern, kommen in Quarantäne und werden erneut versucht. Jeder Fund landet in einer Prüfwarteschlange.' },
+        quality: { h: 'Die Qualität hängt vom Modell ab', p: 'Ein lokales Modell der 30B-Klasse liefert schnell eine erste Karte, gut zur Orientierung, aber kein Beleg. Ein Spitzenmodell kommt an „prüfungsreif“ heran.' },
+      },
+    },
+    platforms: {
+      kicker: 'Plattformen',
+      h2: 'Ein Kern für Mac, Windows, iPhone und Browser.',
+      lead: 'Alles Wichtige steckt in einem einzigen Kern, geschrieben in Rust. Die Apps darüber sind schlank.',
+      cards: {
+        iphone: { h: 'iPhone und iPad', p: 'Vollständig offline: Die Suche läuft auf der Neural Engine, der Chat mit einem lokalen Modell auf der GPU. Dateien kommen über das Teilen-Menü jeder App herein.' },
+        mac: { h: 'Mac', p: 'Dieselbe App. Zusätzlich können Claude Code und andere KI-Agenten die laufende App über MCP nutzen (Model Context Protocol, der Standardweg, auf dem Agenten Werkzeuge aufrufen).' },
+        windows: { h: 'Windows', p: 'Dieselbe App für 64-Bit-PCs. Lokale Modelle laufen über Vulkan auf der Grafikkarte (AMD, NVIDIA, Intel), sonst auf dem Prozessor. Auch der MCP-Zugang für Agenten ist da, standardmäßig aus. Die App braucht 8 GB Arbeitsspeicher, empfohlen sind 16 GB.' },
+        browser: { h: 'Browser', p: 'Ein Linux-Container in deinem eigenen Netz. Nutzer installieren nichts.' },
+      },
+    },
+    // Labels of the drawing next to "Platforms"; keep them short, they sit in small boxes.
+    flow: {
+      title: 'Wie Matrix eine Frage beantwortet',
+      desc: 'Dokumente gehen in ein Telefon. Auf dem Gerät werden sie aufgeteilt, eingebettet und durchsucht; die Antwort kommt mit dem genauen Quellsatz und seiner Fundstelle zurück.',
+      pages: 'Tausende Seiten',
+      offline: 'Flugmodus',
+      split: 'aufteilen',
+      embed: 'einbetten',
+      search: 'suchen & lesen',
+      answer: 'Antwort',
+      exact: 'genauer Satz + Fundstelle',
+    },
+    models: {
+      kicker: 'Jedes Modell',
+      h2: 'Nutze ein beliebiges Modell oder nur lokale.',
+      lead: 'Alle Modellverbindungen werden an einer Stelle verwaltet, und jede ist der Aufgabe zugeordnet, die sie gut erledigt.',
+      cards: {
+        device: { h: 'Auf dem Gerät', p: 'Modelle von Hugging Face, in der App gesucht und geladen, auf jeder Plattform. Auf Apple-Geräten auch Apples eingebautes Modell, ohne Download.' },
+        search: { h: 'Suchmodelle', p: 'Embedding- und Reranking-Modelle für die Suche, auch offline.' },
+        gateway: { h: 'Gateway im Unternehmen', p: 'OpenAI-kompatible oder Azure-Endpunkte hinter deiner eigenen Infrastruktur.' },
+        cloud: { h: 'Cloud-Anbieter', p: 'Direkte Anbieter, wo das erlaubt ist, bewusst gewählt, von Fall zu Fall.' },
+        limits: { h: 'Grenzen je Modell', p: 'Anfragen pro Minute, Token-Budgets, parallele Anfragen, damit Gateways und Budgets nicht überlastet werden.' },
+        supported: { h: 'Nur, was das Modell kann', p: 'Werkzeugnutzung und Reasoning werden nur für Modelle eingeschaltet, die sie unterstützen.' },
+      },
+    },
+    failures: {
+      kicker: 'Wenn etwas ausfällt',
+      h2: 'Gegen echte Ausfälle getestet.',
+      cards: {
+        balancing: { h: 'Lastverteilung', p: 'Mehrere Endpunkte arbeiten wie ein Pool. Gedrosselte werden umgangen, bevor ein Ausweichmodell übernimmt.' },
+        streaming: { h: 'Streaming bei langsamen Gateways', p: 'Wird ein Proxy langsam, wechselt die App zum Streaming, damit die Verbindung nicht abläuft.' },
+        retries: { h: 'Wiederholungen', p: 'Vorübergehende Fehler werden mit wachsenden Wartezeiten wiederholt. Was immer wieder scheitert, wird übersprungen, statt den Lauf anzuhalten.' },
+        fallback: { h: 'Ausweichmodell', p: 'Liefert ein Modell unbrauchbare Ausgabe, übernimmt ein Ersatzmodell, nur für diese eine Passage.' },
+        background: { h: 'Hintergrundaufgaben', p: 'Lange Läufe gehen im Hintergrund weiter, mit sichtbarem Fortschritt, und die App bleibt bedienbar.' },
+        temperature: { h: 'Temperatur', p: 'Auf iPhone und Mac beobachten lokale Modelle die Temperatur des Geräts und drosseln, statt zu überhitzen.' },
+      },
+    },
+    numbers: {
+      kicker: 'In Zahlen',
+      h2: 'Was ich gemessen habe.',
+      items: {
+        recall: { value: '25 von 30', text: 'Testfragen mit der richtigen Passage unter den ersten fünf Treffern, auf 1.592 Seiten in vier Sprachen (14 davon als allererster Treffer)' },
+        speed: { value: '56 ms', text: 'für eine Suche über 5.950 Passagen und 408 Diagrammseiten auf einem Mac' },
+        entities: { value: '4.385', text: 'Entitäten aus einem einzigen Geschäftsbericht extrahiert, jede Beziehung mit einem Zitat belegt' },
+        languages: { value: '22', text: 'Oberflächensprachen; Fragen und Dokumente können in verschiedenen Sprachen sein' },
+      },
+      note: 'Die Suchqualität messe ich laufend an festen Testfragen und den Passagen, die jede davon finden soll. Beurteilt wird die Qualität daran, nicht nach Eindruck.',
+      link: 'Wie Matrix mit Claude Code gebaut wurde', // the linked page is in English only
+    },
+    stamps: {
+      kicker: 'Zeitstempel-Nachweise',
+      h2: 'Später zeigen, dass eine Datei genau so existiert hat.',
+      lead: 'Matrix stempelt deine Dateien mit dem offenen Verfahren OpenTimestamps, auf deinem Gerät, kostenlos. Du zahlst nur für den Bericht zu einem Fall: ein PDF mit den Nachweisdateien.',
+      proves: 'Der Bericht belegt, dass jede Datei spätestens zum angegebenen Datum und zur angegebenen Uhrzeit genau so existierte, und jeder kann das ohne Matrix prüfen. Er belegt nicht, wer eine Datei erstellt hat, ob ihr Inhalt stimmt oder ob ein Gericht ihn anerkennt.',
+      cards: {
+        checksum: { h: 'Nur eine Prüfsumme verlässt das Gerät', p: 'Die App berechnet auf dem Gerät Prüfsummen deiner Dateien und schickt einen einzigen daraus gebildeten Wert von 32 Byte an öffentliche Zeitstempel-Kalender, die ihn in die Bitcoin-Blockchain schreiben. Es werden weder Datei noch Name noch Inhalt gesendet.' },
+        checked: { h: 'Von der App geprüft', p: 'Sobald die Bestätigung eintrifft, prüft die App den Bitcoin-Block selbst, statt den Kalendern zu vertrauen. Das Datum stammt aus den geprüften Blöcken, nie von der Uhr des Geräts.' },
+        without: { h: 'Ohne mich prüfbar', p: 'Der Bericht enthält je Datei eine <code>.ots</code>-Nachweisdatei. Jeder kann sie mit dem kostenlosen OpenTimestamps-Werkzeug oder auf opentimestamps.org prüfen, auch wenn es Matrix nicht mehr gibt.' },
+        free: { h: 'Kostenlos', p: 'Stempeln, der Status jeder Datei, Nachweise in der App prüfen und eine Vorschau des Berichts mit Wasserzeichen.' },
+        // {plans}: "Single report €14.99 · Personal €49.99 per year · …"; {salesNote}: salesNote below while buying here is not open yet
+        paid: { h: 'Kostenpflichtig', p: '{plans}. In den App-Store-Versionen über Apple; in Versionen außerhalb des App Stores, etwa unter Windows, über Paddle auf dieser Website{salesNote}.' },
+        not: { h: 'Was es nicht ist', p: 'Kein qualifizierter elektronischer Zeitstempel nach der EU-Verordnung eIDAS und keine Rechtsberatung. Ein Nachweis gilt ab dem Stempel, nicht ab dem Zeitpunkt, zu dem die Datei entstand.' },
+      },
+      salesNote: ' (der Kauf startet mit einem App-Update)', // inserted at {salesNote}, with its leading space
+      link: 'Preise und wie der Kauf funktioniert',
+    },
+    status: {
+      kicker: 'Stand der Dinge',
+      h2: 'Kostenlos herunterladen. Nachweisberichte sind kostenpflichtig.',
+      lead: 'Für iPhone, iPad, Mac und Windows, kostenlos im Apple App Store und im Microsoft Store. Fragen und Tabellen funktionieren mit dem Modell auf dem Gerät. Beim Wissensgraphen liefert ein lokales Modell schnell eine erste Karte und ein stärkeres Modell eine verlässlichere. Die Prüfungen laufen in beiden Fällen und zeigen, wo man der Ausgabe trauen kann.',
+      write: 'Schreib mir',
+      winget: 'Unter Windows 10 (Version 1809) oder neuer: <code>winget install {winId}</code>.',
+      legal: 'Was die App speichert und wann etwas dein Gerät verlässt: <a href="/projects/matrix/privacy/">Datenschutzerklärung</a>. Berichte kaufen: <a href="/projects/matrix/pricing/">Preise</a>, <a href="/projects/matrix/terms/website/">Bedingungen</a>, <a href="/projects/matrix/refunds/">Erstattung</a>.',
+    },
+  },
+
+  // Pricing page /projects/matrix/pricing/
+  pricing: {
+    title: 'Matrix LLM: Preise der Nachweisberichte',
+    description: 'Matrix stempelt deine Dateien kostenlos. Ein Bericht zu einem Fall kostet einmalig {single} oder ist in einem Jahresabo enthalten: Persönlich {personal}, Familie {family}. Verkauf über Paddle.', // {…}: prices
+    kicker: 'Zeitstempel-Nachweise', // after "Matrix LLM ·"
+    h1: 'Preise der Nachweisberichte',
+    lead: 'Matrix stempelt deine Dateien mit dem offenen Verfahren OpenTimestamps, auf deinem Gerät, kostenlos. Du zahlst für den Bericht zu einem Fall: ein PDF mit den Nachweisdateien.',
+    proves: 'Der Bericht belegt, dass jede Datei spätestens zum angegebenen Datum und zur angegebenen Uhrzeit genau so existierte, und jeder kann das ohne Matrix prüfen. Er belegt nicht, wer eine Datei erstellt hat, ob ihr Inhalt stimmt oder ob ein Gericht ihn anerkennt.',
+    priceNote: 'Preise für Deutschland, inklusive Mehrwertsteuer. Beim Bezahlen siehst du den Preis für dein Land inklusive Umsatzsteuer, in deiner Währung, wo Paddle sie anbietet. Abos laufen ein Jahr und verlängern sich automatisch, bis du sie kündigst; vor einer Preiserhöhung informiert Paddle dich.',
+    closedNote: 'Der Kauf auf dieser Website startet mit einem Update der Matrix-App. Bis dahin kaufst du Berichte in Matrix aus dem Apple App Store (iPhone, iPad, Mac).', // shown while buying here is not open yet
+    get: {
+      kicker: 'Was du bekommst',
+      h2: 'Stempeln und Prüfen sind kostenlos. Den Bericht kaufst du.',
+      cards: {
+        free: { h: 'Kostenlos', p: 'Stempeln, der Status jeder Datei, Nachweise in der App prüfen und eine Vorschau des Berichts mit Wasserzeichen.' },
+        report: { h: 'Der Bericht', p: 'Ein PDF/A mit den Nachweisdateien, nach dem Kauf so oft, wie du möchtest: entweder das vollständige Paket (ZIP mit dem PDF, deinen Originaldateien und einem Prüfbefehl je Datei) oder nur das PDF mit eingebetteten Nachweisen.' },
+        without: { h: 'Ohne mich prüfbar', p: 'Jeder kann einen Nachweis mit der Datei und ihrer <code>.ots</code>-Datei prüfen: mit dem kostenlosen OpenTimestamps-Werkzeug, auf opentimestamps.org oder in Matrix selbst.' },
+        single: { h: 'Einzelbericht', p: 'Deckt die Dateien ab, die beim Kauf im Fall sind, und die bis zu 30 Tage danach hinzugefügten. Derselbe Bericht lässt sich jederzeit neu ausstellen, auch in einer anderen Sprache oder mit weniger Dateien. Er verfällt nicht.' },
+        subscriptions: { h: 'Persönlich und Familie', p: 'Berichte für alle deine Fälle, solange das Abo läuft. Persönlich: bis zu 3 Geräte, die Berichte erzeugen. Familie: ein Kaufschlüssel für bis zu 18 solche Geräte, geteilt innerhalb deiner Familie. Koppeln, Suche, Stempeln und das erneute Ausstellen bestehender Berichte funktionieren auf beliebig vielen Geräten.' },
+        places: { h: 'Geräteplätze', p: 'Ein Platz wird frei, wenn sich ein Gerät 30 Tage lang nicht gemeldet hat, oder sofort, wenn du ihn in der App freigibst, einmal alle 30 Tage. Nach dem Ende eines Abos lassen sich damit erzeugte Berichte weiter neu ausstellen, aber nicht mehr erweitern.' },
+      },
+    },
+    how: {
+      kicker: 'So funktioniert der Kauf',
+      h2: 'In der App gekauft, bei Paddle bezahlt.',
+      steps: {
+        start: { h: 'In der App beginnen', p: 'Bei einem Fall für einen Einzelbericht, oder oben im Tab „Fälle“ für ein Abo. Die App öffnet den Bezahlvorgang auf dieser Website.' },
+        pay: { h: 'Bei Paddle bezahlen', p: 'Paddle wickelt Zahlung, Rechnung, Umsatzsteuer und Verlängerungen ab. Deine Karten- oder Kontodaten gehen nur an Paddle.' },
+        key: { h: 'Kaufschlüssel aufbewahren', p: 'Die App erhält den Kauf und zeigt einen Kaufschlüssel. Ein Konto gibt es nicht: Der Schlüssel stellt den Kauf auf einer neuen Installation wieder her.' },
+      },
+    },
+    where: {
+      kicker: 'Welche Version wo kauft',
+      h2: 'Diese Website oder der App Store.',
+      p1: 'Der Kauf auf dieser Website ist für Matrix-Versionen gedacht, die nicht aus dem Apple App Store stammen, etwa Matrix für Windows{salesNote}. Matrix aus dem Apple App Store (iPhone, iPad und Mac) bietet Berichte als In-App-Käufe über Apple an, nach Apples Bedingungen.',
+      salesNote: ' (er startet mit einem App-Update; bis dahin sagt die App, dass kostenpflichtige Berichte bald kommen)', // inserted at {salesNote}
+      p2: 'Ein hier gekauftes Abo „Persönlich“ oder „Familie“ gilt auch für ein iPhone, iPad oder einen Mac aus dem App Store, wenn das Gerät mit einem deiner Geräte gekoppelt ist, auf dem das Abo läuft. Jedes solche Gerät belegt einen der Plätze des Abos.',
+    },
+    seller: {
+      kicker: 'Wer verkauft',
+      h2: 'Paddle ist der Verkäufer.',
+      // Paddle requires this sentence in English, word for word; other languages keep it and may add a translation.
+      mor: 'Den Bestellvorgang führt unser Online-Wiederverkäufer Paddle.com durch. Paddle.com ist bei allen Bestellungen Verkäufer (Merchant of Record). Im englischen Wortlaut: „Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders.“',
+      p1: 'Paddle verkauft an dich nach seinen <a href="{paddleBuyerTerms}">Käuferbedingungen</a>. Ich, {author}, entwickle Matrix und bin für das verantwortlich, was es tut; meine <a href="/projects/matrix/terms/website/">Bedingungen für Käufe auf dieser Website</a> gelten für die App und den Bericht.',
+      cancelH: 'Kündigen oder Geld zurück',
+      cancel: 'Ein Abo kannst du jederzeit auf <a href="{paddlePortal}">paddle.net</a> kündigen (oder mit dem Link in Paddles Bestätigungs-E-Mail); es endet dann nach dem bezahlten Jahr. Innerhalb von 14 Tagen nach jeder Zahlung, auch nach Verlängerungen, bekommst du ohne Angabe von Gründen den vollen Betrag zurück: Beantrage es auf paddle.net, und wenn Paddle ablehnt, erstatte ich es selbst über Paddle (<a href="/projects/matrix/refunds/">Erstattungsbedingungen</a>).',
+      questions: 'Fragen: <a href="mailto:{email}?subject=Matrix%20purchase">{email}</a>.',
+    },
+  },
+
+  // Checkout page /projects/matrix/buy/ (opened by the app; not indexed)
+  buy: {
+    title: 'Matrix LLM: Kaufen',
+    description: 'Bezahlvorgang für Matrix-Nachweisberichte.',
+    meta: 'Bezahlen', // after "Matrix LLM ·"
+    h1: 'Nachweisberichte kaufen',
+    preparing: 'Der Bezahlvorgang wird vorbereitet …',
+    again: 'Bezahlvorgang erneut öffnen',
+    sandbox: 'Sandbox: nur Testzahlungen, es wird nichts abgebucht.',
+    small: 'Den Bestellvorgang führt unser Online-Wiederverkäufer Paddle.com durch. Paddle.com ist bei allen Bestellungen Verkäufer (Merchant of Record). Im englischen Wortlaut: „Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders.“ Diese Seite lädt Paddles Bezahlvorgang, der eigene Cookies von Paddle setzen kann; siehe <a href="/projects/matrix/privacy/">Datenschutzerklärung</a>.',
+    // Status line while the page works
+    unavailable: 'Käufe sind derzeit nicht möglich.',
+    incomplete: 'Dieser Link ist unvollständig. Starte den Kauf noch einmal in Matrix.',
+    opening: 'Der Bezahlvorgang öffnet sich gleich.',
+    confirming: 'Zahlung eingegangen. Wird bestätigt …',
+    received: 'Zahlung eingegangen. Geh zurück zu Matrix: Der Kauf wird dort von selbst freigeschaltet.',
+    closed: 'Der Bezahlvorgang wurde geschlossen. Es wurde nichts abgebucht.',
+    // Heading once the product is known
+    products: { single: 'Nachweisbericht für einen Fall', personal: 'Nachweisberichte: Persönlich, jährlich', family: 'Nachweisberichte: Familie, jährlich' },
+  },
+
+  // Refund policy /projects/matrix/refunds/
+  refunds: {
+    title: 'Matrix LLM: Erstattungsbedingungen',
+    description: 'Erstattungen für Nachweisberichte und Abos von Matrix LLM, gekauft auf programmiere.de: innerhalb von 14 Tagen nach jeder Zahlung, auch nach Verlängerungen, ohne Angabe von Gründen, beantragt auf paddle.net.',
+    h1: 'Erstattungsbedingungen: Matrix LLM',
+    lede: 'Wenn ein Kauf auf dieser Website nicht das war, was Sie wollten, bekommen Sie Ihr Geld zurück: innerhalb von 14 Tagen nach jeder Zahlung, auch nach Verlängerungen, ohne Angabe von Gründen.',
+    body: [
+      { h2: 'Wer erstattet' },
+      { p: 'Käufe auf dieser Website verkauft Paddle.com, unser Wiederverkäufer und Merchant of Record. Paddle führt Erstattungen durch, nach seinen <a href="{paddleRefundPolicy}">Erstattungsbedingungen</a> und <a href="{paddleBuyerTerms}">Käuferbedingungen</a>. Diese Seite beschreibt, was ich darüber hinaus zusage; wo Paddles Bedingungen und diese Seite voneinander abweichen, gilt die für Sie günstigere Regel.' },
+      { h2: '14 Tage, ohne Angabe von Gründen' },
+      { p: 'Innerhalb von 14 Tagen nach einer Zahlung (ein Einzelbericht, ein neues Abo oder eine jährliche Verlängerung) bekommen Sie ohne Angabe von Gründen den vollen Betrag zurück. Wenden Sie sich zuerst an Paddle. Lehnt Paddle ab, schreiben Sie mir: Dann erstatte ich die Zahlung selbst über Paddle. Die einzige Ausnahme sind Belege für Betrug oder Missbrauch von Erstattungen. Ihre gesetzlichen Rechte, darunter ein gesetzliches Widerrufsrecht und Ihre Rechte bei Mängeln, bleiben unberührt.' },
+      { h2: 'So beantragen Sie eine Erstattung' },
+      { ol: [
+        'Gehen Sie auf <a href="{paddlePortal}">paddle.net</a>, wählen Sie <em>Look up my purchase</em> (Meinen Kauf nachschlagen) und suchen Sie Ihre Bestellung mit der E-Mail-Adresse, die Sie beim Bezahlen angegeben haben (oder nutzen Sie den Link in Paddles Zahlungsbeleg).',
+        'Wählen Sie <em>Request refund</em> (Erstattung beantragen).',
+      ] },
+      { p: 'In der EU hat Paddles Kundenportal außerdem eine Schaltfläche, mit der Sie den Kauf in den 14 Tagen danach widerrufen können; Sie erreichen das Portal über den Link <em>Manage subscription</em> (Abo verwalten) oder <em>Manage transaction</em> (Transaktion verwalten) in Paddles Bestätigungs-E-Mail. Paddle zahlt Erstattungen innerhalb von 14 Tagen zurück, nach Möglichkeit auf das Zahlungsmittel, mit dem Sie bezahlt haben. Geht etwas schief, schreiben Sie mir an <a href="mailto:{email}?subject=Matrix%20refund">{email}</a>.' },
+      { h2: 'Was eine Erstattung in der App ändert' },
+      { ul: [
+        'Einzelbericht: Der Fall gilt wieder als unbezahlt. Berichtsdateien, die Sie schon gespeichert haben, behalten Sie.',
+        'Abo: Das erstattete Jahr schaltet keine Berichte mehr frei; damit bezahlte Fälle gelten wieder als unbezahlt. Eine Erstattung allein beendet die nächste Verlängerung möglicherweise nicht: Kündigen Sie das Abo sicherheitshalber zusätzlich.',
+      ] },
+      { h2: 'Ein Abo kündigen' },
+      { p: 'Kündigen ist nicht dasselbe wie eine Erstattung: Es verhindert die nächste Verlängerung. Sie können jederzeit auf <a href="{paddlePortal}">paddle.net</a> (<em>Cancel subscription</em>, Abo kündigen) oder über den Link in Paddles Bestätigungs-E-Mail kündigen; das Abo endet dann nach dem bezahlten Jahr.' },
+      { h2: 'Käufe im App Store' },
+      { p: 'Käufe im Apple App Store erstattet Apple, nach Apples Regeln (<a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>), nicht über Paddle.' },
+    ],
+  },
+
+  // Privacy policy /projects/matrix/privacy/ (address in the store listings)
+  privacy: {
+    title: 'Matrix LLM: Datenschutzerklärung',
+    description: 'Was die Matrix-LLM-App für iPhone, iPad, Mac und Windows speichert, wo, und wann etwas Ihr Gerät verlässt; was der Kaufserver und Paddle erhalten, wenn Sie auf dieser Website kaufen.',
+    h1: 'Datenschutzerklärung: Matrix LLM',
+    lede: 'Matrix LLM arbeitet auf Ihrem eigenen Gerät. Ich, der Entwickler, erhalte von der App nichts: keine Dokumente, keine Fragen, keine Nutzungsdaten, keine Absturzberichte. Es gibt kein Konto, keine Telemetrie, kein Tracking und keine Werbung. Die einzige Ausnahme ist ein Kauf auf dieser Website: Dann kommuniziert die App mit meinem Kaufserver über diesen Kauf, und nur darüber (siehe <a href="#purchases">Käufe</a>).',
+    body: [
+      { p: 'Diese Erklärung gilt für die Matrix-LLM-App auf iPhone, iPad, Mac und Windows und ihre Webversion sowie für den Kaufserver und die Bezahlseite auf dieser Website. Das Matrix-Plugin für Claude Code hat <a href="https://github.com/matthiasnordwig/matrix-mcp/blob/main/PRIVACY.md">eine eigene Datenschutzerklärung</a>.' },
+      { h2: 'Wer verantwortlich ist' },
+      { p: 'Matthias Nordwig, <a href="mailto:{email}">{email}</a>. Die Postanschrift steht im <a href="/impressum/">Impressum</a>. Für meinen Kaufserver bin ich der Verantwortliche. Für das, was Sie beim Bezahlen eingeben, ist Paddle als Verkäufer der Verantwortliche (siehe <a href="#purchases">Käufe</a>).' },
+      { h2: 'Was die App speichert, und wo' },
+      { ul: [
+        'Ihre Sammlungen: die Dokumente, die Sie hinzufügen, die daraus geschnittenen Passagen, der Suchindex, Antworten, Tabellen und Wissensgraphen.',
+        'Ihre Einstellungen, einschließlich der Adressen und Schlüssel von Modelldiensten, die Sie selbst hinzufügen.',
+        'Heruntergeladene Modelle: das Suchmodell, optional ein Sprachmodell, Spracherkennungsmodelle für Sprach- und Videonotizen und unter Windows die Modelle zur Texterkennung.',
+        'Was Sie in der App aufnehmen (ein gescanntes Dokument, ein Foto, eine Sprach- oder Videonotiz). Kamera und Mikrofon nehmen erst auf, nachdem Sie zum Starten getippt haben, und das Ergebnis wird wie jede andere Datei der Sammlung hinzugefügt, die Sie gewählt haben. Sprache wird auf Ihrem Gerät in Text umgewandelt, nie bei einem Dienst.',
+        'Der Ort dessen, was Sie aufnehmen. <em>Ort bei Aufnahmen speichern</em> (Einstellungen → Allgemein) ist standardmäßig an und lässt sich jederzeit ausschalten. Vor der ersten Aufnahme erklärt die App, warum, und bittet dann einmal das System um Erlaubnis; lehnen Sie ab, werden Aufnahmen ohne Ort gespeichert. Die Position wird mit der Aufnahme gespeichert, zusammen mit dem nächstgelegenen Ort, den die App auf Ihrem Gerät nachschlägt. Der Ort bleibt auf Ihren Geräten und wird nie an mich gesendet. Er verlässt sie nur zusammen mit den Passagen, zu denen er gehört, wenn Sie einen Modelldienst nutzen, den Sie hinzugefügt haben (3), Claude oder einen anderen KI-Agenten, der Ihre Sammlungen durchsucht (5, 6), oder Ihre eigenen gekoppelten Geräte (7).',
+      ] },
+      { p: 'All das bleibt im Datenordner der App auf Ihrem Gerät. Die App hat keine eigene Cloud-Synchronisierung; eine Datensicherung des Geräts, die Sie selbst einrichten, etwa iCloud-Backup oder Time Machine, kann den Ordner enthalten.' },
+      { p: 'Schlüssel für Modelldienste werden verschlüsselt in der Datenbank der App gespeichert. Der Schlüssel, der sie entschlüsselt, ist eine Datei im selben Ordner; das schützt also eine Kopie der Datenbank allein, nicht den ganzen Ordner.' },
+      { h2: 'Wann Daten Ihr Gerät verlassen' },
+      { p: 'Nur in den folgenden Fällen. Fast alle gehen von etwas aus, das Sie tun; beim Ortsverzeichnis, beim Download der Texterkennung unter Windows und bei Bildern in Antworten fragt die App nicht gesondert nach.' },
+      { ol: [
+        '<strong>Modell-Downloads von Hugging Face.</strong> Beim ersten Start fragt die App, bevor sie ihr Suchmodell und, wenn Sie eines möchten, ein Sprachmodell von huggingface.co herunterlädt. Suchen Sie in der App nach anderen Modellen, gehen Ihre Suchwörter an Hugging Face. Es werden keine Dokumentinhalte, kein Konto und kein Token gesendet. Hugging Face sieht die Anfrage und Ihre IP-Adresse, nach <a href="https://huggingface.co/privacy">seiner Datenschutzerklärung</a>. Die Spracherkennungsmodelle für Sprach- und Videonotizen, die Sie auf Wunsch herunterladen, kommen von huggingface.co und, für eine kleine Datei, von github.com, unter denselben Bedingungen. Wenn das erste Dokument mit einer Position hinzugefügt wird, lädt die App einmalig das Ortsverzeichnis von GeoNames von download.geonames.org herunter; gesendet wird nur die Download-Anfrage, keine Position.',
+        '<strong>Modelle zur Texterkennung unter Windows.</strong> Wenn die Windows-App zum ersten Mal Text aus einem Bild oder einer gescannten Seite liest, lädt sie ohne gesonderte Nachfrage drei kleine Dateien zur Texterkennung (etwa 13 MB) von huggingface.co herunter. Gesendet wird nur die Download-Anfrage. Auf iPhone, iPad und Mac nutzt die App die eingebaute Texterkennung von Apple und lädt dafür nichts herunter.',
+        '<strong>Modelldienste, die Sie hinzufügen.</strong> Verbinden Sie einen Dienst wie OpenAI, Azure OpenAI, Anthropic, Google Gemini, einen anderen OpenAI-kompatiblen Dienst, Ollama oder einen eigenen Server, sendet die App diesem Dienst, was die Aufgabe braucht: Ihre Frage und die dafür gefundenen Passagen, jeweils mit Zeit, Ort und Gerät der Aufnahme, soweit bekannt; bei Tabellen, Zusammenfassungen und dem Wissensgraphen den Text der Passagen, die gerade verarbeitet werden; Seitenbilder, wenn Sie ein Modell nutzen, das Bilder liest. Ein Suchmodell oder Reranker, der bei einem Dienst läuft, erhält den Text, den er verarbeiten soll, ein Suchmodell also den gesamten Text der Dokumente, die Sie indexieren. Jeder Schlüssel wird nur an den Dienst gesendet, für den Sie ihn eingegeben haben. Was dort geschieht, richtet sich nach der Datenschutzerklärung dieses Dienstes.',
+        '<strong>Apple Intelligence.</strong> Apples Modell läuft auf Ihrem Gerät. Wo Apple Private Cloud Compute anbietet und Sie diese Option wählen, werden Anfragen auf Apples Servern nach Apples Bedingungen verarbeitet.',
+        '<strong>Zugriff für KI-Agenten (Mac und Windows, standardmäßig aus).</strong> Schalten Sie ihn ein, können Programme auf demselben Computer, die seinen Zugriffsschlüssel haben, Ihre Sammlungen nutzen: Standardmäßig können sie sie durchsuchen und lesen; Dateien hinzufügen oder Graphen und Tabellen ändern erfordert weitere Schalter. Die Passagen, die sie finden, tragen Zeit, Ort und Gerät der Aufnahme, soweit bekannt. Er nimmt Verbindungen nur auf Ihrem eigenen Computer an. Eine zusätzliche Option, ebenfalls standardmäßig aus, öffnet ihn für Geräte im lokalen Netz: Es werden nur private Netzadressen akzeptiert, und der Zugriffsschlüssel ist weiterhin nötig, aber die Verbindung ist nicht verschlüsselt; nutzen Sie sie also nur in einem Netz, dem Sie vertrauen.',
+        '<strong>Claude Code als Modell der App.</strong> Verbinden Sie Claude Code (oder einen anderen Agenten) als Modell, gehen die Modellanfragen der App samt Passagen an diesen Agenten und von dort an den Modelldienst, den er nutzt, unter Ihrem eigenen Konto bei diesem Dienst.',
+        '<strong>Ihre eigenen Geräte (standardmäßig aus).</strong> Koppeln Sie Ihre Geräte in der App, tauschen sie die Sammlungen, die Sie ihnen zur Verfügung stellen, Fragen samt zugehörigen Passagen und Modellanfragen direkt über Ihr eigenes Netz und verschlüsselt aus. Nichts läuft über einen Server von mir. Für einen Nachweisbericht kann ein gekoppeltes Gerät die Nachweisdaten der von Ihnen gewählten Dateien von Ihrem anderen Gerät abrufen, bei Wahl des vollständigen Pakets auch deren Originale, ohne dass dort getippt werden muss. Jedes Ihrer Geräte wird benachrichtigt, wenn das geschieht, und das Quellgerät führt ein Protokoll; Sie können diese Berechtigung je Gerät abschalten. Bei einem Abo tauschen Ihre gekoppelten Geräte außerdem die Liste der Geräte aus, die Berichte erzeugen (Name, Geräte-ID, letzte Nutzung und ein gesalzener Hash der Kennung des Computers, damit ein kopierter Datenordner als eigenes Gerät zählt).',
+        '<strong>Links und Bilder.</strong> Links in der App, auch Links in der Antwort eines Modells, öffnen sich in Ihrem Browser. Schreibt ein Modell die Adresse eines Bildes aus dem Web in eine Antwort, kann die App dieses Bild laden, wenn sie die Antwort anzeigt.',
+        '<strong>Teilen und Export.</strong> Dateien verlassen die App, wenn Sie sie selbst teilen oder speichern.',
+        '<strong>Zeitstempel-Nachweise (nur nach dem Einschalten).</strong> Um später zu zeigen, dass eine Datei spätestens zu einem bestimmten Zeitpunkt genau so existierte, berechnet die App auf Ihrem Gerät Prüfsummen Ihrer Dateien und ihrer Angaben (Pfad, Gerät, Ort, weitere Angaben), mischt sie mit Zufallswerten und fasst sie zu einem einzigen Wert von 32 Byte zusammen. Nur dieser Wert wird gesendet, an öffentliche OpenTimestamps-Kalender, die ihn in die Bitcoin-Blockchain schreiben. Später fragt die App sie nach der Bestätigung und fragt öffentliche Bitcoin-Block-Explorer nach den Kopfdaten der Blöcke, die sie prüft. Es werden weder Datei noch Dateiname noch Pfad noch Inhalt gesendet, und der Wert verrät nichts davon. Die Kalender erhalten Ihre IP-Adresse, die Uhrzeit und den 32-Byte-Wert; die Block-Explorer erhalten Ihre IP-Adresse, die Uhrzeit und die Nummer des Blocks, nach dem die App fragt. Die Anfragen tragen keine Kennung der App oder von Ihnen. Ich betreibe keinen dieser Dienste. Die App nutzt derzeit die Kalender alice.btc.calendar.opentimestamps.org, bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com und btc.calendar.catallaxy.com sowie die Block-Explorer blockstream.info und mempool.space. Fällt einer davon aus, kann ein App-Update ihn durch einen anderen öffentlichen Dienst derselben Art ersetzen; ich aktualisiere dann diese Liste, und es gehen dieselben Daten hinaus wie zuvor. Bevor Sie die Erklärung mit <em>Einschalten</em> bestätigen, wird nichts gesendet; Sie können die Nachweise jederzeit unter Einstellungen → Allgemein ausschalten, danach verlässt keine Anfrage dafür das Gerät. Bestehende Nachweise bleiben auf Ihrem Gerät.',
+        '<strong>Kaufserver (nur für Käufe auf dieser Website).</strong> Die App fragt meinen Kaufserver unter <code>https://programmiere.de/matrix-kauf/</code>, wenn Sie auf dieser Website einen Kauf beginnen (ob der Kauf möglich ist, dann beim Warten auf den Beleg), wenn Sie einen Kauf wiederherstellen oder einen Kaufschlüssel eingeben, wenn der Geräteplatz eines Abos erneuert werden muss (wenn der Beleg für den Platz noch weniger als 7 Tage gilt), wenn Sie Geräteplätze ansehen oder freigeben oder Paddles Kundenportal aus der App öffnen, und höchstens einmal am Tag, ob ein Kauf erstattet wurde. Ein Gerät mit dem Kaufschlüssel kann auch einen Platz für ein gekoppeltes iPhone, iPad oder einen App-Store-Mac abrufen; es sendet dann den Namen und die gehashte Kennung dieses Geräts. Was die App sendet und was der Server speichert, steht unter <a href="#purchase-server">Käufe</a>. Solange Sie auf dieser Website keinen Kauf beginnen und keinen Kaufschlüssel eingeben, nimmt die App nie Kontakt zu diesem Server auf; die App-Store-Versionen nehmen nie Kontakt zu ihm auf.',
+      ] },
+      { p: 'Sonst wird nichts gesendet. Die App hat keine eigene Update-Prüfung; Updates kommen über den Apple App Store oder den Microsoft Store.' },
+      { h2: 'Käufe', id: 'purchases' },
+      { h3: 'Im App Store' },
+      { p: 'In den App-Store-Versionen (iPhone, iPad, Mac) werden Berichte bei Apple gekauft. Zahlung, Abo und Erstattungen wickelt Apple nach Apples Bedingungen und Datenschutzerklärung ab; ich erhalte keinen Namen, keine Adresse und keine Zahlungsdaten. Die App bewahrt Apples signierten Beleg (Produkt, Kaufdatum, Transaktionskennungen, den zugehörigen Fall) im Fall und im Berichtspaket auf, damit sich der Kauf ohne Server prüfen lässt. Geben Sie ein Berichtspaket an jemanden weiter, geht der Beleg mit. Die Nutzungsbedingungen für Nutzerinnen und Nutzer in Deutschland, Österreich und der Schweiz stehen <a href="/projects/matrix/terms/">hier</a>; überall sonst gilt Apples <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard-Lizenzvereinbarung</a>.' },
+      { h3: 'Auf dieser Website, über Paddle' },
+      // {salesNote}: privacy.salesNote while buying here is not open yet
+      { p: 'Matrix-Versionen, die nicht aus dem Apple App Store stammen, etwa Matrix für Windows, kaufen Berichte auf dieser Website (<a href="/projects/matrix/terms/website/">Bedingungen</a>){salesNote}. Verkäufer ist Paddle.com, unser Wiederverkäufer und Merchant of Record: Paddle.com Market Ltd in London, Vereinigtes Königreich (in den USA Paddle.com Inc., in Kanada Paddle.com (Canada) Ltd). Was Sie beim Bezahlen eingeben (etwa E-Mail-Adresse, Land, Postleitzahl und Zahlungsdaten), geht direkt an Paddle, das es als Verantwortlicher nach seiner <a href="{paddlePrivacy}">Datenschutzerklärung</a> verarbeitet, um zu verkaufen, abzurechnen, Steuern zu erheben und Betrug zu verhindern. Für das Vereinigte Königreich besteht ein Angemessenheitsbeschluss der Europäischen Kommission (im Dezember 2025 verlängert). In seinem Verkäufer-Dashboard zeigt Paddle mir jede Bestellung und den dazugehörigen Kunden, mit der E-Mail-Adresse und den Angaben zur Rechnungsadresse, die beim Bezahlen gemacht wurden (mindestens das Land); ich nutze sie nur, um Ihre Fragen zu beantworten, Erstattungen abzuwickeln und meine gesetzlichen Pflichten zu erfüllen, und kopiere sie nicht auf meinen Kaufserver. Rechtsgrundlagen sind die Erfüllung des Vertrags mit Ihnen und meine gesetzlichen Pflichten (Art. 6 Abs. 1 lit. b und c DSGVO).' },
+      { p: '<strong>Bezahlseite.</strong> Die Bezahlseite <code>/projects/matrix/buy/</code>, die die App in Ihrem Browser öffnet, fragt zuerst meinen Kaufserver, ob der Kauf möglich ist. Dann lädt sie von Paddles Servern Paddles Bezahlskript (Paddle.js) und Paddles Bezahlfenster: Paddle erhält Ihre IP-Adresse, Browserangaben und das, was Sie eingeben, und kann eigene Cookies setzen, für den Bezahlvorgang und die Betrugsabwehr, nach seiner Datenschutzerklärung. Nach der Zahlung sendet die Seite meinem Kaufserver die Transaktionsnummer und einen Hash Ihres Kaufschlüssels, damit der Kauf auch dann erfasst wird, wenn Paddles Nachricht sich verspätet. Rechtsgrundlage ist die Erfüllung des von Ihnen begonnenen Kaufs (Art. 6 Abs. 1 lit. b DSGVO). Alle anderen Seiten dieser Website setzen keine Cookies und laden nichts von anderen Servern.' },
+      { id: 'purchase-server', p: '<strong>Kaufserver.</strong> Nach der Zahlung teilt Paddle meinem Kaufserver (<code>https://programmiere.de/matrix-kauf/</code>, von mir auf einem Server in Deutschland beim Hoster webspace-verkauf.de betrieben) mit, dass der Kauf stattgefunden hat, und die App holt dort ihren Beleg ab. Der Server speichert nur:' },
+      { ul: [
+        'Paddles Kennungen der Transaktion (<code>txn_…</code>), des Abos (<code>sub_…</code>), des Kunden (<code>ctm_…</code>) und von Anpassungen wie Erstattungen oder Rückbuchungen, das Produkt, seinen Zustand und seine Daten (Kauf, Abozeitraum, Erstattung);',
+        'bei einem Einzelbericht die Kennung des Falls (eine von der App erzeugte Zufallszahl, die nichts über seinen Inhalt aussagt);',
+        'einen Hash des Kaufschlüssels, nie den Schlüssel selbst;',
+        'bei einem Abo seine Geräteliste: eine doppelt gehashte Gerätekennung, den Gerätenamen, den die App sendet, wann das Gerät hinzugefügt und zuletzt gesehen wurde, und wann ein Platz zuletzt sofort freigegeben wurde;',
+        'die Kennungen von Paddles Nachrichten, die er schon verarbeitet hat, damit keine doppelt gezählt wird.',
+      ] },
+      { p: 'Er speichert nicht Ihre E-Mail-Adresse, Ihren Namen, Ihre Postanschrift, Ihr Land, Ihre Zahlungsdaten oder Ihre IP-Adresse. Für eine Anfragegrenze gegen Missbrauch zählt der Server die Anfragen pro Minute unter einem Hash der IP-Adresse (bei IPv6 ihres Netzanteils), gebildet mit einem Schlüssel, der sich täglich ändert; die IP-Adresse selbst wird nie gespeichert, und jede Zählung wird nach ihrer Minute gelöscht. Wie bei jeder Seite dieser Website protokolliert der Webserver des Hosters jede Anfrage, auch die an den Kaufserver, mit IP-Adresse, Uhrzeit, angeforderter Adresse und Browserangaben. Bei der täglichen Rotation dieser Protokolle, spätestens nach einem Tag, wird der letzte Teil jeder IP-Adresse gelöscht (zum Beispiel 203.0.113.0); die Protokolle werden nach etwa sieben Tagen gelöscht. Die Hosting-Software erstellt daraus auch Zugriffsstatistiken.' },
+      { p: 'Aufbewahrung: Kaufdaten werden so lange gespeichert, wie sie zum Ausstellen von Belegen nötig sind. Einzelberichte verfallen nicht, daher gibt es keine feste Frist; auf Anfrage per E-Mail lösche ich sie, danach lässt sich der Beleg nicht mehr neu ausstellen. Geräteeinträge werden 90 Tage nach dem letzten Kontakt eines Geräts gelöscht, verarbeitete Nachrichtenkennungen nach 90 Tagen. Rechtsgrundlage ist die Erfüllung des Kaufvertrags (Art. 6 Abs. 1 lit. b DSGVO); für die Anfragegrenze ist es mein berechtigtes Interesse an einem sicheren Server (Art. 6 Abs. 1 lit. f DSGVO). Der Hoster (Webspace-Verkauf.de ISP e.K.) verarbeitet die Daten in meinem Auftrag. Kaufdaten gebe ich nur weiter, wo das Gesetz es verlangt, zum Beispiel an Steuerbehörden. Der Server akzeptiert nur verschlüsselte Verbindungen (HTTPS); seine Datenbank liegt außerhalb der Ordner der Website, und ihre Dateirechte erlauben nur meinem Konto auf dem Server das Lesen.' },
+      { id: 'customer-portal', p: '<strong>Kaufschlüssel und Paddles Kundenportal.</strong> Der Kaufschlüssel genügt der App, um Belege abzuholen und, bei einem Abo, Paddles Kundenportal ohne Anmeldung zu öffnen; dort zeigt Paddle Ihre Zahlungen und Rechnungen und lässt Sie das Zahlungsmittel ändern oder das Abo kündigen. Wer den Schlüssel hat, kann dasselbe tun, bei einem Familien-Abo auf bis zu 18 Geräten. Behandeln Sie den Schlüssel wie ein Passwort und teilen Sie ihn nur mit Menschen, die Sie auch Ihre Rechnungen sehen lassen würden.' },
+      { h2: 'KI-generierte Antworten und ihre Meldung' },
+      { p: 'Antworten, Zusammenfassungen, Tabellen und Beziehungen im Graphen schreibt ein Sprachmodell, und sie können falsch sein. Jede Antwort zeigt die Passagen, auf denen sie beruht. Matrix liefert keine eigenen Modelle; es führt das Modell aus, das Sie gewählt haben. Um eine unangemessene oder schädliche Antwort zu melden, nutzen Sie <em>Antwort melden</em> neben ihr. Die Funktion nennt das Modell und seinen Anbieter und öffnet die Meldeseite des Anbieters in Ihrem Browser; gesendet wird erst etwas, wenn Sie dort eine Meldung abschicken. Matrix selbst sendet nichts, auch nicht an mich. Die gemeldete Antwort wird auf Ihrem Gerät ausgeblendet und lässt sich wieder einblenden.' },
+      { h2: 'Ihre Daten löschen' },
+      { p: 'Löschen Sie eine Sammlung in der App, werden ihre Daten gelöscht. Entfernen Sie die App von einem iPhone oder iPad oder deinstallieren Sie die Microsoft-Store-Version unter Windows, wird der Datenordner entfernt. Auf einem Mac geschieht das nicht, wenn Sie die App in den Papierkorb legen: Ihre Daten bleiben in <code>~/Library/Containers/de.programmiere.matrixllm</code>, bis Sie diesen Ordner löschen.' },
+      { p: 'Damit Ihre Einträge auf dem Kaufserver gelöscht werden, schreiben Sie mir mit Ihrem Kaufschlüssel oder Paddles Bestellnummer.' },
+      { h2: 'Ihre Rechte' },
+      { p: 'Solange Sie nicht auf dieser Website gekauft haben, sendet die App mir nichts, und ich habe aus ihr keine Daten über Sie, die ich Ihnen zeigen, berichtigen oder löschen könnte. Bei einem Kauf auf dieser Website habe ich die oben genannten Daten des Kaufservers. Nach der DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch, und Sie können eine Einwilligung jederzeit widerrufen. Ich antworte innerhalb eines Monats. Sie können sich auch bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der an Ihrem Wohnort oder bei der für mich zuständigen (dem Hessischen Beauftragten für Datenschutz und Informationsfreiheit). Für Daten, die Paddle oder ein von Ihnen verbundener Dienst hält, ist der jeweilige Anbieter zuständig. Fragen richten Sie bitte an die oben genannte Adresse.' },
+      { h2: 'Kinder' },
+      { p: 'Die App richtet sich nicht an Kinder.' },
+      { h2: 'Änderungen' },
+      { p: 'Änderungen dieser Erklärung werden unter dieser Adresse mit neuem Datum veröffentlicht.' },
+    ],
+    salesNote: '; der Kauf hier startet mit einem App-Update', // inserted at {salesNote} in "On this website, through Paddle"
   },
 
   termsWebsite: {
@@ -42,10 +417,10 @@ export default {
       { p: '<strong>Was der Bericht belegt:</strong> Jede darin genannte Datei lag spätestens zu dem genannten Zeitpunkt (Datum und Uhrzeit) genau so vor (Bit für Bit). Der Zeitpunkt ergibt sich aus dem bestätigenden Bitcoin-Block: Es ist der spätere von zwei Zeitpunkten, der Blockzeit und dem Median der Blockzeiten der 11 folgenden Blöcke, aufgerundet auf die volle Minute, in der beim Erstellen gewählten Zeitzone, die der Bericht nennt; die Blockzeit steht zusätzlich in UTC daneben. Diese Aussage kann jeder ohne die App und ohne mich nachprüfen, etwa mit dem freien Werkzeug „ots verify“ und einem Bitcoin-Knoten oder auf opentimestamps.org.' },
       { p: '<strong>Was der Bericht nicht belegt:</strong> dass eine Datei echt ist oder ihr Inhalt zutrifft; wer sie erstellt hat; wann sie tatsächlich entstanden ist; dass es keine andere Fassung gab oder dass der Fall vollständig ist; dass ein Gericht, eine Behörde oder ein Vertragspartner den Bericht anerkennt. Pfad, Gerät, Ort und Aufnahmezeit sind Angaben Ihres Geräts; belegt ist nur, dass das Gerät sie spätestens zum genannten Zeitpunkt so gespeichert hatte. Ein Nachweis gilt ab dem Stempel, nicht ab der Entstehung der Datei. Der Zeitstempel ist kein qualifizierter elektronischer Zeitstempel im Sinn der eIDAS-Verordnung (EU) Nr. 910/2014.' },
       { p: '<strong>Einzelbericht</strong> (einmalige Zahlung): gilt für einen Fall. Gedeckt sind die Dateien, die beim Kauf im Fall sind, und die bis 30 Tage nach dem Kaufdatum ergänzten. Für später hinzugefügte Dateien braucht es einen neuen Kauf oder ein laufendes Abo. Denselben Bericht können Sie ohne Frist beliebig oft neu ausgeben, auch in einer anderen angebotenen Sprache oder mit weniger Dateien.' },
-      { p: '<strong>Personal</strong> (Jahresabo): Berichte für alle Fälle, solange das Abo läuft, auf bis zu 3 Geräten, die Berichte erzeugen. Koppeln, die Suche über gekoppelte Geräte, das Stempeln und das Neuausgeben vorhandener Berichte sind auf beliebig vielen Geräten möglich. Jedes Gerät zählt, gleich welche Plattform. Die Liste der Plätze führt mein Kaufserver: Ein Gerät gibt seinen Platz frei, wenn es 30 Tage keinen Kontakt hatte, oder sofort, wenn Sie ihn in der App freigeben; die Sofort-Freigabe gibt es je Abo einmal in 30 Tagen.' },
-      { p: '<strong>Family</strong> (Jahresabo): wie Personal, mit einem Kaufschlüssel für bis zu 18 Geräte, die Berichte erzeugen, zum Teilen innerhalb Ihrer Familie. Nur für die private Nutzung.' },
-      { p: '<strong>Kaufschlüssel:</strong> Nach der Zahlung zeigt die App einen Kaufschlüssel. Ein Konto gibt es nicht; der Schlüssel stellt Ihren Kauf auf einer neuen Installation wieder her. Bewahren Sie ihn sicher auf und geben Sie einen Family-Schlüssel nur innerhalb Ihrer Familie weiter; wer den Schlüssel hat, kann die Plätze des Kaufs nutzen und bei einem Abo Paddles Kundenportal öffnen, das dessen Zahlungen und Rechnungen zeigt und das Kündigen erlaubt.' },
-      { p: '<strong>Welche Fassungen:</strong> Käufe auf dieser Website tätigen Sie aus Matrix-Fassungen, die nicht aus dem App Store von Apple stammen, etwa Matrix für Windows{salesNote}, und sie gelten dort. Ein Personal- oder Family-Abo gilt auch auf einem iPhone, iPad oder Mac mit der App-Store-Fassung, das mit einem Ihrer Geräte mit dem Abo gekoppelt ist; jedes solche Gerät belegt einen Platz. Die App-Store-Fassungen selbst verkaufen nur über Apple.' },
+      { p: '<strong>Persönlich (Personal)</strong> (Jahresabo): Berichte für alle Fälle, solange das Abo läuft, auf bis zu 3 Geräten, die Berichte erzeugen. Koppeln, die Suche über gekoppelte Geräte, das Stempeln und das Neuausgeben vorhandener Berichte sind auf beliebig vielen Geräten möglich. Jedes Gerät zählt, gleich welche Plattform. Die Liste der Plätze führt mein Kaufserver: Ein Gerät gibt seinen Platz frei, wenn es 30 Tage keinen Kontakt hatte, oder sofort, wenn Sie ihn in der App freigeben; die Sofort-Freigabe gibt es je Abo einmal in 30 Tagen.' },
+      { p: '<strong>Familie (Family)</strong> (Jahresabo): wie Persönlich, mit einem Kaufschlüssel für bis zu 18 Geräte, die Berichte erzeugen, zum Teilen innerhalb Ihrer Familie. Nur für die private Nutzung.' },
+      { p: '<strong>Kaufschlüssel:</strong> Nach der Zahlung zeigt die App einen Kaufschlüssel. Ein Konto gibt es nicht; der Schlüssel stellt Ihren Kauf auf einer neuen Installation wieder her. Bewahren Sie ihn sicher auf und geben Sie den Schlüssel eines Familien-Abos nur innerhalb Ihrer Familie weiter; wer den Schlüssel hat, kann die Plätze des Kaufs nutzen und bei einem Abo Paddles Kundenportal öffnen, das dessen Zahlungen und Rechnungen zeigt und das Kündigen erlaubt.' },
+      { p: '<strong>Welche Fassungen:</strong> Käufe auf dieser Website tätigen Sie aus Matrix-Fassungen, die nicht aus dem App Store von Apple stammen, etwa Matrix für Windows{salesNote}, und sie gelten dort. Ein Abo Persönlich oder Familie gilt auch auf einem iPhone, iPad oder Mac mit der App-Store-Fassung, das mit einem Ihrer Geräte mit dem Abo gekoppelt ist; jedes solche Gerät belegt einen Platz. Die App-Store-Fassungen selbst verkaufen nur über Apple.' },
       { p: '<strong>Ende eines Abos oder eines Platzes:</strong> Berichte, die unter dem Abo erzeugt wurden, können Sie weiter neu ausgeben, aber nicht mehr ergänzen. Nach einer Erstattung gilt der betroffene Fall wieder als unbezahlt; bereits gespeicherte Dateien bleiben bei Ihnen.' },
       { p: 'Ich führe kein Konto für Sie und speichere weder Ihre Dateien noch Ihre Berichte. Originaldateien und Berichte bewahren Sie selbst auf.' },
       { h2: '4. Preise, Zahlung, Verlängerung, Kündigung' },
@@ -110,8 +485,8 @@ export default {
       { p: 'Was der Bericht belegt: Jede darin genannte Datei lag spätestens zu dem genannten Zeitpunkt (Datum und Uhrzeit) genau so vor (Bit für Bit). Der Zeitpunkt ergibt sich aus dem bestätigenden Bitcoin-Block: Es ist der spätere von zwei Zeitpunkten, der Blockzeit und dem Median der Blockzeiten der 11 folgenden Blöcke, aufgerundet auf die volle Minute, in der beim Erstellen gewählten Zeitzone, die der Bericht nennt; die Blockzeit steht zusätzlich in UTC daneben. Die Genauigkeit des Zeitpunkts beruht auf den Zeitangaben der Bitcoin-Blöcke. Diese Aussage kann jeder ohne die App und ohne mich nachprüfen, etwa mit dem freien Werkzeug „ots verify“ und einem Bitcoin-Knoten oder auf opentimestamps.org.' },
       { p: 'Was der Bericht nicht belegt: dass eine Datei echt ist oder ihr Inhalt zutrifft; wer sie erstellt hat; wann sie tatsächlich entstanden ist; dass es keine andere Fassung gab oder dass der Fall vollständig ist; dass ein Gericht, eine Behörde oder ein Vertragspartner den Bericht anerkennt. Pfad, Gerät, Ort und Aufnahmezeit sind Angaben Ihres Geräts; belegt ist nur, dass das Gerät sie spätestens zum genannten Zeitpunkt so gespeichert hatte. Ein Nachweis gilt ab dem Stempel, nicht ab der Entstehung der Datei. Der Zeitstempel ist kein qualifizierter elektronischer Zeitstempel im Sinn der eIDAS-Verordnung (EU) Nr. 910/2014.' },
       { p: 'Einzelbericht: gilt für einen Fall. Gedeckt sind die Dateien, die beim Kauf im Fall sind, und die bis 30 Tage nach dem Kaufdatum laut Apples Kaufbeleg ergänzten. Für später hinzugefügte Dateien braucht es einen neuen Kauf oder ein laufendes Abo. Denselben Bericht können Sie ohne Frist beliebig oft neu ausgeben, auch in einer anderen angebotenen Sprache oder mit weniger Dateien.' },
-      { p: 'Jahresabo „Personal“: Berichte für alle Fälle, solange das Abo läuft, auf bis zu 3 Geräten, die Berichte erzeugen. Koppeln, die Suche über gekoppelte Geräte und das Stempeln sind auf beliebig vielen Geräten möglich, ebenso vorhandene Berichte neu auszugeben. Jedes Gerät zählt, gleich welche Plattform (iPhone, iPad, Mac, Windows, Web). Geräte ohne App Store erzeugen Berichte über ein gekoppeltes Apple-Gerät mit dem Abo und belegen dabei selbst einen Platz. Ein Gerät gibt seinen Platz frei, wenn es 30 Tage keinen Abgleich hatte, oder sofort über „Freigeben“; diese Sofort-Freigabe gibt es je Abo einmal in 30 Tagen, Entkoppeln zählt als solche. Organisationen können Plätze als Mehrplatz-Abo kaufen; jeder Platz gilt für 3 Geräte.' },
-      { p: 'Jahresabo „Family“: wie „Personal“, zusätzlich mit Apples Familienfreigabe für bis zu 6 Personen; jede Person mit eigenem Apple-Gerät mit der App hat eigene 3 Geräte. Kein Mehrplatz-Abo.' },
+      { p: 'Jahresabo „Persönlich“ (Personal): Berichte für alle Fälle, solange das Abo läuft, auf bis zu 3 Geräten, die Berichte erzeugen. Koppeln, die Suche über gekoppelte Geräte und das Stempeln sind auf beliebig vielen Geräten möglich, ebenso vorhandene Berichte neu auszugeben. Jedes Gerät zählt, gleich welche Plattform (iPhone, iPad, Mac, Windows, Web). Geräte ohne App Store erzeugen Berichte über ein gekoppeltes Apple-Gerät mit dem Abo und belegen dabei selbst einen Platz. Ein Gerät gibt seinen Platz frei, wenn es 30 Tage keinen Abgleich hatte, oder sofort über „Freigeben“; diese Sofort-Freigabe gibt es je Abo einmal in 30 Tagen, Entkoppeln zählt als solche. Organisationen können Plätze als Mehrplatz-Abo kaufen; jeder Platz gilt für 3 Geräte.' },
+      { p: 'Jahresabo „Familie“ (Family): wie „Persönlich“, zusätzlich mit Apples Familienfreigabe für bis zu 6 Personen; jede Person mit eigenem Apple-Gerät mit der App hat eigene 3 Geräte. Kein Mehrplatz-Abo.' },
       { p: 'Ende eines Abos oder eines Platzes: Berichte, die unter dem Abo erzeugt wurden, können Sie weiter neu ausgeben, aber nicht mehr ergänzen. Wird ein Kauf erstattet, gilt der betroffene Fall wieder als unbezahlt; bereits gespeicherte Dateien bleiben bei Ihnen.' },
       { p: 'Ich führe kein Konto für Sie und speichere weder Ihre Dateien noch Ihre Berichte. Originaldateien und Berichte bewahren Sie selbst auf.' },
       { h2: '4. Verwendung des Berichts, keine Rechtsberatung' },
