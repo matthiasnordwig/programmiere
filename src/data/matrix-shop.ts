@@ -13,11 +13,11 @@ export const MATRIX_PLANS = [
 ] as const;
 export const MATRIX_CURRENCY = 'EUR';
 
-// Whether a Matrix version already sells on this website. false until an app update with the Paddle purchase is out and the
-// live purchase server sells (status.php "buy": true); until then the Windows app says "Paid reports are coming to Windows
-// soon" (~/matrix/handbuch/kauf.md "Ohne Store") and the pages say that buying here is not open yet. Set to true in the
-// same deploy that opens sales, and update the dates of pricing, terms/website and privacy.
-export const WEBSITE_SALES_OPEN = false;
+// Whether a Matrix version already sells on this website (open since 2026-12-19 with Matrix 0.2.20 for Windows and the
+// Mac disk image; the live purchase server answers status.php "buy": true). false only while no version sells here: the
+// pages then say that buying here opens with an app update (salesNote/closedNote in the language files). Changing it
+// changes pricing, terms/website and privacy: update their dates in the same deploy.
+export const WEBSITE_SALES_OPEN = true;
 
 // Paddle's pages for buyers (checked 2026-12-18: buyer terms and refund policy "last updated 31 March 2026", privacy
 // notice 16 March 2026). paddle.net offers "Request refund", "Cancel subscription", "Request receipt" after "Look up my

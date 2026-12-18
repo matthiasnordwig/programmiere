@@ -219,6 +219,7 @@ export default {
       lead: 'iPhone, iPad, Mac, Windows용으로 Apple App Store와 Microsoft Store에서 무료입니다. 질문과 표는 기기의 모델로 작동합니다. 지식 그래프는 로컬 모델로는 빠른 첫 지도를, 더 강력한 모델로는 더 믿을 만한 지도를 얻습니다. 확인은 어느 쪽이든 실행되어 출력의 어디까지 믿을 수 있는지 보여 줍니다.',
       write: '문의하기',
       winget: 'Windows 10(버전 1809) 이상: <code>winget install {winId}</code>.',
+      mac: 'Apple 실리콘 Mac에서는 App Store 밖에서도 받을 수 있습니다: <a href="{dmgUrl}">Matrix {dmgVersion} 다운로드</a>(DMG, macOS {dmgMacos} 이상, <a href="{dmgSha}">SHA-256</a>). 이 버전은 이 웹사이트에서 Paddle을 통해 보고서를 구매합니다.',
       legal: '앱이 무엇을 저장하고 언제 기기 밖으로 무엇이 나가는지: <a href="/projects/matrix/privacy/">개인정보 처리방침</a>. 보고서 구매: <a href="/projects/matrix/pricing/">요금</a>, <a href="/projects/matrix/terms/website/">약관</a>, <a href="/projects/matrix/refunds/">환불</a>.',
     },
   },

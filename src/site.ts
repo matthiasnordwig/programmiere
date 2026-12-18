@@ -12,4 +12,11 @@ export const SITE = {
   // The same app for Windows in the Microsoft Store (live since 2026-11-07); `winget install` takes the same ID.
   matrixWinId: '9PGLD9C1DQJW',
   matrixWin: 'https://apps.microsoft.com/detail/9PGLD9C1DQJW',
+  // The Mac app outside the App Store (Apple silicon only, buys reports here through Paddle), as a disk image with its
+  // SHA-256 file next to it. The files live on the server in ~/html/programmiere/downloads/matrix/, outside the folders
+  // the deploy mirrors (HANDBUCH.md §1 "Mac-DMG"); version and minimum macOS from ~/matrix/app/src-tauri/tauri.conf.json
+  // (`version`, `minimumSystemVersion`). A new version: upload first, then change these three values.
+  matrixDmgVersion: '0.2.20',
+  matrixDmg: '/downloads/matrix/Matrix-0.2.20-mac-arm64.dmg',
+  matrixDmgMacos: '13.4',
 };

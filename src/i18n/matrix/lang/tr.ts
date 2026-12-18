@@ -220,6 +220,7 @@ export default {
       lead: 'iPhone, iPad, Mac ve Windows için Apple App Store’da ve Microsoft Store’da ücretsiz. Soru sorma ve tablolar cihazdaki modelle çalışır. Bilgi grafiği için yerel bir model hızlı bir ilk harita, daha güçlü bir model daha güvenilir bir harita verir. Denetimler her iki durumda da çalışır ve çıktıya nerede güvenilebileceğini gösterir.',
       write: 'Bana yazın',
       winget: 'Windows 10 (sürüm 1809) veya üzeri: <code>winget install {winId}</code>.',
+      mac: 'Apple çipli bir Mac’te App Store dışından da: <a href="{dmgUrl}">Matrix {dmgVersion} indir</a> (DMG, macOS {dmgMacos} veya üzeri, <a href="{dmgSha}">SHA-256</a>). Bu sürüm raporları bu web sitesinden, Paddle üzerinden satın alır.',
       legal: 'Uygulamanın neyi sakladığı ve cihazınızdan ne zaman bir şey çıktığı: <a href="/projects/matrix/privacy/">gizlilik politikası</a>. Rapor satın alma: <a href="/projects/matrix/pricing/">fiyatlar</a>, <a href="/projects/matrix/terms/website/">koşullar</a>, <a href="/projects/matrix/refunds/">iade</a>.',
     },
   },

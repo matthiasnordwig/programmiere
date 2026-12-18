@@ -27,7 +27,7 @@ export const getStaticPaths = () => staticPaths('termsWebsite');
 const { locale } = Astro.props as { locale: string };
 const t = texts(locale);
 const r = t.termsWebsite;
-const UPDATED = '2026-12-18';
+const UPDATED = '2026-12-19';
 const original = locale === 'en';
 const de = original ? section('de', 'termsWebsite') : undefined;
 const deMeta = original ? fmt(section('de', 'common').lastUpdated, { date: formatDate('de', UPDATED) }) : '';

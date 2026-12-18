@@ -217,6 +217,7 @@ export default {
       lead: 'iPhone, iPad, Mac और Windows के लिए, Apple App Store और Microsoft Store पर मुफ़्त। सवाल पूछना और तालिकाएँ डिवाइस के मॉडल से चलती हैं। नॉलेज ग्राफ़ के लिए, लोकल मॉडल जल्दी पहला नक्शा देता है और ज़्यादा सक्षम मॉडल ज़्यादा भरोसेमंद नक्शा। जाँचें दोनों में चलती हैं और दिखाती हैं कि आउटपुट पर कहाँ भरोसा किया जा सकता है।',
       write: 'मुझे लिखें',
       winget: 'Windows 10 (संस्करण 1809) या उसके बाद पर: <code>winget install {winId}</code>।',
+      mac: 'Apple चिप वाले Mac पर, App Store के बाहर भी: <a href="{dmgUrl}">Matrix {dmgVersion} डाउनलोड करें</a> (DMG, macOS {dmgMacos} या बाद का, <a href="{dmgSha}">SHA-256</a>)। यह संस्करण रिपोर्ट इसी वेबसाइट पर, Paddle के ज़रिए खरीदता है।',
       legal: 'ऐप क्या सहेजता है और कब कुछ आपके डिवाइस से बाहर जाता है: <a href="/projects/matrix/privacy/">गोपनीयता नीति</a>। रिपोर्ट खरीदना: <a href="/projects/matrix/pricing/">कीमतें</a>, <a href="/projects/matrix/terms/website/">शर्तें</a>, <a href="/projects/matrix/refunds/">रिफ़ंड</a>।',
     },
   },

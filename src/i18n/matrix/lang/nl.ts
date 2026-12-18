@@ -220,6 +220,7 @@ export default {
       lead: 'Voor iPhone, iPad, Mac en Windows, gratis in de Apple App Store en in de Microsoft Store. Vragen stellen en tabellen werken met het model op het apparaat. Voor de kennisgraaf geeft een lokaal model snel een eerste kaart en een sterker model een betrouwbaardere. De controles draaien in beide gevallen en laten zien waar je de uitvoer kunt vertrouwen.',
       write: 'Schrijf me',
       winget: 'Op Windows 10 (versie 1809) of nieuwer: <code>winget install {winId}</code>.',
+      mac: 'Op een Mac met Apple-chip, ook buiten de App Store: <a href="{dmgUrl}">Matrix {dmgVersion} downloaden</a> (DMG, macOS {dmgMacos} of nieuwer, <a href="{dmgSha}">SHA-256</a>). Deze versie koopt rapporten op deze website, via Paddle.',
       legal: 'Wat de app opslaat en wanneer er iets je apparaat verlaat: <a href="/projects/matrix/privacy/">privacyverklaring</a>. Rapporten kopen: <a href="/projects/matrix/pricing/">prijzen</a>, <a href="/projects/matrix/terms/website/">voorwaarden</a>, <a href="/projects/matrix/refunds/">terugbetaling</a>.',
     },
   },

@@ -217,6 +217,7 @@ export default {
       lead: 'Cho iPhone, iPad, Mac và Windows, miễn phí trên Apple App Store và Microsoft Store. Hỏi đáp và bảng hoạt động với mô hình chạy trên thiết bị. Với đồ thị tri thức, một mô hình cục bộ cho một bản đồ đầu tiên nhanh và một mô hình mạnh hơn cho kết quả đáng tin cậy hơn. Các bước kiểm tra chạy trong cả hai trường hợp và cho thấy kết quả đầu ra đáng tin ở chỗ nào.',
       write: 'Viết thư cho tôi',
       winget: 'Trên Windows 10 (phiên bản 1809) trở lên: <code>winget install {winId}</code>.',
+      mac: 'Trên máy Mac dùng chip Apple, cả ngoài App Store: <a href="{dmgUrl}">tải Matrix {dmgVersion}</a> (DMG, macOS {dmgMacos} trở lên, <a href="{dmgSha}">SHA-256</a>). Phiên bản này mua báo cáo trên trang web này, qua Paddle.',
       legal: 'Ứng dụng lưu những gì và khi nào có gì rời khỏi thiết bị của bạn: <a href="/projects/matrix/privacy/">chính sách quyền riêng tư</a>. Mua báo cáo: <a href="/projects/matrix/pricing/">giá</a>, <a href="/projects/matrix/terms/website/">điều khoản</a>, <a href="/projects/matrix/refunds/">hoàn tiền</a>.',
     },
   },

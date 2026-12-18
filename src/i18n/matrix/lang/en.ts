@@ -235,6 +235,7 @@ export default {
       lead: 'For iPhone, iPad, Mac and Windows, free on the Apple App Store and in the Microsoft Store. Asking and tables work with the model on the device. For the knowledge graph, a local model gives a quick first map and a stronger model a more reliable one. The checks run either way and show where the output can be trusted.',
       write: 'Write to me',
       winget: 'On Windows 10 (version 1809) or later: <code>winget install {winId}</code>.',
+      mac: 'On a Mac with Apple silicon, also outside the App Store: <a href="{dmgUrl}">download Matrix {dmgVersion}</a> (DMG, macOS {dmgMacos} or later, <a href="{dmgSha}">SHA-256</a>). This version buys reports on this website, through Paddle.', // {dmg…}: address, version and minimum macOS of the disk image (site.ts)
       legal: 'What the app stores and when anything leaves your device: <a href="/projects/matrix/privacy/">privacy policy</a>. Buying reports: <a href="/projects/matrix/pricing/">pricing</a>, <a href="/projects/matrix/terms/website/">terms</a>, <a href="/projects/matrix/refunds/">refunds</a>.',
     },
   },

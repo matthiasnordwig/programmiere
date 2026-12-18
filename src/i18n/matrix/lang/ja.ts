@@ -219,6 +219,7 @@ export default {
       lead: 'iPhone、iPad、Mac、Windows向けに、Apple App StoreとMicrosoft Storeで無料で入手できます。質問とテーブルは、デバイス上のモデルで動きます。ナレッジグラフは、ローカルモデルなら素早く最初の全体図が、より強力なモデルならより信頼できる全体図が得られます。確認はどちらの場合も実行され、出力のどこを信頼できるかを示します。',
       write: 'お問い合わせ',
       winget: 'Windows 10（バージョン1809）以降：<code>winget install {winId}</code>。',
+      mac: 'Appleシリコン搭載のMacでは、App Store以外からも入手できます：<a href="{dmgUrl}">Matrix {dmgVersion}をダウンロード</a>（DMG、macOS {dmgMacos}以降、<a href="{dmgSha}">SHA-256</a>）。この版では、レポートをこのWebサイトでPaddle経由で購入します。',
       legal: 'アプリが何を保存し、いつデバイスの外へデータが出るか：<a href="/projects/matrix/privacy/">プライバシーポリシー</a>。レポートの購入：<a href="/projects/matrix/pricing/">料金</a>、<a href="/projects/matrix/terms/website/">利用規約</a>、<a href="/projects/matrix/refunds/">返金</a>。',
     },
   },

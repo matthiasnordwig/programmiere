@@ -219,6 +219,7 @@ export default {
       lead: '適用於 iPhone、iPad、Mac 和 Windows，可在 Apple App Store 和 Microsoft Store 免費下載。提問和表格可使用裝置上的模型。對於知識圖譜，本地模型能快速給出初步地圖，更強的模型則更可靠。核查在兩種情況下都會執行，並顯示輸出在哪些地方可以信賴。',
       write: '給我寫信',
       winget: '在 Windows 10（1809 版）或更高版本上：<code>winget install {winId}</code>。',
+      mac: '在搭載 Apple 晶片的 Mac 上，也可不經 App Store 取得：<a href="{dmgUrl}">下載 Matrix {dmgVersion}</a>（DMG，macOS {dmgMacos} 或更新版本，<a href="{dmgSha}">SHA-256</a>）。此版本透過 Paddle 在本網站購買報告。',
       legal: '應用程式儲存什麼、何時有內容離開你的裝置：<a href="/projects/matrix/privacy/">隱私政策</a>。購買報告：<a href="/projects/matrix/pricing/">價格</a>、<a href="/projects/matrix/terms/website/">條款</a>、<a href="/projects/matrix/refunds/">退款</a>。',
     },
   },

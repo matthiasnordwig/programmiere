@@ -219,6 +219,7 @@ export default {
       lead: 'Para iPhone, iPad, Mac y Windows, gratis en la App Store de Apple y en la Microsoft Store. Preguntar y las tablas funcionan con el modelo del dispositivo. Para el grafo de conocimiento, un modelo local da un primer mapa rápido y un modelo más potente, uno más fiable. Las comprobaciones se ejecutan en ambos casos y muestran hasta dónde se puede confiar en el resultado.',
       write: 'Escríbeme',
       winget: 'En Windows 10 (versión 1809) o posterior: <code>winget install {winId}</code>.',
+      mac: 'En un Mac con chip de Apple, también fuera de la App Store: <a href="{dmgUrl}">descargar Matrix {dmgVersion}</a> (DMG, macOS {dmgMacos} o posterior, <a href="{dmgSha}">SHA-256</a>). Esta versión compra los informes en esta web, a través de Paddle.',
       legal: 'Qué guarda la app y cuándo sale algo de tu dispositivo: <a href="/projects/matrix/privacy/">política de privacidad</a>. Comprar informes: <a href="/projects/matrix/pricing/">precios</a>, <a href="/projects/matrix/terms/website/">condiciones</a>, <a href="/projects/matrix/refunds/">reembolsos</a>.',
     },
   },

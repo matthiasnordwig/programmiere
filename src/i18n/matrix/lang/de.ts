@@ -226,6 +226,7 @@ export default {
       lead: 'Für iPhone, iPad, Mac und Windows, kostenlos im Apple App Store und im Microsoft Store. Fragen und Tabellen funktionieren mit dem Modell auf dem Gerät. Beim Wissensgraphen liefert ein lokales Modell schnell eine erste Karte und ein stärkeres Modell eine verlässlichere. Die Prüfungen laufen in beiden Fällen und zeigen, wo man der Ausgabe trauen kann.',
       write: 'Schreib mir',
       winget: 'Unter Windows 10 (Version 1809) oder neuer: <code>winget install {winId}</code>.',
+      mac: 'Auf einem Mac mit Apple-Chip auch ohne App Store: <a href="{dmgUrl}">Matrix {dmgVersion} laden</a> (DMG, macOS {dmgMacos} oder neuer, <a href="{dmgSha}">SHA-256</a>). Diese Fassung kauft Berichte auf dieser Website, über Paddle.',
       legal: 'Was die App speichert und wann etwas dein Gerät verlässt: <a href="/projects/matrix/privacy/">Datenschutzerklärung</a>. Berichte kaufen: <a href="/projects/matrix/pricing/">Preise</a>, <a href="/projects/matrix/terms/website/">Bedingungen</a>, <a href="/projects/matrix/refunds/">Erstattung</a>.',
     },
   },

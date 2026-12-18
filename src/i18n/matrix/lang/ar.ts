@@ -218,6 +218,7 @@ export default {
       lead: 'لـ iPhone وiPad وMac وWindows، مجانًا على Apple App Store وفي Microsoft Store. السؤال والجداول يعملان بالنموذج الموجود على الجهاز. أما للرسم البياني المعرفي، فيعطي النموذج المحلي خريطة أولى سريعة، ويعطي النموذج الأقوى خريطة أوثق. وتعمل الفحوص في الحالتين وتُظهر أين يمكن الوثوق بالمخرجات.',
       write: 'راسلني',
       winget: 'على Windows 10 (الإصدار 1809) أو أحدث: <code>winget install {winId}</code>.',
+      mac: 'على Mac بشريحة Apple، وخارج App Store أيضًا: <a href="{dmgUrl}">تنزيل Matrix {dmgVersion}</a> (DMG، macOS {dmgMacos} أو أحدث، <a href="{dmgSha}">SHA-256</a>). يشتري هذا الإصدار التقارير من هذا الموقع، عبر Paddle.',
       legal: 'ما يخزّنه التطبيق ومتى يغادر أي شيء جهازك: <a href="/projects/matrix/privacy/">سياسة الخصوصية</a>. شراء التقارير: <a href="/projects/matrix/pricing/">الأسعار</a>، <a href="/projects/matrix/terms/website/">الشروط</a>، <a href="/projects/matrix/refunds/">استرداد المبلغ</a>.',
     },
   },
