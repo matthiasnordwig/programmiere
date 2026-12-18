@@ -1,0 +1,13 @@
+---
+// Notice at the top of a translated legal text: only the original (English, for the App Store terms German) is binding.
+// Shown only where locales.ts BINDING does not list the page's language.
+import { html, pageInfo, texts } from '../../i18n/matrix/dict';
+import type { PageId } from '../../i18n/matrix/locales';
+interface Props { page: PageId; locale: string }
+const { page, locale } = Astro.props;
+const info = pageInfo(page, locale);
+---
+{info.isTranslation && <p class="translation-notice" set:html={html(locale, texts(locale).common.translationNotice, { original: info.original })} />}
+<style>
+  .translation-notice { border-inline-start: 3px solid var(--accent); padding-inline-start: .9rem; color: var(--muted); }
+</style>

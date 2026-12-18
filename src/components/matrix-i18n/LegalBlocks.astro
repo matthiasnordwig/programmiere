@@ -1,0 +1,17 @@
+---
+// Renders a legal text from a language file: a list of blocks in reading order ({ h2 }, { h3 }, { p }, { ul: [] },
+// { ol: [] }, each optionally with an anchor `id`). Text goes through dict.ts `html` (links into the current language,
+// placeholders filled), so a block may contain the tags its English original has.
+import { html } from '../../i18n/matrix/dict';
+interface Block { h2?: string; h3?: string; p?: string; ul?: string[]; ol?: string[]; id?: string }
+interface Props { blocks: Block[]; locale: string; vars?: Record<string, string> }
+const { blocks, locale, vars = {} } = Astro.props;
+const h = (t: string) => html(locale, t, vars);
+---
+{blocks.map((b) =>
+  b.h2 !== undefined ? <h2 id={b.id} set:html={h(b.h2)} />
+  : b.h3 !== undefined ? <h3 id={b.id} set:html={h(b.h3)} />
+  : b.ul ? <ul id={b.id}>{b.ul.map((li) => <li set:html={h(li)} />)}</ul>
+  : b.ol ? <ol id={b.id}>{b.ol.map((li) => <li set:html={h(li)} />)}</ol>
+  : <p id={b.id} set:html={h(b.p ?? '')} />
+)}

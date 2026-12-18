@@ -1,0 +1,53 @@
+---
+// Refund policy for Matrix purchases on this website. Paddle (reseller, Merchant of Record) carries out refunds;
+// requests go through paddle.net (user decision, ~/matrix/PLAN-kauf-paddle.md §6.6). Paddle's seller review rejects
+// "no refunds" and needs a change-of-mind window of 14–90 days and paddle.net as the way to ask (Paddle's
+// draft-seller-policies skill on developer.paddle.com): we give 14 days after every payment.
+// Checked 2026-12-18 against Paddle's refund policy (31 March 2026): Paddle itself refunds after the statutory withdrawal
+// (EU/EEA/CH/UK, one-off purchases and the first subscription payment, §2.2) and otherwise only at its discretion within
+// 14 days (§7.1 "does not guarantee"); "If … a Supplier … provides you with additional … rights, the highest level of
+// rights will always apply" (introduction). The promise for renewals rests on my own refund: sellers refund in the
+// dashboard (Transactions → Refund); for verified live accounts Paddle approves it automatically up to 400 USD below the
+// balance (developer.paddle.com, "Create transaction adjustments"). Decision and reasons: ~/matrix/rechtstexte/README.md.
+// Way to ask (paddle.net "Look up my purchase" → "Request refund", seen 2026-12-18), EU withdrawal button in Paddle's
+// customer portal (§3.1.1), payout to the same payment method within 14 days (§3.2), fraud and refund abuse (§1.3).
+// What a refund does in the app: ~/matrix/handbuch/kauf-paddle.md §1 (refund receipt: case or paid period unpaid again;
+// the purchase server issues no device place for a refunded period, kaufserver/src/seats.php usable()).
+// Texts: `refunds` in src/i18n/matrix/lang/<code>.ts; one page per enabled language (src/i18n/matrix/enabled.ts).
+import Base from '../../../../layouts/Base.astro';
+import MatrixShopLinks from '../../../../components/MatrixShopLinks.astro';
+import LegalBlocks from '../../../../components/matrix-i18n/LegalBlocks.astro';
+import TranslationNotice from '../../../../components/matrix-i18n/TranslationNotice.astro';
+import { fmt, formatDate, href, html, staticPaths, texts } from '../../../../i18n/matrix/dict';
+import { ORIGINAL_DE } from '../../../../i18n/matrix/original-de';
+export const getStaticPaths = () => staticPaths('refunds');
+const { locale } = Astro.props as { locale: string };
+const t = texts(locale);
+const r = t.refunds;
+const original = locale === 'en'; // the English original carries the German short version below
+const updated = formatDate(locale, '2026-12-18');
+---
+<Base title={r.title} description={r.description} matrix={{ page: 'refunds', locale }}>
+  <article class="policy">
+  <TranslationNotice page="refunds" locale={locale} />
+  <p class="meta"><a href={href(locale, '/projects/matrix/')}>Matrix LLM</a> · {fmt(t.common.lastUpdated, { date: updated })}{original && <> · <a href="#de">{ORIGINAL_DE.refundsLink}</a></>}</p>
+  <h1>{r.h1}</h1>
+  <p class="lede" set:html={html(locale, r.lede)} />
+  <LegalBlocks blocks={r.body} locale={locale} />
+
+  <MatrixShopLinks locale={locale} />
+
+  {original && (
+  <section id="de" lang="de">
+  <h2>{ORIGINAL_DE.refundsH2}</h2>
+  <p set:html={html('en', ORIGINAL_DE.refundsSummary)} />
+  </section>
+  )}
+  </article>
+</Base>
+
+<style>
+  .policy ol, .policy ul { padding-inline-start: 1.3rem; }
+  .policy li { margin: .5rem 0; }
+  .policy section#de { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+</style>

@@ -1,6 +1,6 @@
 # 0001 — Zweck, Publikum, Sprache
 
-**Status:** gilt · 2026-10-10
+**Status:** gilt · 2026-10-10 · Ausnahme für die Matrix-Verkaufsseiten: 0010
 
 **Kontext.** Die Projekte (Matrix, Plugin, Maintainer-Loop) sind stark, aber unsichtbar. Ziel
 ist Gewicht und Sichtbarkeit ohne akademischen Weg: öffentliche, gründliche Texte, die die

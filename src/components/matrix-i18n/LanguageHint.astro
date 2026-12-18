@@ -1,0 +1,48 @@
+---
+// Suggests the visitor's language: if the first language in navigator.languages that a version of this page exists in
+// is not the page's language, a small dismissable note in that language links to it. No redirect, no cookie: a dismissal
+// is remembered in localStorage ("matrix-language-hint"). The note is built by the script, so nothing shows without
+// JavaScript. Rendered by layouts/Base.astro on Matrix pages with more than one version.
+interface Option { lang: string; href: string; dir: string; hint: string; open: string; close: string }
+interface Props { current: string; options: Option[] }
+const { current, options } = Astro.props;
+---
+<aside id="lang-hint" class="lang-hint" hidden data-current={current} data-options={JSON.stringify(options)}></aside>
+<script>
+  import { pickLocale } from '../../i18n/matrix/locales.ts';
+  const KEY = 'matrix-language-hint';
+  const box = document.getElementById('lang-hint');
+  let dismissed = false;
+  try { dismissed = localStorage.getItem(KEY) === 'dismissed'; } catch { /* storage blocked: show the note */ }
+  if (box && !dismissed) {
+    const options = JSON.parse(box.dataset.options ?? '[]') as { lang: string; href: string; dir: string; hint: string; open: string; close: string }[];
+    const pick = pickLocale(navigator.languages ?? [navigator.language], options.map((o) => o.lang));
+    const o = options.find((x) => x.lang === pick);
+    if (o && o.lang !== box.dataset.current) {
+      box.lang = o.lang;
+      box.dir = o.dir;
+      const text = document.createElement('span');
+      text.textContent = o.hint + ' ';
+      const link = document.createElement('a');
+      link.href = o.href + location.search + location.hash;
+      link.hreflang = o.lang;
+      link.textContent = o.open;
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = '×';
+      close.setAttribute('aria-label', o.close);
+      close.addEventListener('click', () => {
+        box.hidden = true;
+        try { localStorage.setItem(KEY, 'dismissed'); } catch { /* not remembered */ }
+      });
+      box.append(text, link, close);
+      box.hidden = false;
+    }
+  }
+</script>
+<style is:inline>
+  .lang-hint { position: fixed; inset-inline: 1rem; bottom: 1rem; z-index: 20; max-width: 34rem; margin-inline: auto; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .7rem .9rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: 0 18px 40px -18px rgba(18, 20, 40, .45); font-size: .95rem; }
+  .lang-hint[hidden] { display: none; }
+  .lang-hint a { font-weight: 700; }
+  .lang-hint button { margin-inline-start: auto; background: none; border: 0; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--muted); padding: 0 .2rem; }
+</style>

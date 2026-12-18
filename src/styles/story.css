@@ -25,7 +25,7 @@
 .story .steps li { counter-increment: s; display: grid; grid-template-columns: 2.6rem 1fr; gap: 1rem; align-items: start; }
 .story .steps li::before { content: counter(s); font: 800 1.5rem/2.6rem var(--display); width: 2.6rem; height: 2.6rem; text-align: center; border-radius: 50%; background: var(--fg); color: var(--bg); }
 .story .steps p { margin: .2rem 0 0; color: var(--muted); }
-.story .who { display: inline-block; font: 700 .72rem var(--sans); padding: .12rem .5rem; border-radius: 999px; margin-left: .4rem; vertical-align: .15em; }
+.story .who { display: inline-block; font: 700 .72rem var(--sans); padding: .12rem .5rem; border-radius: 999px; margin-inline-start: .4rem; vertical-align: .15em; }
 .story .who.ai { background: #e9e5ff; color: #4b2fd6; }
 .story .who.rules { background: #ddf5ea; color: #0f6b45; }
 @media (prefers-color-scheme: dark) { .story .who.ai { background: #2c2560; color: #c9bfff; } .story .who.rules { background: #133a2a; color: #8fe3bd; } }

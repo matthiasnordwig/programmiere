@@ -40,7 +40,7 @@ body {
 .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 16px; }
 header.site { border-bottom: 1px solid var(--line); }
 header.site .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: baseline; padding-top: 1.1rem; padding-bottom: 1.1rem; }
-.brand { font-family: var(--mono); font-weight: 600; color: var(--fg); text-decoration: none; margin-right: auto; }
+.brand { font-family: var(--mono); font-weight: 600; color: var(--fg); text-decoration: none; margin-inline-end: auto; }
 .brand::before { content: '~/'; color: var(--accent); }
 nav { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; }
 nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }

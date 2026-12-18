@@ -1,0 +1,59 @@
+---
+// Terms of sale and use for Matrix purchases on this website (all countries; Paddle is the reseller and Merchant of
+// Record). English first, then the German version of the same text. The Apple App Store terms for Germany, Austria
+// and Switzerland stay at /projects/matrix/terms/ (URL in App Store Connect and in the app; never move it).
+// Required content: Paddle's seller policy checklist (seller name, acceptance, prohibited use, ownership, no availability
+// promise, payment by reference to Paddle's buyer terms, suspension, contact, Merchant of Record sentence verbatim,
+// generative-AI clauses), see ~/matrix/PLAN-kauf-paddle.md §3. Service description from
+// ~/matrix/rechtstexte/leistungsbeschreibung.md and the Apple terms (nutzungsbedingungen-de.md §3–§9, §13), adapted to
+// Paddle: the purchase server counts device places (§1.4), Family = one key for 18 devices, purchase key (§6.1, §6.3).
+// No postal address or phone here: they stay in the legal notice (/impressum/), the only page that carries them.
+// Checked 2026-12-18: Paddle buyer terms (31 March 2026: Paddle resells, "Supplier Agreement" governs the product, §3 price
+// increases notified, §6 cancellation via buyer portal/paddle.net, effective at the end of the period); refunds as in
+// refunds.astro; purchase server facts against ~/matrix/kaufserver/src (seats.php, api.php portal); swiss choice of law and
+// agents in liability as in terms.astro §9, §13; changes for running subscriptions only with consent (no channel to notify
+// buyers yet). Where to buy follows WEBSITE_SALES_OPEN. Decisions: ~/matrix/rechtstexte/README.md.
+// Texts: `termsWebsite` in src/i18n/matrix/lang/<code>.ts. The English original shows the German version (de.ts) below
+// it under #de; /de/ shows the German alone; other languages are translations with the notice that only English and
+// German are binding.
+import Base from '../../../../../layouts/Base.astro';
+import MatrixShopLinks from '../../../../../components/MatrixShopLinks.astro';
+import LegalBlocks from '../../../../../components/matrix-i18n/LegalBlocks.astro';
+import TranslationNotice from '../../../../../components/matrix-i18n/TranslationNotice.astro';
+import { WEBSITE_SALES_OPEN } from '../../../../../data/matrix-shop';
+import { fmt, formatDate, href, html, section, staticPaths, texts } from '../../../../../i18n/matrix/dict';
+import { ORIGINAL_DE } from '../../../../../i18n/matrix/original-de';
+export const getStaticPaths = () => staticPaths('termsWebsite');
+const { locale } = Astro.props as { locale: string };
+const t = texts(locale);
+const r = t.termsWebsite;
+const UPDATED = '2026-12-18';
+const original = locale === 'en';
+const de = original ? section('de', 'termsWebsite') : undefined;
+const deMeta = original ? fmt(section('de', 'common').lastUpdated, { date: formatDate('de', UPDATED) }) : '';
+const salesNote = (text: string) => (WEBSITE_SALES_OPEN ? '' : text);
+---
+<Base title={r.title} description={r.description} matrix={{ page: 'termsWebsite', locale }}>
+  <article class="policy">
+  <TranslationNotice page="termsWebsite" locale={locale} />
+  <p class="meta"><a href={href(locale, '/projects/matrix/')}>Matrix LLM</a> · {fmt(t.common.lastUpdated, { date: formatDate(locale, UPDATED) })}{original && <> · <a href="#de">{ORIGINAL_DE.termsWebsite}</a></>}</p>
+  <h1>{r.h1}</h1>
+  <p class="lede" set:html={html(locale, r.lede)} />
+  <LegalBlocks blocks={r.body} locale={locale} vars={{ salesNote: salesNote(r.salesNote) }} />
+
+  <MatrixShopLinks locale={locale} />
+
+  {de && (
+  <section id="de" lang="de">
+  <p class="meta">{ORIGINAL_DE.termsWebsite} · {deMeta}</p>
+  <h1>{de.h1}</h1>
+  <p class="lede" set:html={html('en', de.lede)} />
+  <LegalBlocks blocks={de.body} locale="en" vars={{ salesNote: salesNote(de.salesNote) }} />
+  </section>
+  )}
+  </article>
+</Base>
+
+<style>
+  .policy section#de { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+</style>

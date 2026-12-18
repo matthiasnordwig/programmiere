@@ -1,12 +1,15 @@
 ---
 // Link row for the Matrix sales pages: pricing, terms, refunds, privacy and the visible way to cancel a subscription
-// (§ 312k BGB; the cancellation itself runs in Paddle's buyer portal, because Paddle is the seller). Links from
-// data/matrix-shop.ts, so every page and the footer show the same list.
-import { MATRIX_SHOP_LINKS, MATRIX_CANCEL } from '../data/matrix-shop';
+// (§ 312k BGB; the cancellation itself runs in Paddle's buyer portal, because Paddle is the seller). Links and labels from
+// src/i18n/matrix/dict.ts `shopLinks`, so every page and the footer show the same list in the page's language.
+import { shopLinks, texts } from '../i18n/matrix/dict';
+interface Props { locale: string }
+const { locale } = Astro.props;
+const { links, cancel } = shopLinks(locale);
 ---
-<nav class="shop-links" aria-label="Matrix: buying and legal">
-  {MATRIX_SHOP_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
-  <a class="cancel" href={MATRIX_CANCEL.href} lang="en">{MATRIX_CANCEL.label} <span lang="de">({MATRIX_CANCEL.labelDe})</span></a>
+<nav class="shop-links" aria-label={texts(locale).shop.nav}>
+  {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  <a class="cancel" href={cancel.href}>{cancel.label}{cancel.de && <> <span lang="de">({cancel.de})</span></>}</a>
 </nav>
 
 <style>

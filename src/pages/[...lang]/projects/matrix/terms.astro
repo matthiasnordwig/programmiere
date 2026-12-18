@@ -1,0 +1,31 @@
+---
+// Nutzungsbedingungen (eigene EULA) der App Matrix LLM, nur für Deutschland, Österreich und die Schweiz: dieselbe Fassung
+// steht in App Store Connect als Lizenzvertrag dieser Länder; die App verlinkt diese Seite dort („Terms of use“,
+// app/src/tabs/settings/purchase.ts `termsUrl`). Quelle des Wortlauts: ~/matrix/rechtstexte/nutzungsbedingungen-de.md, hier in src/i18n/matrix/lang/de.ts `terms`;
+// Änderungen dort machen und hier wie in App Store Connect nachziehen. Adresse nie verschieben oder umbenennen.
+// Käufe über die Website (Paddle, alle Länder) haben eigene Bedingungen: terms/website.astro.
+// Texts: `terms` in src/i18n/matrix/lang/<code>.ts; the German original is in de.ts and shows at the unprefixed address
+// (there is no /de/ copy, locales.ts SOURCE). Other languages are translations with the notice that only the German is binding.
+import Base from '../../../../layouts/Base.astro';
+import LegalBlocks from '../../../../components/matrix-i18n/LegalBlocks.astro';
+import TranslationNotice from '../../../../components/matrix-i18n/TranslationNotice.astro';
+import { formatDate, href, html, staticPaths, texts } from '../../../../i18n/matrix/dict';
+import { contentLang } from '../../../../i18n/matrix/locales';
+export const getStaticPaths = () => staticPaths('terms');
+const { locale } = Astro.props as { locale: string };
+const r = texts(locale).terms;
+const stand = formatDate(contentLang('terms', locale), '2026-12-08');
+---
+<Base title={r.title} description={r.description} matrix={{ page: 'terms', locale }}>
+  <article class="policy">
+  <TranslationNotice page="terms" locale={locale} />
+  <p class="meta"><a href={href(locale, '/projects/matrix/')}>Matrix LLM</a> · <Fragment set:html={html(locale, r.meta, { date: stand })} /></p>
+  <p class="note" set:html={html(locale, r.note)} />
+  <h1>{r.h1}</h1>
+  <LegalBlocks blocks={r.body} locale={locale} />
+  </article>
+</Base>
+
+<style>
+  .note { border-inline-start: 3px solid var(--accent); padding-inline-start: .9rem; color: var(--muted); }
+</style>

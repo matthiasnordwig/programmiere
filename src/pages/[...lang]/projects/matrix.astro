@@ -1,0 +1,223 @@
+---
+// Product page of Matrix LLM (/projects/matrix/ and its language versions). Long page built from the "beats" in
+// styles/story.css; facts from the project repos (SOURCES.md). Texts: `matrix` and `plans` in
+// src/i18n/matrix/lang/<code>.ts; screenshots, badges and the video stay the same in every language (the store badges
+// are the official English artwork, so their alt text stays English).
+import Base from '../../../layouts/Base.astro';
+import Video from '../../../components/story/Video.astro';
+import { MATRIX_VIDEO_TRACKS } from '../../../data/matrix-video';
+import Zoom from '../../../components/story/Zoom.astro';
+import MatrixFlow from '../../../components/diagrams/MatrixFlow.astro';
+import '../../../styles/story.css';
+import detail from '../../../assets/projects/matrix-graph-detail.jpg';
+import iphoneAsk from '../../../assets/projects/matrix-iphone-ask.png';
+import macAsk from '../../../assets/projects/matrix-mac-ask.png';
+import macTables from '../../../assets/projects/matrix-mac-tables.png';
+import { Image } from 'astro:assets';
+import { SITE } from '../../../site';
+import MatrixShopLinks from '../../../components/MatrixShopLinks.astro';
+import { WEBSITE_SALES_OPEN } from '../../../data/matrix-shop';
+import { fmt, href, html, plans, staticPaths, texts } from '../../../i18n/matrix/dict';
+export const getStaticPaths = () => staticPaths('matrix');
+const { locale } = Astro.props as { locale: string };
+const t = texts(locale);
+const m = t.matrix;
+const h = (text: string, vars: Record<string, string> = {}) => html(locale, text, vars);
+const ps = plans(locale);
+const jsonld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Matrix LLM', applicationCategory: 'BusinessApplication', operatingSystem: 'iOS, iPadOS, macOS, Windows 10, Windows 11', url: SITE.matrixApp, offers: [{ '@type': 'Offer', name: 'App', price: '0', priceCurrency: 'EUR' }, ...ps.map((p) => ({ '@type': 'Offer', name: fmt(t.plans.offerName, { name: p.name }), price: p.amount.toFixed(2), priceCurrency: 'EUR', url: new URL(href(locale, '/projects/matrix/pricing/'), 'https://programmiere.de').href }))], description: m.jsonldDescription, author: { '@type': 'Person', name: 'Matthias Nordwig' } };
+const badge = (who: 'ai' | 'rules') => `<span class="who ${who}" style="margin:0">${m.who[who]}</span>`;
+const paidPlans = ps.map((p) => `${p.name} ${p.price}${p.period === 'once' ? '' : ' ' + p.periodText}`).join(' · ');
+const askWho = { prepare: 'rules', search: 'ai', guard: 'rules', answer: 'ai', check: 'rules' } as const;
+const cards = (group: Record<string, { h: string; p: string }>) => Object.values(group);
+const getIt = `<a class="badge" href="${SITE.matrixApp}"><img src="/badges/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store" /></a><a class="badge" href="${SITE.matrixWin}"><img src="/badges/get-it-from-microsoft.svg" width="161" height="44" alt="Get it from Microsoft" /></a>`;
+---
+<Base wide title={m.title} description={m.description} jsonld={jsonld} appStoreId={SITE.matrixAppId} matrix={{ page: 'matrix', locale }}>
+<div class="story">
+
+  <section class="beat" style="border-top:0">
+    <div class="in hero-split">
+      <div>
+        <p class="kicker">{m.hero.kicker}</p>
+        <h1>{m.hero.h1}</h1>
+        <p class="big" set:html={h(m.hero.lead)} />
+        <div class="get" set:html={getIt} />
+        <p class="muted" set:html={h(m.hero.note)} />
+      </div>
+      <figure class="phone">
+        <Image src={iphoneAsk} alt={m.hero.imgAlt} widths={[400, 800]} sizes="(min-width: 920px) 18rem, 80vw" loading="eager" />
+        <figcaption>{m.hero.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="beat" style="border-top:0">
+    <div class="in">
+      <Video src="/projects/matrix/matrix-video-1080p.mp4" poster="/projects/matrix/matrix-video-poster.jpg" tracks={MATRIX_VIDEO_TRACKS} caption={m.videoCaption} />
+    </div>
+  </section>
+
+  <section class="beat">
+    <div class="in split">
+      <div><p class="kicker">{m.plugin.kicker}</p><h2>{m.plugin.h2}</h2></div>
+      <div>
+        <p class="big" set:html={h(m.plugin.lead)} />
+        <a class="go ghost" href="/projects/matrix-claude-code/">{m.plugin.link}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="beat alt">
+    <div class="in">
+      <p class="kicker">{m.assistant.kicker}</p>
+      <h2>{m.assistant.h2}</h2>
+      <p class="big" set:html={h(m.assistant.lead)} />
+      <div class="grid3">{cards(m.assistant.cards).map((c) => <div><h3>{c.h}</h3><p set:html={h(c.p)} /></div>)}</div>
+    </div>
+  </section>
+
+  <section class="beat">
+    <div class="in">
+      <p class="kicker">{m.start.kicker}</p>
+      <h2>{m.start.h2}</h2>
+      <ol class="steps">{cards(m.start.steps).map((c) => <li><div><h3>{c.h}</h3><p set:html={h(c.p)} /></div></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="beat alt">
+    <div class="in">
+      <p class="kicker">{m.principle.kicker}</p>
+      <h2>{m.principle.h2}</h2>
+      <p class="big" set:html={h(m.principle.lead)} />
+      <p set:html={h(m.principle.legend, { ai: badge('ai'), rules: badge('rules') })} />
+      <div class="grid3">{cards(m.principle.cards).map((c) => <div><h3>{c.h}</h3><p set:html={h(c.p)} /></div>)}</div>
+    </div>
+  </section>
+
+  <section class="beat">
+    <div class="in">
+      <p class="kicker">{m.ask.kicker}</p>
+      <h2>{m.ask.h2}</h2>
+      <p class="big" set:html={h(m.ask.lead)} />
+      <ol class="steps">
+        {(Object.keys(askWho) as (keyof typeof askWho)[]).map((k) => (
+          <li><div><h3>{m.ask.steps[k].h} <span class={`who ${askWho[k]}`}>{m.who[askWho[k]]}</span></h3><p set:html={h(m.ask.steps[k].p)} /></div></li>
+        ))}
+      </ol>
+      <div class="shot"><Zoom id="z-chat" src={macAsk} alt={m.ask.shotAlt} caption={m.ask.shotCaption} /></div>
+    </div>
+  </section>
+
+  <section class="beat alt">
+    <div class="in split">
+      <div>
+        <p class="kicker">{m.checks.kicker}</p>
+        <h2>{m.checks.h2}</h2>
+        <p class="big" set:html={h(m.checks.lead)} />
+      </div>
+      <div class="card">
+        <ol class="steps" style="margin-top:0">{cards(m.checks.steps).map((c) => <li><div><h3>{c.h}</h3><p set:html={h(c.p)} /></div></li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="beat">
+    <div class="in">
+      <p class="kicker">{m.tables.kicker}</p>
+      <h2>{m.tables.h2}</h2>
+      <p class="big" set:html={h(m.tables.lead)} />
+      <div class="shot"><Zoom id="z-tables" src={macTables} alt={m.tables.shotAlt} caption={m.tables.shotCaption} /></div>
+      <div class="grid3">{cards(m.tables.cards).map((c) => <div><h3>{c.h}</h3><p set:html={h(c.p)} /></div>)}</div>
+      <p class="muted" style="margin-top:2rem" set:html={h(m.tables.uses)} />
+    </div>
+  </section>
+
+  <section class="beat alt">
+    <div class="in">
+      <p class="kicker">{m.graph.kicker}</p>
+      <h2>{m.graph.h2}</h2>
+      <p class="big" set:html={h(m.graph.lead)} />
+      <div class="shot"><Zoom id="z-detail" src={detail} alt={m.graph.shotAlt} caption={m.graph.shotCaption} /></div>
+      <div class="grid3">{cards(m.graph.cards).map((c) => <div><h3>{c.h}</h3><p set:html={h(c.p)} /></div>)}</div>
+    </div>
+  </section>
+
+  <section class="beat">
+    <div class="in split">
+      <div>
+        <p class="kicker">{m.platforms.kicker}</p>
+        <h2>{m.platforms.h2}</h2>
+        <p class="big" set:html={h(m.platforms.lead)} />
+        <div class="grid3" style="grid-template-columns:1fr">{cards(m.platforms.cards).map((c) => <div><h3>{c.h}</h3><p set:html={h(c.p)} /></div>)}</div>
+      </div>
+      <div class="card"><MatrixFlow labels={m.flow} /></div>
+    </div>
+  </section>
+
+  <section class="beat alt">
+    <div class="in">
+      <p class="kicker">{m.models.kicker}</p>
+      <h2>{m.models.h2}</h2>
+      <p class="big" set:html={h(m.models.lead)} />
+      <div class="grid3">{cards(m.models.cards).map((c) => <div><h3>{c.h}</h3><p set:html={h(c.p)} /></div>)}</div>
+    </div>
+  </section>
+
+  <section class="beat">
+    <div class="in">
+      <p class="kicker">{m.failures.kicker}</p>
+      <h2>{m.failures.h2}</h2>
+      <div class="grid3">{cards(m.failures.cards).map((c) => <div><h3>{c.h}</h3><p set:html={h(c.p)} /></div>)}</div>
+    </div>
+  </section>
+
+  <section class="beat alt">
+    <div class="in">
+      <p class="kicker">{m.numbers.kicker}</p>
+      <h2>{m.numbers.h2}</h2>
+      <div class="numbers">{Object.values(m.numbers.items).map((n) => <div><strong>{n.value}</strong><span>{n.text}</span></div>)}</div>
+      <p class="muted" style="margin-top:2rem" set:html={h(m.numbers.note)} />
+      <a class="go ghost" href="/projects/matrix/how-it-was-built/">{m.numbers.link}</a>
+    </div>
+  </section>
+
+
+  <section class="beat" id="timestamps">
+    <div class="in">
+      <p class="kicker">{m.stamps.kicker}</p>
+      <h2>{m.stamps.h2}</h2>
+      <p class="big" set:html={h(m.stamps.lead)} />
+      <p set:html={h(m.stamps.proves)} />
+      <div class="grid3">
+        {cards(m.stamps.cards).map((c) => <div><h3>{c.h}</h3><p set:html={h(c.p, { plans: paidPlans, salesNote: WEBSITE_SALES_OPEN ? '' : m.stamps.salesNote })} /></div>)}
+      </div>
+      <a class="go" href={href(locale, '/projects/matrix/pricing/')}>{m.stamps.link}</a>
+      <MatrixShopLinks locale={locale} />
+    </div>
+  </section>
+
+  <section class="beat alt">
+    <div class="in read">
+      <p class="kicker">{m.status.kicker}</p>
+      <h2>{m.status.h2}</h2>
+      <p class="big" set:html={h(m.status.lead)} />
+      <div class="get"><Fragment set:html={getIt} /><a class="go ghost" href="mailto:matthias.nordwig@programmiere.de?subject=Matrix">{m.status.write}</a></div>
+      <p class="muted" style="margin-top:1rem" set:html={h(m.status.winget)} />
+      <p class="muted" style="margin-top:1.5rem" set:html={h(m.status.legal)} />
+    </div>
+  </section>
+
+</div>
+</Base>
+
+<style>
+  .hero-split { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+  @media (min-width: 920px) { .hero-split { grid-template-columns: 1.4fr 1fr; gap: 4rem; } }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; margin-top: .5rem; }
+  .get .go { margin-top: 0; box-sizing: border-box; height: 52px; display: inline-flex; align-items: center; }
+  .get .badge { display: inline-flex; line-height: 0; }
+  .get .badge img { height: 52px; width: auto; display: block; }
+  .hero-split .muted { margin-top: 1rem; }
+  .phone { margin: 0; max-width: 18rem; justify-self: center; }
+  .phone :global(img) { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(18, 20, 40, .45); }
+  .phone figcaption { margin-top: .8rem; color: var(--muted); font-size: .9rem; }
+</style>

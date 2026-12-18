@@ -1,14 +1,17 @@
 // Sales data for Matrix evidence reports bought on this website (Paddle is the seller, "Merchant of Record").
-// One source for prices, plan limits, the sales status and the links that Paddle requires to be reachable from the
-// navigation: used by the footer (layouts/Base.astro), components/MatrixShopLinks.astro and the pages under projects/matrix/.
+// One source for prices, the sales status and the links that Paddle requires to be reachable from the navigation: used by
+// the footer (layouts/Base.astro), components/MatrixShopLinks.astro and the Matrix sales pages (pages/[...lang]/projects/).
 // Prices and limits come from ~/matrix/PLAN-kauf-paddle.md §6 and ~/matrix/rechtstexte/leistungsbeschreibung.md;
-// change them there first, then here, then in Paddle and App Store Connect (prices must match the App Store).
+// change them there first, then here (amounts) and in every language file (plan lines with limits, src/i18n/matrix/lang/),
+// then in Paddle and App Store Connect (prices must match the App Store).
 
+// Names and one-line descriptions of the plans are text and live in the language files (plans.*, src/i18n/matrix/).
 export const MATRIX_PLANS = [
-  { id: 'single', name: 'Single report', price: '€14.99', period: 'once', line: 'One case. Files added up to 30 days after the purchase are covered; issue the report again at any time.' },
-  { id: 'personal', name: 'Personal', price: '€49.99', period: 'per year', line: 'Reports for all your cases, on up to 3 devices that create reports.' },
-  { id: 'family', name: 'Family', price: '€69.99', period: 'per year', line: 'Reports for all your cases, with one purchase key for up to 18 devices that create reports, shared within your family.' },
+  { id: 'single', amount: 14.99, period: 'once' },
+  { id: 'personal', amount: 49.99, period: 'year' },
+  { id: 'family', amount: 69.99, period: 'year' },
 ] as const;
+export const MATRIX_CURRENCY = 'EUR';
 
 // Whether a Matrix version already sells on this website. false until an app update with the Paddle purchase is out and the
 // live purchase server sells (status.php "buy": true); until then the Windows app says "Paid reports are coming to Windows
@@ -26,15 +29,17 @@ export const PADDLE = {
   privacy: 'https://www.paddle.com/legal/privacy',
 };
 
-// Links every Matrix sales page shows; the footer shows the same list.
+// Pages every Matrix sales page links to; the footer shows the same list. Labels in the language files (shop.*),
+// addresses per language from src/i18n/matrix/locales.ts.
 export const MATRIX_SHOP_LINKS = [
-  { href: '/projects/matrix/pricing/', label: 'Pricing' },
-  { href: '/projects/matrix/terms/website/', label: 'Terms' },
-  { href: '/projects/matrix/refunds/', label: 'Refunds' },
-  { href: '/projects/matrix/privacy/', label: 'Privacy' },
-];
+  { page: 'pricing', label: 'pricing' },
+  { page: 'termsWebsite', label: 'terms' },
+  { page: 'refunds', label: 'refunds' },
+  { page: 'privacy', label: 'privacy' },
+] as const;
 
 // Way to cancel a subscription, on every page (footer) and on the sales pages (MatrixShopLinks). § 312k BGB obliges the
 // trader who sells the subscription, which is Paddle; cancelling itself runs in Paddle's buyer portal
-// (~/matrix/rechtstexte/README.md, "Kündigen").
-export const MATRIX_CANCEL = { href: PADDLE.portal, label: 'Cancel subscription', labelDe: 'Verträge hier kündigen' };
+// (~/matrix/rechtstexte/README.md, "Kündigen"). The German words "Verträge hier kündigen" stand next to the label in
+// every language (on German pages they are the label).
+export const MATRIX_CANCEL = { href: PADDLE.portal, labelDe: 'Verträge hier kündigen' };

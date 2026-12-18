@@ -2,11 +2,27 @@
 import '@fontsource-variable/bricolage-grotesque';
 import '../styles/global.css';
 import { SITE } from '../site';
-import { MATRIX_SHOP_LINKS, MATRIX_CANCEL } from '../data/matrix-shop';
-interface Props { title?: string; description?: string; wide?: boolean; image?: string; jsonld?: object; appStoreId?: string; lang?: string; noindex?: boolean; }
-const { title, description = SITE.tagline, wide = false, image = '/og-matrix.jpg', jsonld, appStoreId, lang = 'en', noindex = false } = Astro.props;
-const fullTitle = title ? `${title} · programmiere.de` : 'programmiere.de — Matthias Nordwig';
+import { pageInfo, section, shopLinks, texts } from '../i18n/matrix/dict';
+import { localeInfo, type PageId } from '../i18n/matrix/locales';
+import LanguageSwitcher from '../components/matrix-i18n/LanguageSwitcher.astro';
+import LanguageHint from '../components/matrix-i18n/LanguageHint.astro';
+// `matrix`: the page is one of the Matrix sales pages in a language (src/i18n/matrix/): sets lang and dir, hreflang, the
+// language switcher and hint, and the footer row of buying links in that language. Every other page stays English.
+interface Props { title?: string; description?: string; wide?: boolean; image?: string; jsonld?: object; appStoreId?: string; lang?: string; noindex?: boolean; matrix?: { page: PageId; locale: string }; }
+const { title, description = SITE.tagline, wide = false, image = '/og-matrix.jpg', jsonld, appStoreId, noindex = false, matrix } = Astro.props;
 const path = Astro.url.pathname;
+const mx = matrix && pageInfo(matrix.page, matrix.locale);
+const lang = mx ? mx.lang : (Astro.props.lang ?? 'en');
+const dir = mx ? mx.dir : undefined;
+const shop = shopLinks(matrix?.locale ?? 'en');
+const shopLabel = texts(matrix?.locale ?? 'en').shop.label;
+const multi = mx && mx.versions.length > 1;
+const navPath = mx ? mx.original : path; // a language version marks the same menu entry as the English page
+const hintOptions = multi ? mx.versions.map((v) => {
+  const c = section(v.lang, 'common'); // in the language of that version (the App Store terms are German at the English address)
+  return { lang: v.lang, href: v.href, dir: localeInfo(v.lang).dir, hint: c.hint, open: c.hintOpen, close: c.hintClose };
+}) : [];
+const fullTitle = title ? `${title} · programmiere.de` : 'programmiere.de — Matthias Nordwig';
 const nav = [
   { href: '/projects/matrix/', label: 'Matrix' },
   { href: '/projects/matrix-claude-code/', label: 'Claude Code plugin' },
@@ -17,7 +33,7 @@ const nav = [
 ];
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} dir={dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,6 +41,7 @@ const nav = [
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={new URL(path, Astro.site)} />
+    {mx && mx.alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={new URL(a.href, Astro.site)} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="programmiere.de" href="/rss.xml" />
     <meta property="og:title" content={fullTitle} />
@@ -41,9 +58,10 @@ const nav = [
         <a class="brand" href="/">programmiere</a>
         <nav>
           {nav.map((n) => (
-            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+            <a href={n.href} aria-current={navPath.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
           ))}
         </nav>
+        {multi && <LanguageSwitcher versions={mx.versions} current={mx.lang} label={texts(mx.locale).common.languages} />}
       </div>
     </header>
     {wide ? <main class="wide"><slot /></main> : <main><div class="wrap"><slot /></div></main>}
@@ -58,11 +76,12 @@ const nav = [
         <a href="/impressum/">Legal notice</a>
         <span>No cookies, no trackers (except Paddle on the <a href="/projects/matrix/privacy/#purchases">checkout page</a>).</span>
       </div>
-      <div class="wrap shop">
-        <span>Matrix LLM:</span>
-        {MATRIX_SHOP_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
-        <a href={MATRIX_CANCEL.href}>{MATRIX_CANCEL.label} <span lang="de">({MATRIX_CANCEL.labelDe})</span></a>
+      <div class="wrap shop" lang={matrix && matrix.locale !== lang ? matrix.locale : undefined}>
+        <span>{shopLabel}</span>
+        {shop.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href={shop.cancel.href}>{shop.cancel.label}{shop.cancel.de && <> <span lang="de">({shop.cancel.de})</span></>}</a>
       </div>
     </footer>
+    {multi && <LanguageHint current={mx.lang} options={hintOptions} />}
   </body>
 </html>

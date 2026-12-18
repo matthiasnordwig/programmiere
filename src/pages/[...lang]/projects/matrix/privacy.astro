@@ -1,0 +1,44 @@
+---
+// Privacy policy of the Matrix LLM app (iPhone, iPad, Mac, Windows). The URL is entered in the
+// Apple App Store and Microsoft Store listings: never move or rename this page.
+// Every statement was checked against ~/matrix/app (2026-11-06; captures, place, paired devices 2026-11-25; timestamp proofs 2026-12-08; fetching between own devices, devices of a subscription, purchases 2026-12-16); change the text only after
+// checking the code again, and update the date below.
+// Purchase server and Paddle: checked against the purchase server code ~/matrix/kaufserver/ (2026-12-18, commit 682b00a:
+// stored fields src/db.php, deletion cli.php "cron", request limit src/ratelimit.php and cli.php "rate", portal src/api.php
+// only for a subscription) and handbuch/kauf-paddle.md §4, §5, §7, §8 for the app side, which is still being built (when it
+// calls the server). Paddle: privacy notice (16 March 2026, several Paddle entities are controllers), buyer terms (31 March
+// 2026, contracting entities), developer.paddle.com (customers with email and billing addresses in the dashboard under
+// Paddle > Customers; customer portal shows payments, invoices, payment methods). UK adequacy renewed 19 December 2025.
+// Hosting logs: seen on the server 2026-12-18 (Plesk "anonymize IP addresses during log rotation" is on: the current
+// day's log has full IP addresses, every rotated log has the last block zeroed; rotated daily, about seven days kept). Recheck when any
+// of these changes.
+// The “currently” list must match CALENDARS and EXPLORERS in app/crates/services/src/evidence/net.rs. My own calendar is named here
+// before an app update adds it to that list (order: ~/matrix/rechtstexte/README.md).
+// Texts: `privacy` in src/i18n/matrix/lang/<code>.ts; one page per enabled language. Translations carry the notice that
+// only the English original is binding (TranslationNotice).
+import Base from '../../../../layouts/Base.astro';
+import LegalBlocks from '../../../../components/matrix-i18n/LegalBlocks.astro';
+import TranslationNotice from '../../../../components/matrix-i18n/TranslationNotice.astro';
+import { WEBSITE_SALES_OPEN } from '../../../../data/matrix-shop';
+import { fmt, formatDate, href, html, staticPaths, texts } from '../../../../i18n/matrix/dict';
+export const getStaticPaths = () => staticPaths('privacy');
+const { locale } = Astro.props as { locale: string };
+const t = texts(locale);
+const r = t.privacy;
+const updated = formatDate(locale, '2026-12-18');
+---
+<Base title={r.title} description={r.description} matrix={{ page: 'privacy', locale }}>
+  <article class="policy">
+  <TranslationNotice page="privacy" locale={locale} />
+  <p class="meta"><a href={href(locale, '/projects/matrix/')}>Matrix LLM</a> · {fmt(t.common.lastUpdated, { date: updated })}</p>
+  <h1>{r.h1}</h1>
+  <p class="lede" set:html={html(locale, r.lede)} />
+  <LegalBlocks blocks={r.body} locale={locale} vars={{ salesNote: WEBSITE_SALES_OPEN ? '' : r.salesNote }} />
+  </article>
+</Base>
+
+<style>
+  .policy ol, .policy ul { padding-inline-start: 1.3rem; }
+  .policy li { margin: .6rem 0; }
+  .policy code { font-size: .85em; overflow-wrap: anywhere; }
+</style>
