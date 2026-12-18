@@ -1,0 +1,110 @@
+---
+// Payment page for Matrix evidence reports bought outside Apple (Windows, the Mac build from this site, the web version).
+// The app opens it in the browser; nothing links to it and search engines are told to skip it (noindex, left out of the
+// sitemap in astro.config.mjs). Contract with the app and the purchase server: ~/matrix/handbuch/kauf-paddle.md §5
+// (parameters product, claim, case, env; server base per environment). Paddle.js is loaded only here, only after the
+// parameters checked out and the purchase server answered status.php. After checkout.completed the page reports the
+// transaction id with the claim to checkout.php (3 tries, 2 s apart); the app waits for its receipt by itself.
+// Price ids come from ~/matrix/kaufserver/paddle-<env>.json (scripts/paddle_einrichten.py); the client token is public.
+// Runs locally against the sandbox too: npm run dev, then /projects/matrix/buy/?env=sandbox&product=…&claim=… (the
+// sandbox server allows calls from localhost).
+import Base from '../../../layouts/Base.astro';
+const config = {
+  sandbox: {
+    token: 'test_907606c3045c848e876bcd80eed',
+    server: 'https://programmiere.de/matrix-kauf/sandbox/',
+    prices: {
+      'report.single': 'pri_01ma37j825xdjxkpn4qvjq5w1v',
+      'reports.unlimited': 'pri_01ma37jaq3aayejfre1szkya5q',
+      'reports.family': 'pri_01ma37jd9j52mtztrq3xs7aztp',
+    },
+  },
+  // Filled in when the live Paddle account exists; until then the page says purchases are not available.
+  production: { token: '', server: 'https://programmiere.de/matrix-kauf/production/', prices: {} },
+};
+---
+<Base title="Matrix LLM: buy" description="Checkout for Matrix evidence reports." noindex>
+  <article class="policy buy">
+    <p class="meta"><a href="/projects/matrix/">Matrix LLM</a> · checkout</p>
+    <h1 id="buy-title">Buy evidence reports</h1>
+    <p class="lede" id="buy-status" aria-live="polite">Preparing the checkout…</p>
+    <p><button type="button" id="buy-open" hidden>Open the checkout again</button></p>
+    <p class="meta" id="buy-sandbox" hidden>Sandbox: test payments only, nothing is charged.</p>
+    <p class="small">Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record
+    for all our orders. This page loads Paddle's checkout, which sets its own cookies; see the
+    <a href="/projects/matrix/privacy/">privacy policy</a>.</p>
+  </article>
+  <script is:inline define:vars={{ config }}>
+    (() => {
+      const say = (t) => { document.getElementById('buy-status').textContent = t; };
+      const q = new URLSearchParams(location.search);
+      const env = q.get('env') === null ? 'production' : q.get('env');
+      const product = q.get('product') || '';
+      const claim = q.get('claim') || '';
+      const caseId = q.get('case');
+      const cfg = config[env];
+      const okCase = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+      const valid = cfg && Object.prototype.hasOwnProperty.call(cfg.prices, product) && /^[0-9a-f]{64}$/.test(claim)
+        && (product === 'report.single' ? okCase.test(caseId || '') : caseId === null);
+      if (!['production', 'sandbox'].includes(env) || !valid) {
+        if (cfg && !cfg.token) { say('Purchases are not available right now.'); return; }
+        say('This link is incomplete. Start the purchase again from Matrix.');
+        return;
+      }
+      if (env === 'sandbox') document.getElementById('buy-sandbox').hidden = false;
+      const names = { 'report.single': 'Evidence report for one case', 'reports.unlimited': 'Evidence reports: Personal, yearly',
+        'reports.family': 'Evidence reports: Family, yearly' };
+      document.getElementById('buy-title').textContent = names[product];
+      const customData = { v: 1, claim };
+      if (caseId !== null) customData.case = caseId;
+      const post = (path, body) => fetch(cfg.server + path, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body) }).then((r) => r.json());
+      const report = async (txn) => {
+        for (let i = 0; i < 3; i++) {
+          try {
+            const r = await post('checkout.php', { txn, claim });
+            if (r && r.ok) break;
+          } catch (e) { /* next try */ }
+          await new Promise((res) => setTimeout(res, 2000));
+        }
+        say('Payment received. Go back to Matrix: it unlocks by itself.');
+      };
+      const open = () => window.Paddle.Checkout.open({
+        items: [{ priceId: cfg.prices[product], quantity: 1 }],
+        customData,
+        settings: { displayMode: 'overlay', allowLogout: false, showAddDiscounts: false },
+      });
+      let paid = false;
+      fetch(cfg.server + 'status.php', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((s) => {
+          if (!s || !s.ok || !s.buy) throw new Error('unavailable');
+          const script = document.createElement('script');
+          script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+          script.onerror = () => say('Purchases are not available right now.');
+          script.onload = () => {
+            if (env === 'sandbox') window.Paddle.Environment.set('sandbox');
+            window.Paddle.Initialize({
+              token: cfg.token,
+              eventCallback: (ev) => {
+                if (ev.name === 'checkout.completed' && !paid) {
+                  paid = true;
+                  document.getElementById('buy-open').hidden = true;
+                  say('Payment received. Confirming…');
+                  report(ev.data && ev.data.transaction_id);
+                } else if (ev.name === 'checkout.closed' && !paid) {
+                  say('The checkout was closed. Nothing was charged.');
+                  document.getElementById('buy-open').hidden = false;
+                }
+              },
+            });
+            say('The checkout opens in a moment.');
+            open();
+          };
+          document.head.appendChild(script);
+        })
+        .catch(() => say('Purchases are not available right now.'));
+      document.getElementById('buy-open').addEventListener('click', () => { document.getElementById('buy-open').hidden = true; open(); });
+    })();
+  </script>
+</Base>

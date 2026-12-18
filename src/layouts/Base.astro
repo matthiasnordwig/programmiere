@@ -2,8 +2,8 @@
 import '@fontsource-variable/bricolage-grotesque';
 import '../styles/global.css';
 import { SITE } from '../site';
-interface Props { title?: string; description?: string; wide?: boolean; image?: string; jsonld?: object; appStoreId?: string; lang?: string; }
-const { title, description = SITE.tagline, wide = false, image = '/og-matrix.jpg', jsonld, appStoreId, lang = 'en' } = Astro.props;
+interface Props { title?: string; description?: string; wide?: boolean; image?: string; jsonld?: object; appStoreId?: string; lang?: string; noindex?: boolean; }
+const { title, description = SITE.tagline, wide = false, image = '/og-matrix.jpg', jsonld, appStoreId, lang = 'en', noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · programmiere.de` : 'programmiere.de — Matthias Nordwig';
 const path = Astro.url.pathname;
 const nav = [
@@ -22,6 +22,7 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={new URL(path, Astro.site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="programmiere.de" href="/rss.xml" />
