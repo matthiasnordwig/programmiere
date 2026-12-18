@@ -3,23 +3,31 @@
 // Apple App Store and Microsoft Store listings: never move or rename this page.
 // Every statement was checked against ~/matrix/app (2026-11-06; captures, place, paired devices 2026-11-25; timestamp proofs 2026-12-08; fetching between own devices, devices of a subscription, purchases 2026-12-16); change the text only after
 // checking the code again, and update the date below.
+// Purchase server and Paddle (2026-12-18): written from ~/matrix/PLAN-kauf-paddle.md §1.8, §6 before the code exists;
+// check against the purchase server (programmiere.de/matrix-kauf/) and the app's Paddle client before this goes live.
 // The “currently” list must match CALENDARS and EXPLORERS in app/crates/services/src/evidence/net.rs. My own calendar is named here
 // before an app update adds it to that list (order: ~/matrix/rechtstexte/README.md).
 import Base from '../../../layouts/Base.astro';
 import { SITE } from '../../../site';
-const updated = '16 December 2026';
+import { PADDLE } from '../../../data/matrix-shop';
+const updated = '18 December 2026';
 ---
-<Base title="Matrix LLM: privacy policy" description="What the Matrix LLM app for iPhone, iPad, Mac and Windows stores, where, and when anything leaves your device.">
+<Base title="Matrix LLM: privacy policy" description="What the Matrix LLM app for iPhone, iPad, Mac and Windows stores, where, and when anything leaves your device; what the purchase server and Paddle receive when you buy on this website.">
   <article class="policy">
   <p class="meta"><a href="/projects/matrix/">Matrix LLM</a> · last updated {updated}</p>
   <h1>Privacy policy: Matrix LLM</h1>
   <p class="lede">Matrix LLM works on your own device. I, the developer, receive nothing from the app: no documents,
-  no questions, no usage data, no crash reports. There is no account, no telemetry, no tracking and no advertising.</p>
+  no questions, no usage data, no crash reports. There is no account, no telemetry, no tracking and no advertising.
+  The one exception is a purchase on this website: then the app talks to my purchase server about that purchase, and
+  only about it (see <a href="#purchases">Purchases</a>).</p>
 
-  <p>This policy covers the Matrix LLM app on iPhone, iPad, Mac and Windows. The Matrix plugin for Claude Code has <a href="https://github.com/matthiasnordwig/matrix-mcp/blob/main/PRIVACY.md">its own privacy policy</a>.</p>
+  <p>This policy covers the Matrix LLM app on iPhone, iPad, Mac and Windows and its web version, and the purchase server
+  and checkout page on this website. The Matrix plugin for Claude Code has <a href="https://github.com/matthiasnordwig/matrix-mcp/blob/main/PRIVACY.md">its own privacy policy</a>.</p>
 
   <h2>Who is responsible</h2>
-  <p>Matthias Nordwig, <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. The postal address is in the <a href="/impressum/">legal notice</a>.</p>
+  <p>Matthias Nordwig, <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. The postal address is in the <a href="/impressum/">legal notice</a>.
+  I am the controller for my purchase server. For what you enter at the checkout, Paddle is the controller as the seller
+  (see <a href="#purchases">Purchases</a>).</p>
 
   <h2>What the app stores, and where</h2>
   <ul>
@@ -102,17 +110,61 @@ const updated = '16 December 2026';
     kind; I then update this list, and the same data goes out as before. Nothing is sent before you confirm the
     explanation with <em>Turn on</em>; you can turn the proofs off at any time in Settings → General, and then no request
     for them leaves the device. Proofs that exist stay on your device.</li>
+    <li><strong>Purchase server (only after a purchase on this website).</strong> If you bought a report or a
+    subscription on this website, or entered a purchase key, the app asks my purchase server at
+    <code>https://programmiere.de/matrix-kauf/</code>: right after the purchase (it waits for the receipt), when you
+    restore a purchase, when a subscription's device place needs renewing (when the place receipt has less than 7 days
+    left), and at most once a day whether a purchase was refunded. What it sends and what the server keeps is under
+    <a href="#purchase-server">Purchases</a>. Without a purchase on this website the app never contacts this server.</li>
   </ol>
   <p>Nothing else is sent. The app has no update check of its own; updates come through the Apple App Store or Microsoft Store.</p>
 
-  <h2>Purchases</h2>
-  <p>Reports are bought in the App Store. Payment, subscription and refunds are handled by Apple under Apple's terms
-  and privacy policy; I receive no name, address or payment data. The app keeps Apple's signed receipt (product,
-  purchase date, transaction identifiers, the case it belongs to) in the case and in the report package, so the
-  purchase can be checked without a server. When you hand a report package to someone, the receipt goes with it. The
-  Windows app sells nothing. The terms of use for users in Germany, Austria and Switzerland are
+  <h2 id="purchases">Purchases</h2>
+  <h3>In the App Store</h3>
+  <p>In the App Store versions (iPhone, iPad, Mac), reports are bought from Apple. Payment, subscription and refunds are
+  handled by Apple under Apple's terms and privacy policy; I receive no name, address or payment data. The app keeps
+  Apple's signed receipt (product, purchase date, transaction identifiers, the case it belongs to) in the case and in the
+  report package, so the purchase can be checked without a server. When you hand a report package to someone, the
+  receipt goes with it. The terms of use for users in Germany, Austria and Switzerland are
   <a href="/projects/matrix/terms/">here</a> (German); everywhere else Apple's
   <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">standard licence agreement</a> applies.</p>
+
+  <h3>On this website, through Paddle</h3>
+  <p>On Windows, in the Mac version from this website and in the web version, reports are bought on this website
+  (<a href="/projects/matrix/terms/website/">terms</a>). The seller is Paddle.com, our reseller and Merchant of Record:
+  Paddle.com Market Ltd in London, United Kingdom (in the USA Paddle.com Inc., in Canada Paddle.com (Canada) Ltd).
+  What you enter at the checkout (such as email address, country, postcode and payment details) goes directly to Paddle,
+  which processes it as controller under its <a href={PADDLE.privacy}>privacy policy</a> to sell, bill, collect tax and
+  prevent fraud. The United Kingdom has an adequacy decision of the European Commission. In its seller dashboard Paddle
+  shows me the details of each order (such as email address, country and what was bought); I use them only to answer
+  your questions, handle refunds and meet my legal duties, and I do not copy them to my purchase server. The legal basis
+  is the performance of the purchase contract and my legal duties (Art. 6(1)(b) and (c) GDPR).</p>
+  <p><strong>Checkout page.</strong> The checkout page <code>/projects/matrix/buy/</code> loads Paddle's checkout script
+  (Paddle.js) from Paddle's servers. On that page Paddle receives your IP address and browser details and may set its own
+  cookies and similar storage, for the checkout and fraud prevention, under its privacy policy. All other pages of this
+  website set no cookies and load nothing from other servers.</p>
+  <p id="purchase-server"><strong>Purchase server.</strong> After the payment Paddle tells my purchase server
+  (<code>https://programmiere.de/matrix-kauf/</code>, run by me on a server in Germany at the hosting provider
+  webspace-verkauf.de) that the purchase happened, and the app fetches its receipt there. The server stores only:</p>
+  <ul>
+    <li>Paddle's identifiers of the transaction (<code>txn_…</code>), the subscription (<code>sub_…</code>) and the
+    customer (<code>ctm_…</code>), the product, its state and its dates (purchase, subscription period, refund);</li>
+    <li>for a single report, the identifier of the case (a random number made by the app, which says nothing about its
+    content);</li>
+    <li>a hash of the purchase key, never the key itself;</li>
+    <li>for a subscription, its list of devices: a doubly hashed device identifier, the device name the device sends, and
+    when it was last seen;</li>
+    <li>the identifiers of Paddle's messages it has already processed, so that none is counted twice.</li>
+  </ul>
+  <p>It does not store your email address, name, postal address, country, payment details or IP address. For a request
+  limit against misuse, the IP address is hashed only in passing with a key that changes every day and is never stored.
+  Like every page of this website, the hosting provider's web server keeps the usual access logs.</p>
+  <p>Retention: purchase data is kept as long as it is needed to issue receipts. Single reports do not expire, so there
+  is no fixed period; on request by email I delete them, after which the receipt can no longer be issued again. Device
+  entries are deleted 90 days after a device was last in touch, processed message identifiers after 90 days. The legal
+  basis is the performance of the purchase contract (Art. 6(1)(b) GDPR); for the request limit it is my legitimate
+  interest in a secure server (Art. 6(1)(f) GDPR). The hosting provider processes the data on my behalf. The server
+  accepts only encrypted connections (HTTPS).</p>
 
   <h2>AI-generated answers and reporting them</h2>
   <p>Answers, summaries, tables and graph relations are written by a language model and can be wrong. Every answer
@@ -126,12 +178,19 @@ const updated = '16 December 2026';
   Microsoft Store version on Windows, removes the data folder. On a Mac, moving the app to the Trash does not: its data
   stays in <code>~/Library/Containers/de.programmiere.matrixllm</code> until you delete that folder.</p>
 
+  <p>To have your entries on the purchase server deleted, write to me with your purchase key or Paddle's order number.</p>
+
   <h2>Your rights</h2>
-  <p>Because the app sends me nothing, I hold no data about you from it that I could show, correct or delete. Data
-  held by a service you connected is a matter for that service. Questions go to the address above.</p>
+  <p>Unless you bought on this website, the app sends me nothing, and I hold no data about you from it that I could
+  show, correct or delete. For a purchase on this website I hold the purchase server data above. Under the GDPR you have
+  the right of access, rectification, erasure, restriction of processing, data portability and objection, and you can
+  withdraw a consent at any time. I answer within one month. You can also complain to a data protection supervisory
+  authority, for example where you live or the one responsible for me (the Hessian Commissioner for Data Protection and
+  Freedom of Information). Data held by Paddle or by a service you connected is a matter for them. Questions go to the
+  address above.</p>
 
   <h2>Children</h2>
-  <p>The app is not directed at children and collects no personal data from anyone.</p>
+  <p>The app is not directed at children.</p>
 
   <h2>Changes</h2>
   <p>Changes to this policy are published at this address with a new date.</p>

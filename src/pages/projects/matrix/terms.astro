@@ -3,12 +3,14 @@
 // steht in App Store Connect als Lizenzvertrag dieser Länder; die App verlinkt diese Seite dort („Terms of use“,
 // app/src/tabs/settings/purchase.ts `termsUrl`). Quelle des Wortlauts: ~/matrix/rechtstexte/nutzungsbedingungen-de.md;
 // Änderungen dort machen und hier wie in App Store Connect nachziehen. Adresse nie verschieben oder umbenennen.
+// Käufe über die Website (Paddle, alle Länder) haben eigene Bedingungen: terms/website.astro.
 import Base from '../../../layouts/Base.astro';
 const stand = '8. Dezember 2026';
 ---
 <Base lang="de" title="Matrix LLM: Nutzungsbedingungen" description="Nutzungsbedingungen (Lizenzvertrag für Endnutzer) der App Matrix LLM für Deutschland, Österreich und die Schweiz.">
   <article class="policy">
   <p class="meta"><a href="/projects/matrix/">Matrix LLM</a> · Stand {stand} · <a href="/projects/matrix/privacy/">Datenschutzerklärung (englisch)</a></p>
+  <p class="note">Gekauft auf dieser Website (über Paddle)? Dafür gelten die <a href="/projects/matrix/terms/website/#de">Bedingungen für Käufe auf dieser Website</a> (<a href="/projects/matrix/terms/website/" lang="en">English</a>).</p>
   <h1>Nutzungsbedingungen für Matrix LLM (Lizenzvertrag für Endnutzer)</h1>
   <p>Diese Bedingungen gelten für Nutzerinnen und Nutzer in Deutschland, Österreich und der Schweiz, die Matrix LLM über den App Store von Apple beziehen. Sie ersetzen dort den Standard-Lizenzvertrag von Apple.</p>
   <h2>1. Anbieter und Vertragspartner</h2>
@@ -61,3 +63,7 @@ const stand = '8. Dezember 2026';
   <p>Für einen Kauf gilt die Fassung dieser Bedingungen, die beim Kauf gilt. Die jeweils aktuelle Fassung steht auf <a href="/projects/matrix/terms/">programmiere.de/projects/matrix/terms</a> und in App Store Connect.</p>
   </article>
 </Base>
+
+<style>
+  .note { border-left: 3px solid var(--accent); padding-left: .9rem; color: var(--muted); }
+</style>

@@ -1,0 +1,72 @@
+---
+// Refund policy for Matrix purchases on this website. Paddle (reseller, Merchant of Record) carries out refunds;
+// requests go through paddle.net (user decision, ~/matrix/PLAN-kauf-paddle.md §6.6). Paddle's seller review rejects
+// "no refunds" and needs a change-of-mind window of 14–90 days or a reference to Paddle's refund policy: we give both.
+// What a refund does in the app (case unpaid again, subscription ends, saved files stay): leistungsbeschreibung.md §8–§9.
+import Base from '../../../layouts/Base.astro';
+import MatrixShopLinks from '../../../components/MatrixShopLinks.astro';
+import { PADDLE } from '../../../data/matrix-shop';
+import { SITE } from '../../../site';
+const updated = '18 December 2026';
+---
+<Base title="Matrix LLM: refund policy" description="Refunds for Matrix LLM evidence reports and subscriptions bought on programmiere.de: within 14 days of a payment, without a reason, requested at paddle.net.">
+  <article class="policy">
+  <p class="meta"><a href="/projects/matrix/">Matrix LLM</a> · last updated {updated} · <a href="#de">Deutsch</a></p>
+  <h1>Refund policy: Matrix LLM</h1>
+  <p class="lede">If a purchase on this website was not what you wanted, you get your money back: within 14 days of a
+  payment, without giving a reason.</p>
+
+  <h2>Who refunds</h2>
+  <p>Purchases on this website are sold by Paddle.com, our reseller and Merchant of Record. Paddle carries out refunds,
+  under its <a href={PADDLE.refundPolicy}>refund policy</a> and <a href={PADDLE.buyerTerms}>buyer terms</a>. This page
+  says what I add to them.</p>
+
+  <h2>14 days, no reason needed</h2>
+  <p>Within 14 days of a payment (a single report, a new subscription or a yearly renewal) you can ask for a full refund
+  without giving a reason. The only exceptions are cases of fraud or abuse as described in Paddle's refund policy.
+  Your statutory rights, including a statutory right of withdrawal and your rights for defects, are not affected.</p>
+
+  <h2>How to ask</h2>
+  <ol>
+    <li>Go to <a href={PADDLE.portal}>paddle.net</a> and find your order with the email address you used at checkout (or
+    use the link in Paddle's receipt).</li>
+    <li>Choose <em>Request refund</em>.</li>
+  </ol>
+  <p>Paddle pays the refund to the original payment method. If something goes wrong, write to me at
+  <a href={`mailto:${SITE.email}?subject=Matrix%20refund`}>{SITE.email}</a>.</p>
+
+  <h2>What a refund changes in the app</h2>
+  <ul>
+    <li>Single report: the case counts as unpaid again. Report files you already saved stay with you.</li>
+    <li>Subscription: it ends. Reports created under it can no longer be issued again or extended from the app.</li>
+  </ul>
+
+  <h2>Cancelling a subscription</h2>
+  <p>Cancelling is not the same as a refund: it stops the next renewal. Cancel at any time at
+  <a href={PADDLE.portal}>paddle.net</a>; the subscription ends after the year you paid for.</p>
+
+  <h2>Purchases in the App Store</h2>
+  <p>Purchases made in the Apple App Store are refunded by Apple, under Apple's rules
+  (<a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>), not through Paddle.</p>
+
+  <MatrixShopLinks />
+
+  <section id="de" lang="de">
+  <h2>Erstattung (Deutsch, Kurzfassung)</h2>
+  <p>Käufe auf dieser Website verkauft Paddle.com als Wiederverkäufer und Verkäufer (Merchant of Record); Paddle führt
+  Erstattungen nach seinen <a href={PADDLE.refundPolicy}>Erstattungsregeln</a> durch. Innerhalb von 14 Tagen nach einer
+  Zahlung (Einzelbericht, neues Abo oder jährliche Verlängerung) erhalten Sie ohne Angabe von Gründen den vollen Betrag
+  zurück; ausgenommen sind nur Fälle von Betrug oder Missbrauch nach Paddles Regeln. Den Antrag stellen Sie
+  auf <a href={PADDLE.portal}>paddle.net</a> (Bestellung über die beim Kauf genutzte E-Mail-Adresse suchen, dann
+  <em>Request refund</em>). Nach einer Erstattung gilt der Fall wieder als unbezahlt bzw. endet das Abo; bereits
+  gespeicherte Berichtsdateien bleiben bei Ihnen. Kündigen (ohne Erstattung) geht jederzeit ebenfalls auf paddle.net. Ihre
+  gesetzlichen Rechte, auch ein gesetzliches Widerrufsrecht, bleiben unberührt. Käufe im App Store erstattet Apple.</p>
+  </section>
+  </article>
+</Base>
+
+<style>
+  .policy ol, .policy ul { padding-left: 1.3rem; }
+  .policy li { margin: .5rem 0; }
+  .policy section#de { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+</style>

@@ -12,9 +12,11 @@ import macAsk from '../../assets/projects/matrix-mac-ask.png';
 import macTables from '../../assets/projects/matrix-mac-tables.png';
 import { Image } from 'astro:assets';
 import { SITE } from '../../site';
-const jsonld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Matrix LLM', applicationCategory: 'BusinessApplication', operatingSystem: 'iOS, iPadOS, macOS, Windows 10, Windows 11', url: SITE.matrixApp, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, description: 'Ask your own documents on iPhone, iPad, Mac and Windows, offline. Every answer comes with the exact passage it is based on.', author: { '@type': 'Person', name: 'Matthias Nordwig' } };
+import MatrixShopLinks from '../../components/MatrixShopLinks.astro';
+import { MATRIX_PLANS } from '../../data/matrix-shop';
+const jsonld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Matrix LLM', applicationCategory: 'BusinessApplication', operatingSystem: 'iOS, iPadOS, macOS, Windows 10, Windows 11', url: SITE.matrixApp, offers: [{ '@type': 'Offer', name: 'App', price: '0', priceCurrency: 'EUR' }, ...MATRIX_PLANS.map((p) => ({ '@type': 'Offer', name: `Evidence report: ${p.name}`, price: p.price.replace('€', ''), priceCurrency: 'EUR', url: 'https://programmiere.de/projects/matrix/pricing/' }))], description: 'Ask your own documents on iPhone, iPad, Mac and Windows, offline. Every answer comes with the exact passage it is based on. Timestamp your files for free; evidence reports are paid.', author: { '@type': 'Person', name: 'Matthias Nordwig' } };
 ---
-<Base wide title="Matrix LLM: ask your documents, offline" description="Matrix LLM answers questions about your own PDFs, Word and Excel files and shows the passage each answer is based on. Free on the Apple App Store for iPhone, iPad and Mac, and in the Microsoft Store for Windows. The models run on the device." jsonld={jsonld} appStoreId={SITE.matrixAppId}>
+<Base wide title="Matrix LLM: ask your documents, offline" description="Matrix LLM answers questions about your own PDFs, Word and Excel files and shows the passage each answer is based on. Free on the Apple App Store and in the Microsoft Store; timestamp reports for your files are paid. The models run on the device." jsonld={jsonld} appStoreId={SITE.matrixAppId}>
 <div class="story">
 
   <section class="beat" style="border-top:0">
@@ -25,7 +27,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication
         <p class="big">Add contracts, regulations or reports and ask in plain words. Every answer shows the exact
         passage it is based on. The models run on the device, so your documents stay there.</p>
         <div class="get"><a class="badge" href={SITE.matrixApp}><img src="/badges/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store" /></a><a class="badge" href={SITE.matrixWin}><img src="/badges/get-it-from-microsoft.svg" width="161" height="44" alt="Get it from Microsoft" /></a></div>
-        <p class="muted">Free to download for iPhone, iPad, Mac and Windows. The interface is in 22 languages.</p>
+        <p class="muted">Free to download for iPhone, iPad, Mac and Windows. The interface is in 22 languages. Timestamp reports for your files are paid: <a href="/projects/matrix/pricing/">pricing</a>.</p>
       </div>
       <figure class="phone">
         <Image src={iphoneAsk} alt="Matrix on an iPhone: a question about a sample contract, answered by Apple's on-device model, with the cited passage underneath." widths={[400, 800]} sizes="(min-width: 920px) 18rem, 80vw" loading="eager" />
@@ -233,16 +235,38 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication
   </section>
 
 
+  <section class="beat" id="timestamps">
+    <div class="in">
+      <p class="kicker">Timestamp proofs</p>
+      <h2>Show later that a file existed exactly like this.</h2>
+      <p class="big">Matrix stamps your files with the open OpenTimestamps method, on your device, free of charge. You pay
+      only for the report of a case: a PDF with the proof files.</p>
+      <p>The report proves that each file existed exactly like this no later than the date and time shown, and anyone can
+      check that without Matrix. It does not prove who made a file, whether its content is true, or that a court will
+      accept it.</p>
+      <div class="grid3">
+        <div><h3>Only a checksum leaves</h3><p>The app computes checksums of your files on the device and sends a single 32-byte value made from them to public timestamp calendars, which write it into the Bitcoin blockchain. No file, name or content is sent.</p></div>
+        <div><h3>Checked by the app</h3><p>When the confirmation arrives, the app checks the Bitcoin block itself instead of trusting the calendars. The date comes from the checked blocks, never from the device's clock.</p></div>
+        <div><h3>Checkable without me</h3><p>The report comes with an <code>.ots</code> proof file per file. Anyone can check it with the free OpenTimestamps tool or on opentimestamps.org, even if Matrix no longer exists.</p></div>
+        <div><h3>Free</h3><p>Stamping, the status of each file, checking proofs in the app and a watermarked preview of the report.</p></div>
+        <div><h3>Paid</h3><p>{MATRIX_PLANS.map((p) => `${p.name} ${p.price}${p.period === 'once' ? '' : ' ' + p.period}`).join(' · ')}. In the App Store versions through Apple; on Windows, the Mac version from this website and the web version through Paddle on this website.</p></div>
+        <div><h3>What it is not</h3><p>Not a qualified electronic timestamp under the EU eIDAS Regulation, and no legal advice. A proof counts from the stamp, not from when the file was made.</p></div>
+      </div>
+      <a class="go" href="/projects/matrix/pricing/">Pricing and how buying works</a>
+      <MatrixShopLinks />
+    </div>
+  </section>
+
   <section class="beat alt">
     <div class="in read">
       <p class="kicker">Where it stands</p>
-      <h2>Free on the Apple App Store and in the Microsoft Store.</h2>
-      <p class="big">For iPhone, iPad, Mac and Windows. Asking and tables work with the model on the device. For the knowledge graph,
+      <h2>Free to download. Evidence reports are paid.</h2>
+      <p class="big">For iPhone, iPad, Mac and Windows, free on the Apple App Store and in the Microsoft Store. Asking and tables work with the model on the device. For the knowledge graph,
       a local model gives a quick first map and a stronger model a more reliable one. The checks run either way and show
       where the output can be trusted.</p>
       <div class="get"><a class="badge" href={SITE.matrixApp}><img src="/badges/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store" /></a><a class="badge" href={SITE.matrixWin}><img src="/badges/get-it-from-microsoft.svg" width="161" height="44" alt="Get it from Microsoft" /></a><a class="go ghost" href="mailto:matthias.nordwig@programmiere.de?subject=Matrix">Write to me</a></div>
       <p class="muted" style="margin-top:1rem">On Windows 10 (version 1809) or later: <code>winget install {SITE.matrixWinId}</code>.</p>
-      <p class="muted" style="margin-top:1.5rem">What the app stores and when anything leaves your device: <a href="/projects/matrix/privacy/">privacy policy</a>.</p>
+      <p class="muted" style="margin-top:1.5rem">What the app stores and when anything leaves your device: <a href="/projects/matrix/privacy/">privacy policy</a>. Buying reports: <a href="/projects/matrix/pricing/">pricing</a>, <a href="/projects/matrix/terms/website/">terms</a>, <a href="/projects/matrix/refunds/">refunds</a>.</p>
     </div>
   </section>
 

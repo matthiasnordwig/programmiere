@@ -49,6 +49,8 @@ main { padding: 2.5rem 0 4rem; }
 footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
 footer.site .wrap { padding-top: 1.25rem; padding-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
 footer.site a { color: var(--muted); }
+footer.site .wrap:has(+ .shop) { padding-bottom: .5rem; }
+footer.site .wrap.shop { padding-top: 0; }
 a { color: var(--accent); text-underline-offset: 2px; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.15; letter-spacing: -0.015em; }
 h1 { font-size: 2rem; margin: 0 0 .75rem; }
