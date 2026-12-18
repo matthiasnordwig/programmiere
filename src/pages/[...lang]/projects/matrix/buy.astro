@@ -31,8 +31,15 @@ const config = {
       'reports.family': 'pri_01ma37jd9j52mtztrq3xs7aztp',
     },
   },
-  // Filled in when the live Paddle account exists; until then the page says purchases are not available.
-  production: { token: '', server: 'https://programmiere.de/matrix-kauf/production/', prices: {} },
+  production: {
+    token: 'live_7cb8e45299420b9a1c0c5e27789',
+    server: 'https://programmiere.de/matrix-kauf/production/',
+    prices: {
+      'report.single': 'pri_01ma4vv3b2vm36r0wvzz3jjekn',
+      'reports.unlimited': 'pri_01ma4vv5xtrf4gjq9ebhphvcqe',
+      'reports.family': 'pri_01ma4vv8hz1jpmeg67bq8qxt7b',
+    },
+  },
 };
 ---
 <Base title={b.title} description={b.description} noindex matrix={{ page: 'buy', locale }}>
