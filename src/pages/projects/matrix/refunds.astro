@@ -1,49 +1,64 @@
 ---
 // Refund policy for Matrix purchases on this website. Paddle (reseller, Merchant of Record) carries out refunds;
 // requests go through paddle.net (user decision, ~/matrix/PLAN-kauf-paddle.md §6.6). Paddle's seller review rejects
-// "no refunds" and needs a change-of-mind window of 14–90 days or a reference to Paddle's refund policy: we give both.
-// What a refund does in the app (case unpaid again, subscription ends, saved files stay): leistungsbeschreibung.md §8–§9.
+// "no refunds" and needs a change-of-mind window of 14–90 days and paddle.net as the way to ask (Paddle's
+// draft-seller-policies skill on developer.paddle.com): we give 14 days after every payment.
+// Checked 2026-12-18 against Paddle's refund policy (31 March 2026): Paddle itself refunds after the statutory withdrawal
+// (EU/EEA/CH/UK, one-off purchases and the first subscription payment, §2.2) and otherwise only at its discretion within
+// 14 days (§7.1 "does not guarantee"); "If … a Supplier … provides you with additional … rights, the highest level of
+// rights will always apply" (introduction). The promise for renewals rests on my own refund: sellers refund in the
+// dashboard (Transactions → Refund); for verified live accounts Paddle approves it automatically up to 400 USD below the
+// balance (developer.paddle.com, "Create transaction adjustments"). Decision and reasons: ~/matrix/rechtstexte/README.md.
+// Way to ask (paddle.net "Look up my purchase" → "Request refund", seen 2026-12-18), EU withdrawal button in Paddle's
+// customer portal (§3.1.1), payout to the same payment method within 14 days (§3.2), fraud and refund abuse (§1.3).
+// What a refund does in the app: ~/matrix/handbuch/kauf-paddle.md §1 (refund receipt: case or paid period unpaid again;
+// the purchase server issues no device place for a refunded period, kaufserver/src/seats.php usable()).
 import Base from '../../../layouts/Base.astro';
 import MatrixShopLinks from '../../../components/MatrixShopLinks.astro';
 import { PADDLE } from '../../../data/matrix-shop';
 import { SITE } from '../../../site';
 const updated = '18 December 2026';
 ---
-<Base title="Matrix LLM: refund policy" description="Refunds for Matrix LLM evidence reports and subscriptions bought on programmiere.de: within 14 days of a payment, without a reason, requested at paddle.net.">
+<Base title="Matrix LLM: refund policy" description="Refunds for Matrix LLM evidence reports and subscriptions bought on programmiere.de: within 14 days of any payment, renewals included, without a reason, requested at paddle.net.">
   <article class="policy">
   <p class="meta"><a href="/projects/matrix/">Matrix LLM</a> · last updated {updated} · <a href="#de">Deutsch</a></p>
   <h1>Refund policy: Matrix LLM</h1>
-  <p class="lede">If a purchase on this website was not what you wanted, you get your money back: within 14 days of a
-  payment, without giving a reason.</p>
+  <p class="lede">If a purchase on this website was not what you wanted, you get your money back: within 14 days of any
+  payment, renewals included, without giving a reason.</p>
 
   <h2>Who refunds</h2>
   <p>Purchases on this website are sold by Paddle.com, our reseller and Merchant of Record. Paddle carries out refunds,
   under its <a href={PADDLE.refundPolicy}>refund policy</a> and <a href={PADDLE.buyerTerms}>buyer terms</a>. This page
-  says what I add to them.</p>
+  says what I promise on top of them; where Paddle's policy and this page differ, the rule better for you applies.</p>
 
   <h2>14 days, no reason needed</h2>
-  <p>Within 14 days of a payment (a single report, a new subscription or a yearly renewal) you can ask for a full refund
-  without giving a reason. The only exceptions are cases of fraud or abuse as described in Paddle's refund policy.
-  Your statutory rights, including a statutory right of withdrawal and your rights for defects, are not affected.</p>
+  <p>Within 14 days of a payment (a single report, a new subscription or a yearly renewal) you get a full refund without
+  giving a reason. Ask at Paddle first. If Paddle declines, write to me: I then refund the payment myself through
+  Paddle. The only exception is evidence of fraud or refund abuse. Your statutory rights, including a statutory right of
+  withdrawal and your rights for defects, are not affected.</p>
 
   <h2>How to ask</h2>
   <ol>
-    <li>Go to <a href={PADDLE.portal}>paddle.net</a> and find your order with the email address you used at checkout (or
-    use the link in Paddle's receipt).</li>
+    <li>Go to <a href={PADDLE.portal}>paddle.net</a>, choose <em>Look up my purchase</em> and find your order with the
+    email address you used at checkout (or use the link in Paddle's receipt).</li>
     <li>Choose <em>Request refund</em>.</li>
   </ol>
-  <p>Paddle pays the refund to the original payment method. If something goes wrong, write to me at
-  <a href={`mailto:${SITE.email}?subject=Matrix%20refund`}>{SITE.email}</a>.</p>
+  <p>In the EU, Paddle's customer portal also has a button to withdraw from the purchase during the 14 days after it;
+  you reach the portal with the <em>Manage subscription</em> or <em>Manage transaction</em> link in Paddle's
+  confirmation email. Paddle pays refunds to the payment method you used, where possible, within 14 days. If something
+  goes wrong, write to me at <a href={`mailto:${SITE.email}?subject=Matrix%20refund`}>{SITE.email}</a>.</p>
 
   <h2>What a refund changes in the app</h2>
   <ul>
     <li>Single report: the case counts as unpaid again. Report files you already saved stay with you.</li>
-    <li>Subscription: it ends. Reports created under it can no longer be issued again or extended from the app.</li>
+    <li>Subscription: the refunded year no longer unlocks reports; cases paid with it count as unpaid again. A refund
+    alone may not stop the next renewal: to be sure, also cancel the subscription.</li>
   </ul>
 
   <h2>Cancelling a subscription</h2>
   <p>Cancelling is not the same as a refund: it stops the next renewal. Cancel at any time at
-  <a href={PADDLE.portal}>paddle.net</a>; the subscription ends after the year you paid for.</p>
+  <a href={PADDLE.portal}>paddle.net</a> (<em>Cancel subscription</em>) or with the link in Paddle's confirmation email;
+  the subscription ends after the year you paid for.</p>
 
   <h2>Purchases in the App Store</h2>
   <p>Purchases made in the Apple App Store are refunded by Apple, under Apple's rules
@@ -54,13 +69,17 @@ const updated = '18 December 2026';
   <section id="de" lang="de">
   <h2>Erstattung (Deutsch, Kurzfassung)</h2>
   <p>Käufe auf dieser Website verkauft Paddle.com als Wiederverkäufer und Verkäufer (Merchant of Record); Paddle führt
-  Erstattungen nach seinen <a href={PADDLE.refundPolicy}>Erstattungsregeln</a> durch. Innerhalb von 14 Tagen nach einer
-  Zahlung (Einzelbericht, neues Abo oder jährliche Verlängerung) erhalten Sie ohne Angabe von Gründen den vollen Betrag
-  zurück; ausgenommen sind nur Fälle von Betrug oder Missbrauch nach Paddles Regeln. Den Antrag stellen Sie
-  auf <a href={PADDLE.portal}>paddle.net</a> (Bestellung über die beim Kauf genutzte E-Mail-Adresse suchen, dann
-  <em>Request refund</em>). Nach einer Erstattung gilt der Fall wieder als unbezahlt bzw. endet das Abo; bereits
-  gespeicherte Berichtsdateien bleiben bei Ihnen. Kündigen (ohne Erstattung) geht jederzeit ebenfalls auf paddle.net. Ihre
-  gesetzlichen Rechte, auch ein gesetzliches Widerrufsrecht, bleiben unberührt. Käufe im App Store erstattet Apple.</p>
+  Erstattungen nach seinen <a href={PADDLE.refundPolicy}>Erstattungsregeln</a> durch. Darüber hinaus sage ich zu: Innerhalb
+  von 14 Tagen nach jeder Zahlung (Einzelbericht, neues Abo oder jährliche Verlängerung) erhalten Sie ohne Angabe von
+  Gründen den vollen Betrag zurück. Den Antrag stellen Sie auf <a href={PADDLE.portal}>paddle.net</a> (<em>Look up my
+  purchase</em>, Bestellung über die beim Kauf genutzte E-Mail-Adresse suchen, dann <em>Request refund</em>). Lehnt Paddle
+  ab, schreiben Sie mir; ich erstatte die Zahlung dann selbst über Paddle. Ausgenommen sind nur Fälle mit Anzeichen von
+  Betrug oder Missbrauch der Erstattung. In der EU hat Paddles Kundenportal während der 14 Tage zusätzlich einen Knopf zum
+  Widerruf (Link <em>Manage subscription</em> bzw. <em>Manage transaction</em> in Paddles Bestätigungsmail). Nach einer
+  Erstattung gilt der Fall wieder als unbezahlt bzw. schaltet das erstattete Abo-Jahr keine Berichte mehr frei; bereits
+  gespeicherte Berichtsdateien bleiben bei Ihnen. Damit sich ein erstattetes Abo nicht verlängert, kündigen Sie es
+  zusätzlich. Kündigen (ohne Erstattung) geht jederzeit auf paddle.net. Ihre gesetzlichen Rechte, auch ein gesetzliches
+  Widerrufsrecht, bleiben unberührt. Käufe im App Store erstattet Apple.</p>
   </section>
   </article>
 </Base>

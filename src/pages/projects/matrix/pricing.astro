@@ -4,10 +4,13 @@
 // Facts from ~/matrix/rechtstexte/leistungsbeschreibung.md (what a report proves), werbe-und-bezahlseitentexte.md
 // (core sentence, word list) and ~/matrix/PLAN-kauf-paddle.md §1.4, §1.12, §6 (Family = one key for 18 devices,
 // purchase key instead of an account, App Store versions buy only from Apple). Never point the Apple apps here (3.1.1).
+// Checked 2026-12-18: country prices and tax from ~/matrix/scripts/paddle_einrichten.py (App Store prices per country where
+// Paddle has the currency, otherwise converted from the euro price; tax_mode internal), price-increase notice and
+// cancellation from Paddle's buyer terms §3, §6, refunds see refunds.astro. Where to buy follows WEBSITE_SALES_OPEN.
 import Base from '../../../layouts/Base.astro';
 import MatrixShopLinks from '../../../components/MatrixShopLinks.astro';
 import '../../../styles/story.css';
-import { MATRIX_PLANS, PADDLE } from '../../../data/matrix-shop';
+import { MATRIX_PLANS, PADDLE, WEBSITE_SALES_OPEN } from '../../../data/matrix-shop';
 import { SITE } from '../../../site';
 ---
 <Base wide title="Matrix LLM: pricing of evidence reports" description="Matrix stamps your files for free. A report for a case costs €14.99 once, or comes with a yearly subscription: Personal €49.99, Family €69.99. Sold through Paddle.">
@@ -31,9 +34,11 @@ import { SITE } from '../../../site';
           </div>
         ))}
       </div>
-      <p class="muted">Prices include sales tax (VAT). Outside the euro area the checkout shows the price in your
-      currency, set like the App Store price for your country. Subscriptions run for one year and renew automatically
-      until you cancel them.</p>
+      <p class="muted">Prices for Germany, including VAT. The checkout shows the price for your country, including sales
+      tax, in your currency where Paddle offers it. Subscriptions run for one year and renew automatically until you
+      cancel them; Paddle tells you before a price increase.</p>
+      {!WEBSITE_SALES_OPEN && <p class="note">Buying on this website opens with an update of the Matrix app. Until then,
+      reports are bought in Matrix from the Apple App Store (iPhone, iPad, Mac).</p>}
       <MatrixShopLinks />
     </div>
   </section>
@@ -61,8 +66,8 @@ import { SITE } from '../../../site';
       </div>
       <div>
         <ol class="steps" style="margin-top:0">
-          <li><div><h3>Start in the app</h3><p>On a case for a single report, or in Settings for a subscription. The app opens the checkout on this website.</p></div></li>
-          <li><div><h3>Pay at Paddle</h3><p>Paddle handles payment, invoice, sales tax and renewals. I never see your payment details.</p></div></li>
+          <li><div><h3>Start in the app</h3><p>On a case for a single report, or at the top of the Cases tab for a subscription. The app opens the checkout on this website.</p></div></li>
+          <li><div><h3>Pay at Paddle</h3><p>Paddle handles payment, invoice, sales tax and renewals. Your card or account details go to Paddle only.</p></div></li>
           <li><div><h3>Keep your purchase key</h3><p>The app receives the purchase and shows a purchase key. There is no account: the key restores the purchase on a new installation.</p></div></li>
         </ol>
       </div>
@@ -73,9 +78,10 @@ import { SITE } from '../../../site';
     <div class="in read">
       <p class="kicker">Which version buys where</p>
       <h2>This website, or the App Store.</h2>
-      <p>Buying on this website is for Matrix on Windows, the Mac version downloaded from this website and the web
-      version. Matrix from the Apple App Store (iPhone, iPad and Mac) offers reports as in-app purchases through Apple,
-      with Apple's terms.</p>
+      <p>Buying on this website is for Matrix versions that do not come from the Apple App Store, such as Matrix for
+      Windows{WEBSITE_SALES_OPEN ? '' : ' (it opens with an app update; until then the app says that paid reports are coming soon)'}.
+      Matrix from the Apple App Store (iPhone, iPad and Mac) offers reports as in-app purchases through Apple, with
+      Apple's terms.</p>
       <p>A Personal or Family subscription bought here also covers an iPhone, iPad or App Store Mac that is paired with one
       of your devices that has the subscription. Each such device takes one of the subscription's places.</p>
     </div>
@@ -92,8 +98,9 @@ import { SITE } from '../../../site';
       cover the app and the report.</p>
       <h3>Cancel or get a refund</h3>
       <p>Cancel a subscription at any time at <a href={PADDLE.portal}>paddle.net</a> (or with the link in Paddle's
-      confirmation email); it then ends after the year you paid for. Within 14 days of a payment you can ask for a full
-      refund there, without giving a reason: <a href="/projects/matrix/refunds/">refund policy</a>.</p>
+      confirmation email); it then ends after the year you paid for. Within 14 days of any payment, renewals included,
+      you get a full refund without giving a reason: ask at paddle.net, and if Paddle declines, I refund it myself
+      through Paddle (<a href="/projects/matrix/refunds/">refund policy</a>).</p>
       <p>Questions: <a href={`mailto:${SITE.email}?subject=Matrix%20purchase`}>{SITE.email}</a>.</p>
       <MatrixShopLinks />
     </div>
@@ -111,4 +118,5 @@ import { SITE } from '../../../site';
   .plan .price span { color: var(--muted); }
   .plan p:last-child { margin-bottom: 0; color: var(--muted); }
   .kicker a { color: inherit; }
+  .note { border-left: 3px solid var(--accent); padding-left: .9rem; }
 </style>

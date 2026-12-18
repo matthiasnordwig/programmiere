@@ -2,7 +2,7 @@
 import '@fontsource-variable/bricolage-grotesque';
 import '../styles/global.css';
 import { SITE } from '../site';
-import { MATRIX_SHOP_LINKS } from '../data/matrix-shop';
+import { MATRIX_SHOP_LINKS, MATRIX_CANCEL } from '../data/matrix-shop';
 interface Props { title?: string; description?: string; wide?: boolean; image?: string; jsonld?: object; appStoreId?: string; lang?: string; noindex?: boolean; }
 const { title, description = SITE.tagline, wide = false, image = '/og-matrix.jpg', jsonld, appStoreId, lang = 'en', noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · programmiere.de` : 'programmiere.de — Matthias Nordwig';
@@ -61,6 +61,7 @@ const nav = [
       <div class="wrap shop">
         <span>Matrix LLM:</span>
         {MATRIX_SHOP_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href={MATRIX_CANCEL.href}>{MATRIX_CANCEL.label} <span lang="de">({MATRIX_CANCEL.labelDe})</span></a>
       </div>
     </footer>
   </body>

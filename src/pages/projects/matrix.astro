@@ -13,7 +13,7 @@ import macTables from '../../assets/projects/matrix-mac-tables.png';
 import { Image } from 'astro:assets';
 import { SITE } from '../../site';
 import MatrixShopLinks from '../../components/MatrixShopLinks.astro';
-import { MATRIX_PLANS } from '../../data/matrix-shop';
+import { MATRIX_PLANS, WEBSITE_SALES_OPEN } from '../../data/matrix-shop';
 const jsonld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Matrix LLM', applicationCategory: 'BusinessApplication', operatingSystem: 'iOS, iPadOS, macOS, Windows 10, Windows 11', url: SITE.matrixApp, offers: [{ '@type': 'Offer', name: 'App', price: '0', priceCurrency: 'EUR' }, ...MATRIX_PLANS.map((p) => ({ '@type': 'Offer', name: `Evidence report: ${p.name}`, price: p.price.replace('€', ''), priceCurrency: 'EUR', url: 'https://programmiere.de/projects/matrix/pricing/' }))], description: 'Ask your own documents on iPhone, iPad, Mac and Windows, offline. Every answer comes with the exact passage it is based on. Timestamp your files for free; evidence reports are paid.', author: { '@type': 'Person', name: 'Matthias Nordwig' } };
 ---
 <Base wide title="Matrix LLM: ask your documents, offline" description="Matrix LLM answers questions about your own PDFs, Word and Excel files and shows the passage each answer is based on. Free on the Apple App Store and in the Microsoft Store; timestamp reports for your files are paid. The models run on the device." jsonld={jsonld} appStoreId={SITE.matrixAppId}>
@@ -249,7 +249,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'SoftwareApplication
         <div><h3>Checked by the app</h3><p>When the confirmation arrives, the app checks the Bitcoin block itself instead of trusting the calendars. The date comes from the checked blocks, never from the device's clock.</p></div>
         <div><h3>Checkable without me</h3><p>The report comes with an <code>.ots</code> proof file per file. Anyone can check it with the free OpenTimestamps tool or on opentimestamps.org, even if Matrix no longer exists.</p></div>
         <div><h3>Free</h3><p>Stamping, the status of each file, checking proofs in the app and a watermarked preview of the report.</p></div>
-        <div><h3>Paid</h3><p>{MATRIX_PLANS.map((p) => `${p.name} ${p.price}${p.period === 'once' ? '' : ' ' + p.period}`).join(' · ')}. In the App Store versions through Apple; on Windows, the Mac version from this website and the web version through Paddle on this website.</p></div>
+        <div><h3>Paid</h3><p>{MATRIX_PLANS.map((p) => `${p.name} ${p.price}${p.period === 'once' ? '' : ' ' + p.period}`).join(' · ')}. In the App Store versions through Apple; in versions outside the App Store, such as Windows, through Paddle on this website{WEBSITE_SALES_OPEN ? '' : ' (opens with an app update)'}.</p></div>
         <div><h3>What it is not</h3><p>Not a qualified electronic timestamp under the EU eIDAS Regulation, and no legal advice. A proof counts from the stamp, not from when the file was made.</p></div>
       </div>
       <a class="go" href="/projects/matrix/pricing/">Pricing and how buying works</a>

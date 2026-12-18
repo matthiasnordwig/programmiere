@@ -2,11 +2,11 @@
 // Link row for the Matrix sales pages: pricing, terms, refunds, privacy and the visible way to cancel a subscription
 // (§ 312k BGB; the cancellation itself runs in Paddle's buyer portal, because Paddle is the seller). Links from
 // data/matrix-shop.ts, so every page and the footer show the same list.
-import { MATRIX_SHOP_LINKS, PADDLE } from '../data/matrix-shop';
+import { MATRIX_SHOP_LINKS, MATRIX_CANCEL } from '../data/matrix-shop';
 ---
 <nav class="shop-links" aria-label="Matrix: buying and legal">
   {MATRIX_SHOP_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
-  <a class="cancel" href={PADDLE.portal} lang="en">Cancel subscription <span lang="de">(Verträge hier kündigen)</span></a>
+  <a class="cancel" href={MATRIX_CANCEL.href} lang="en">{MATRIX_CANCEL.label} <span lang="de">({MATRIX_CANCEL.labelDe})</span></a>
 </nav>
 
 <style>

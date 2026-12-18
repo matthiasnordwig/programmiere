@@ -1,5 +1,5 @@
 ---
-// Payment page for Matrix evidence reports bought outside Apple (Windows, the Mac build from this site, the web version).
+// Payment page for Matrix evidence reports bought outside Apple (Matrix versions not from the App Store, such as Windows).
 // The app opens it in the browser; nothing links to it and search engines are told to skip it (noindex, left out of the
 // sitemap in astro.config.mjs). Contract with the app and the purchase server: ~/matrix/handbuch/kauf-paddle.md §5
 // (parameters product, claim, case, env; server base per environment). Paddle.js is loaded only here, only after the
@@ -31,7 +31,7 @@ const config = {
     <p><button type="button" id="buy-open" hidden>Open the checkout again</button></p>
     <p class="meta" id="buy-sandbox" hidden>Sandbox: test payments only, nothing is charged.</p>
     <p class="small">Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record
-    for all our orders. This page loads Paddle's checkout, which sets its own cookies; see the
+    for all our orders. This page loads Paddle's checkout, which may set Paddle's own cookies; see the
     <a href="/projects/matrix/privacy/">privacy policy</a>.</p>
   </article>
   <script is:inline define:vars={{ config }}>

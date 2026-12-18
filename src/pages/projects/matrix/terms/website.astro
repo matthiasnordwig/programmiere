@@ -8,9 +8,14 @@
 // ~/matrix/rechtstexte/leistungsbeschreibung.md and the Apple terms (nutzungsbedingungen-de.md §3–§9, §13), adapted to
 // Paddle: the purchase server counts device places (§1.4), Family = one key for 18 devices, purchase key (§6.1, §6.3).
 // No postal address or phone here: they stay in the legal notice (/impressum/), the only page that carries them.
+// Checked 2026-12-18: Paddle buyer terms (31 March 2026: Paddle resells, "Supplier Agreement" governs the product, §3 price
+// increases notified, §6 cancellation via buyer portal/paddle.net, effective at the end of the period); refunds as in
+// refunds.astro; purchase server facts against ~/matrix/kaufserver/src (seats.php, api.php portal); swiss choice of law and
+// agents in liability as in terms.astro §9, §13; changes for running subscriptions only with consent (no channel to notify
+// buyers yet). Where to buy follows WEBSITE_SALES_OPEN. Decisions: ~/matrix/rechtstexte/README.md.
 import Base from '../../../../layouts/Base.astro';
 import MatrixShopLinks from '../../../../components/MatrixShopLinks.astro';
-import { PADDLE } from '../../../../data/matrix-shop';
+import { PADDLE, WEBSITE_SALES_OPEN } from '../../../../data/matrix-shop';
 import { SITE } from '../../../../site';
 const updated = '18 December 2026';
 const stand = '18. Dezember 2026';
@@ -31,7 +36,8 @@ const mailto = `mailto:${SITE.email}`;
   <p><strong>Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all
   our orders.</strong> Paddle sells the purchase to you and handles payment, invoices, sales tax, renewals, cancellation
   and refunds under its <a href={PADDLE.buyerTerms}>buyer terms</a>. The licence to use Matrix and your purchase in it is
-  between you and me and is set out here.</p>
+  between you and me and is set out here. Where Paddle's terms and these terms differ on payment, cancellation or
+  refunds, the rule better for you applies.</p>
 
   <h2>2. Accepting these terms</h2>
   <p>By completing a purchase on this website, or by using Matrix with such a purchase, you accept these terms. If you do
@@ -68,11 +74,13 @@ const mailto = `mailto:${SITE.email}`;
   reports, to share within your family. For private use only.</p>
   <p><strong>Purchase key:</strong> after the payment the app shows a purchase key. There is no account; the key restores
   your purchase on a new installation. Keep it safe and share a Family key only within your family; anyone with the key
-  can use the purchase's places.</p>
-  <p><strong>Which versions:</strong> purchases on this website work in Matrix on Windows, in the Mac version downloaded
-  from this website and in the web version. A Personal or Family subscription also covers an iPhone, iPad or Mac with the
-  App Store version that is paired with one of your devices that has the subscription; each such device takes one place.
-  The App Store versions themselves sell only through Apple.</p>
+  can use the purchase's places and, for a subscription, open Paddle's customer portal, which shows its payments and
+  invoices and lets them cancel it.</p>
+  <p><strong>Which versions:</strong> purchases on this website are made from, and work in, Matrix versions that do not
+  come from the Apple App Store, such as Matrix for Windows{WEBSITE_SALES_OPEN ? '' : ' (buying here opens with an app update)'}.
+  A Personal or Family subscription also covers an iPhone, iPad or Mac with the App Store version that is paired with
+  one of your devices that has the subscription; each such device takes one place. The App Store versions themselves
+  sell only through Apple.</p>
   <p><strong>End of a subscription or a place:</strong> reports created under the subscription can still be issued again,
   but not extended. After a refund the case concerned counts as unpaid again; files you already saved stay with you.</p>
   <p>I keep no account for you and store neither your files nor your reports. You keep the original files and reports
@@ -80,14 +88,15 @@ const mailto = `mailto:${SITE.email}`;
 
   <h2>4. Prices, payment, renewal, cancellation</h2>
   <p>Prices are shown on the <a href="/projects/matrix/pricing/">pricing page</a> and at the checkout and include sales
-  tax. Paddle takes the payment. Subscriptions run for one year and renew automatically at the then current price until
-  you cancel. You can cancel at any time at <a href={PADDLE.portal}>paddle.net</a> or with the link in Paddle's
+  tax. Paddle takes the payment. Subscriptions run for one year and renew automatically until you cancel; Paddle tells
+  you before a price increase and, where the law requires it, asks for your consent. You can cancel at any time at <a href={PADDLE.portal}>paddle.net</a> or with the link in Paddle's
   confirmation email; the subscription then ends at the end of the year you paid for, and you are not charged again.</p>
 
   <h2>5. Refunds and withdrawal</h2>
-  <p>Within 14 days of a payment you can ask for a full refund at <a href={PADDLE.portal}>paddle.net</a>, without giving a
-  reason. Details are in the <a href="/projects/matrix/refunds/">refund policy</a>. Your statutory rights, including a
-  statutory right of withdrawal, are not affected.</p>
+  <p>Within 14 days of any payment, renewals included, you get a full refund without giving a reason: ask at
+  <a href={PADDLE.portal}>paddle.net</a>; if Paddle declines, I refund the payment myself through Paddle. The only
+  exception is evidence of fraud or refund abuse. Details are in the <a href="/projects/matrix/refunds/">refund
+  policy</a>. Your statutory rights, including a statutory right of withdrawal, are not affected.</p>
 
   <h2>6. Licence and ownership</h2>
   <p>I grant you a non-exclusive, non-transferable right to use Matrix and your purchase on devices you own or control,
@@ -152,8 +161,8 @@ const mailto = `mailto:${SITE.email}`;
 
   <h2>13. Liability</h2>
   <p>(1) I am liable without limitation for intent and gross negligence, for injury to life, body or health, under the
-  German Product Liability Act, for guarantees I have given, and wherever the law requires liability that cannot be
-  excluded.</p>
+  German Product Liability Act, in each case also for people I engage to perform my obligations, for guarantees I have
+  given, and wherever the law requires liability that cannot be excluded.</p>
   <p>(2) For slight negligence I am liable only if I breach an essential contractual obligation, that is, an obligation
   whose fulfilment makes the proper performance of the contract possible in the first place and on which you may
   regularly rely; this includes that a purchased report and its proof files are created as described in section 3. In
@@ -163,14 +172,14 @@ const mailto = `mailto:${SITE.email}`;
 
   <h2>14. Applicable law, disputes</h2>
   <p>German law applies, excluding the UN Convention on Contracts for the International Sale of Goods. If you are a
-  consumer, you keep the protection of the mandatory rules of the country where you have your habitual residence. No
-  place of jurisdiction is agreed; the statutory rules apply. I am neither willing nor obliged to take part in dispute
+  consumer, you keep the protection of the mandatory rules of the country where you have your habitual residence; for
+  consumers with their habitual residence in Switzerland the choice of German law does not apply where Art. 120 of the
+  Swiss Private International Law Act excludes it, and Swiss law applies instead. No place of jurisdiction is agreed; the statutory rules apply. I am neither willing nor obliged to take part in dispute
   resolution proceedings before a consumer arbitration board.</p>
 
   <h2>15. Changes</h2>
-  <p>For a purchase, the version of these terms valid at the time of the purchase applies. If I change the terms for
-  running subscriptions, the app shows the new version before the next renewal, and you can cancel before it takes
-  effect. The current version is always at this address.</p>
+  <p>For a purchase, the version of these terms valid at the time of the purchase applies; for a subscription, also to
+  its renewals, unless you agree to a new version. The current version is always at this address.</p>
 
   <h2>16. Contact</h2>
   <p><a href={mailto}>{SITE.email}</a>. Postal address: <a href="/impressum/">legal notice</a>. Orders, invoices, payment, cancellation and refunds:
@@ -195,7 +204,8 @@ const mailto = `mailto:${SITE.email}`;
   Paddle.com. Paddle.com is the Merchant of Record for all our orders.“ Paddle verkauft Ihnen den Kauf und wickelt
   Zahlung, Rechnung, Umsatzsteuer, Verlängerung, Kündigung und Erstattung nach seinen
   <a href={PADDLE.buyerTerms}>Käuferbedingungen</a> ab. Das Recht, Matrix und Ihren Kauf darin zu nutzen, vereinbaren Sie
-  mit mir; es ist hier geregelt.</p>
+  mit mir; es ist hier geregelt. Weichen Paddles Bedingungen und diese Bedingungen bei Zahlung, Kündigung oder Erstattung
+  voneinander ab, gilt die für Sie günstigere Regel.</p>
 
   <h2>2. Annahme</h2>
   <p>Mit dem Abschluss eines Kaufs auf dieser Website oder mit der Nutzung von Matrix mit einem solchen Kauf nehmen Sie
@@ -234,11 +244,13 @@ const mailto = `mailto:${SITE.email}`;
   erzeugen, zum Teilen innerhalb Ihrer Familie. Nur für die private Nutzung.</p>
   <p><strong>Kaufschlüssel:</strong> Nach der Zahlung zeigt die App einen Kaufschlüssel. Ein Konto gibt es nicht; der
   Schlüssel stellt Ihren Kauf auf einer neuen Installation wieder her. Bewahren Sie ihn sicher auf und geben Sie einen
-  Family-Schlüssel nur innerhalb Ihrer Familie weiter; wer den Schlüssel hat, kann die Plätze des Kaufs nutzen.</p>
-  <p><strong>Welche Fassungen:</strong> Käufe auf dieser Website gelten in Matrix unter Windows, in der Mac-Fassung von
-  dieser Website und in der Web-Fassung. Ein Personal- oder Family-Abo gilt auch auf einem iPhone, iPad oder Mac mit der
-  App-Store-Fassung, das mit einem Ihrer Geräte mit dem Abo gekoppelt ist; jedes solche Gerät belegt einen Platz. Die
-  App-Store-Fassungen selbst verkaufen nur über Apple.</p>
+  Family-Schlüssel nur innerhalb Ihrer Familie weiter; wer den Schlüssel hat, kann die Plätze des Kaufs nutzen und bei
+  einem Abo Paddles Kundenportal öffnen, das dessen Zahlungen und Rechnungen zeigt und das Kündigen erlaubt.</p>
+  <p><strong>Welche Fassungen:</strong> Käufe auf dieser Website tätigen Sie aus Matrix-Fassungen, die nicht aus dem App
+  Store von Apple stammen, etwa Matrix für Windows{WEBSITE_SALES_OPEN ? '' : ' (der Kauf hier öffnet mit einem App-Update)'},
+  und sie gelten dort. Ein Personal- oder Family-Abo gilt auch auf einem iPhone, iPad oder Mac mit der App-Store-Fassung,
+  das mit einem Ihrer Geräte mit dem Abo gekoppelt ist; jedes solche Gerät belegt einen Platz. Die App-Store-Fassungen
+  selbst verkaufen nur über Apple.</p>
   <p><strong>Ende eines Abos oder eines Platzes:</strong> Berichte, die unter dem Abo erzeugt wurden, können Sie weiter neu
   ausgeben, aber nicht mehr ergänzen. Nach einer Erstattung gilt der betroffene Fall wieder als unbezahlt; bereits
   gespeicherte Dateien bleiben bei Ihnen.</p>
@@ -247,14 +259,16 @@ const mailto = `mailto:${SITE.email}`;
 
   <h2>4. Preise, Zahlung, Verlängerung, Kündigung</h2>
   <p>Die Preise stehen auf der <a href="/projects/matrix/pricing/">Preisseite</a> und beim Bezahlen und enthalten die
-  Umsatzsteuer. Die Zahlung nimmt Paddle entgegen. Abos laufen ein Jahr und verlängern sich automatisch zum dann gültigen
-  Preis, bis Sie kündigen. Kündigen können Sie jederzeit auf <a href={PADDLE.portal}>paddle.net</a> oder über den Link in
+  Umsatzsteuer. Die Zahlung nimmt Paddle entgegen. Abos laufen ein Jahr und verlängern sich automatisch, bis Sie kündigen;
+  vor einer Preiserhöhung informiert Sie Paddle und holt, wo das Gesetz es verlangt, Ihre Zustimmung ein. Kündigen können Sie jederzeit auf <a href={PADDLE.portal}>paddle.net</a> oder über den Link in
   Paddles Bestätigungsmail; das Abo endet dann mit Ablauf des bezahlten Jahres, und es wird nichts mehr abgebucht.</p>
 
   <h2>5. Erstattung und Widerruf</h2>
-  <p>Innerhalb von 14 Tagen nach einer Zahlung können Sie auf <a href={PADDLE.portal}>paddle.net</a> ohne Angabe von
-  Gründen die volle Erstattung verlangen. Einzelheiten stehen in den <a href="/projects/matrix/refunds/">Regeln zur
-  Erstattung</a>. Ihre gesetzlichen Rechte, auch ein gesetzliches Widerrufsrecht, bleiben unberührt.</p>
+  <p>Innerhalb von 14 Tagen nach jeder Zahlung, auch nach einer Verlängerung, erhalten Sie ohne Angabe von Gründen den
+  vollen Betrag zurück: Antrag auf <a href={PADDLE.portal}>paddle.net</a>; lehnt Paddle ab, erstatte ich die Zahlung
+  selbst über Paddle. Ausgenommen sind nur Fälle mit Anzeichen von Betrug oder Missbrauch der Erstattung. Einzelheiten
+  stehen in den <a href="/projects/matrix/refunds/">Regeln zur Erstattung</a>. Ihre gesetzlichen Rechte, auch ein
+  gesetzliches Widerrufsrecht, bleiben unberührt.</p>
 
   <h2>6. Nutzungsrecht und Eigentum</h2>
   <p>Ich räume Ihnen ein nicht ausschließliches, nicht übertragbares Recht ein, Matrix und Ihren Kauf auf Geräten zu
@@ -326,8 +340,8 @@ const mailto = `mailto:${SITE.email}`;
 
   <h2>13. Haftung</h2>
   <p>(1) Ich hafte unbeschränkt bei Vorsatz und grober Fahrlässigkeit, für Schäden aus der Verletzung des Lebens, des
-  Körpers oder der Gesundheit, nach dem Produkthaftungsgesetz, bei übernommenen Garantien und soweit das Gesetz sonst
-  zwingend eine Haftung vorsieht.</p>
+  Körpers oder der Gesundheit und nach dem Produkthaftungsgesetz, jeweils auch für meine Erfüllungsgehilfen, außerdem bei
+  übernommenen Garantien und soweit das Gesetz sonst zwingend eine Haftung vorsieht.</p>
   <p>(2) Bei leichter Fahrlässigkeit hafte ich nur, wenn ich eine wesentliche Vertragspflicht verletze, also eine Pflicht,
   deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung Sie
   regelmäßig vertrauen dürfen; dazu gehört, dass ein gekaufter Bericht und seine Prüfdateien so erstellt werden, wie in
@@ -337,14 +351,15 @@ const mailto = `mailto:${SITE.email}`;
 
   <h2>14. Anwendbares Recht, Streitbeilegung</h2>
   <p>Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts. Sind Sie Verbraucherin oder Verbraucher, behalten Sie den
-  Schutz der zwingenden Bestimmungen des Staates, in dem Sie Ihren gewöhnlichen Aufenthalt haben. Einen Gerichtsstand
+  Schutz der zwingenden Bestimmungen des Staates, in dem Sie Ihren gewöhnlichen Aufenthalt haben. Für Verbraucherinnen und
+  Verbraucher mit gewöhnlichem Aufenthalt in der Schweiz gilt die Wahl des deutschen Rechts nicht, soweit Art. 120 des
+  schweizerischen IPRG sie ausschließt; dann gilt schweizerisches Recht. Einen Gerichtsstand
   vereinbaren wir nicht; es gelten die gesetzlichen Zuständigkeiten. Ich bin nicht bereit und nicht verpflichtet, an
   Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 
   <h2>15. Änderungen</h2>
-  <p>Für einen Kauf gilt die Fassung dieser Bedingungen, die beim Kauf gilt. Ändere ich die Bedingungen für laufende Abos,
-  zeigt die App die neue Fassung vor der nächsten Verlängerung, und Sie können vorher kündigen. Die aktuelle Fassung steht
-  immer unter dieser Adresse.</p>
+  <p>Für einen Kauf gilt die Fassung dieser Bedingungen, die beim Kauf gilt, bei einem Abo auch für seine Verlängerungen,
+  solange Sie keiner neuen Fassung zustimmen. Die aktuelle Fassung steht immer unter dieser Adresse.</p>
 
   <h2>16. Kontakt</h2>
   <p><a href={mailto}>{SITE.email}</a>. Anschrift: <a href="/impressum/">Impressum</a>. Bestellungen, Rechnungen, Zahlung, Kündigung und Erstattung:
