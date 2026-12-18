@@ -34,7 +34,10 @@ chmod -R u=rwX,go=rX dist
 
 # Seiten-eigene Verzeichnisse: exakt spiegeln (inkl. Löschen entfernter Beiträge).
 # data/ gehört NIE in diese Liste — --delete würde die Datei des Server-Jobs löschen.
-for d in _astro writing projects cv null-device about badges software-vs-model video; do
+# Dazu je freigeschalteter Sprache der Matrix-Verkaufsseiten ihr Ordner (/de/, /zh-hant/ …, aus enabled.ts).
+LANGS=$(node --input-type=module -e "import {ENABLED} from './src/i18n/matrix/enabled.ts'; console.log(ENABLED.filter(c=>c!=='en').map(c=>c.toLowerCase()).join(' '))")
+SITE_DIRS="_astro writing projects cv null-device about badges software-vs-model video $LANGS"
+for d in $SITE_DIRS; do
   [ -d "dist/$d" ] || continue
   rsync -az $DRY --delete -e "$SSH" "dist/$d/" "$TARGET:$DOCROOT/$d/"
 done
@@ -49,7 +52,7 @@ if [ -n "$DRY" ]; then echo "deploy: --dry-run, nichts geändert"; return 0; fi
 $SSH "$TARGET" "chmod 755 $DOCROOT"
 # Rechte zusätzlich auf dem Server setzen: in Claudes Mac-Umgebung greift das lokale chmod oben
 # nicht (Dateien blieben 600/700, alle Unterseiten antworteten 403 — so passiert 2026-12-07).
-$SSH "$TARGET" "cd $DOCROOT && for d in _astro writing projects cv null-device about badges software-vs-model video; do [ -d \"\$d\" ] && chmod -R u=rwX,go=rX \"\$d\"; done; find . -maxdepth 1 -type f ! -name '.*' -user \$(id -un) -exec chmod go+r {} +"
+$SSH "$TARGET" "cd $DOCROOT && for d in $SITE_DIRS; do [ -d \"\$d\" ] && chmod -R u=rwX,go=rX \"\$d\"; done; find . -maxdepth 1 -type f ! -name '.*' -user \$(id -un) -exec chmod go+r {} +"
 bad=""
 for u in / /cv/ /impressum/ /GDPRCompliantRecaptcha/; do
   c=$(curl -s -o /dev/null -w '%{http_code}' "https://programmiere.de$u" || true)
