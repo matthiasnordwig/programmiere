@@ -9,7 +9,8 @@
 // calls the server). Paddle: privacy notice (16 March 2026, several Paddle entities are controllers), buyer terms (31 March
 // 2026, contracting entities), developer.paddle.com (customers with email and billing addresses in the dashboard under
 // Paddle > Customers; customer portal shows payments, invoices, payment methods). UK adequacy renewed 19 December 2025.
-// Hosting logs: seen on the server 2026-12-18 (full IP addresses, rotated daily, about seven days kept). Recheck when any
+// Hosting logs: seen on the server 2026-12-18 (Plesk "anonymize IP addresses during log rotation" is on: the current
+// day's log has full IP addresses, every rotated log has the last block zeroed; rotated daily, about seven days kept). Recheck when any
 // of these changes.
 // The “currently” list must match CALENDARS and EXPLORERS in app/crates/services/src/evidence/net.rs. My own calendar is named here
 // before an app update adds it to that list (order: ~/matrix/rechtstexte/README.md).
@@ -174,8 +175,9 @@ const updated = '18 December 2026';
   limit against misuse, the server counts requests per minute under a hash of the IP address (for IPv6, of its network
   part) made with a key that changes every day; the IP address itself is never stored, and each count is deleted after
   its minute. Like for every page of this website, the hosting provider's web server logs each request, including those
-  to the purchase server, with IP address, time, requested address and browser details, and deletes these logs after
-  about seven days; the hosting software also builds access statistics from them.</p>
+  to the purchase server, with IP address, time, requested address and browser details. At the daily rotation of these
+  logs, at the latest after one day, the last part of each IP address is erased (for example 203.0.113.0); the logs are
+  deleted after about seven days. The hosting software also builds access statistics from them.</p>
   <p>Retention: purchase data is kept as long as it is needed to issue receipts. Single reports do not expire, so there
   is no fixed period; on request by email I delete them, after which the receipt can no longer be issued again. Device
   entries are deleted 90 days after a device was last in touch, processed message identifiers after 90 days. The legal
