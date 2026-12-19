@@ -35,6 +35,8 @@ echo "upload: $F ($SIZE Bytes, SHA-256 $HASH) → $TARGET:$DIR/"
 [ -n "$DRY" ] && { echo "upload: --dry-run, nichts übertragen"; exit 0; }
 
 $SSH "$TARGET" "mkdir -p $DIR && chmod 755 html/programmiere/downloads $DIR"
+# Der Server kennt .dmg sonst als „application/x-troff-man“; mit dem richtigen Typ behandelt der Browser es als Abbild.
+$SSH "$TARGET" "printf 'AddType application/x-apple-diskimage .dmg\\n' > $DIR/.htaccess && chmod 644 $DIR/.htaccess"
 rsync -t --partial -e "$SSH" "$SRC" "$TARGET:$DIR/$F"
 rsync -t -e "$SSH" "$TMP/$F.sha256" "$TARGET:$DIR/$F.sha256"
 # Rechte auf dem Server setzen (lokales chmod greift in Claudes Mac-Umgebung nicht, s. deploy-own-server.sh)
