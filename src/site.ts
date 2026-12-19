@@ -19,4 +19,7 @@ export const SITE = {
   matrixDmgVersion: '0.2.20',
   matrixDmg: '/downloads/matrix/Matrix-0.2.20-mac-arm64.dmg',
   matrixDmgMacos: '13.4',
+  // Not linked on the Matrix page until the DMG updates itself (~/matrix/BACKLOG.md "Updater für das Mac-DMG"): without
+  // updates a buyer stays on the downloaded version. The file stays on the server; set true to show the line again.
+  matrixDmgListed: false,
 };

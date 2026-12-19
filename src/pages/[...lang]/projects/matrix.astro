@@ -202,7 +202,7 @@ const getIt = `<a class="badge" href="${SITE.matrixApp}"><img src="/badges/downl
       <p class="big" set:html={h(m.status.lead)} />
       <div class="get"><Fragment set:html={getIt} /><a class="go ghost" href="mailto:matthias.nordwig@programmiere.de?subject=Matrix">{m.status.write}</a></div>
       <p class="muted" style="margin-top:1rem" set:html={h(m.status.winget)} />
-      <p class="muted" set:html={h(m.status.mac)} />
+      {SITE.matrixDmgListed && <p class="muted" set:html={h(m.status.mac)} />}
       <p class="muted" style="margin-top:1.5rem" set:html={h(m.status.legal)} />
     </div>
   </section>
